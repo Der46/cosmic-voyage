@@ -29,8 +29,9 @@
   button,select{font:inherit}
   :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
-  .wrap{max-width:560px;margin:0 auto;padding:12px 12px 0}
-  .topbar{display:flex;justify-content:flex-end}
+  .wrap{max-width:600px;margin:0 auto;padding:8px 10px 0;height:100vh;height:100dvh;min-height:420px;display:flex;flex-direction:column}
+  .topbar{flex:none;display:flex;justify-content:flex-end}
+  .stage-box{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;padding:8px 0 4px}
   .lang{position:relative}
   .lang select{
     appearance:none;-webkit-appearance:none;cursor:pointer;
@@ -39,16 +40,9 @@
   }
   .lang svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none}
 
-  header.site{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 14px}
-  header.site h1{
-    margin:0;font-weight:900;font-size:clamp(34px,10vw,50px);letter-spacing:.1em;line-height:1.1;
-    background:linear-gradient(#fff7c2,#ffd23a 55%,#f08a00);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 3px 0 #6a2c00) drop-shadow(0 0 14px rgba(95,242,255,.35));
-  }
-  .postmark{width:clamp(74px,22vw,96px);height:auto;flex:none;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 
-  .stage{border-radius:26px;overflow:hidden;box-shadow:0 0 0 3px #2b4bd6,0 18px 50px rgba(0,0,0,.6)}
-  .stage svg{display:block;width:100%;height:auto}
+  .stage{width:min(100%,calc((100vh - 110px) * .5556));width:min(100cqw,calc(100cqh * .5556));aspect-ratio:900/1620;border-radius:24px;overflow:hidden;box-shadow:0 0 0 3px #2b4bd6,0 14px 40px rgba(0,0,0,.6)}
+  .stage svg{display:block;width:100%;height:100%}
   .btn{cursor:pointer;outline:none}
   .lift{transition:transform .18s ease}
   .btn:hover .lift{transform:translateY(-6px)}
@@ -66,12 +60,12 @@
   @keyframes pulse{50%{transform:scale(1.2)}}
   @media (prefers-reduced-motion:reduce){.float,.beam,.twinkle,.dot{animation:none}.lift{transition:none}}
 
-  footer{text-align:center;padding:26px 10px calc(30px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px;letter-spacing:.04em}
+  footer{flex:none;text-align:center;padding:4px 10px calc(8px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;letter-spacing:.04em}
   footer b{color:var(--gold2)}
 
   /* ---------- dialogs ---------- */
   dialog{
-    border:none;padding:0;width:min(560px,calc(100vw - 16px));max-height:min(92vh,92dvh);border-radius:22px;color:#fff;
+    border:none;padding:0;width:min(580px,calc(100vw - 12px));max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);border-radius:22px;color:#fff;
     background:linear-gradient(#0d1660,#070b35);
     box-shadow:0 0 0 3px var(--line),0 0 40px rgba(95,242,255,.3),0 30px 80px rgba(0,0,0,.7);
     overflow:hidden;
@@ -81,120 +75,99 @@
   @keyframes pop{from{transform:scale(.94);opacity:0}}
   @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
   .dlg-head{
-    flex:none;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;
+    flex:none;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;
     background:linear-gradient(#1b2d8f,#13227a);border-bottom:2px solid var(--line);
   }
   .dlg-head svg{width:34px;height:34px;flex:none}
-  .dlg-head h2{margin:0;font-size:20px;font-weight:900;flex:1;min-width:0;line-height:1.25;color:var(--gold2)}
+  .dlg-head h2{margin:0;font-size:18px;font-weight:900;flex:1;min-width:0;line-height:1.25;color:var(--gold2)}
   .dlg-head p{margin:2px 0 0;font-size:13px;font-weight:500;color:var(--muted)}
   .close{
     flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer;
     background:radial-gradient(circle at 35% 30%,#ff7a6b,#d4231a 70%);color:#fff;font-size:20px;font-weight:900;line-height:1;
     box-shadow:0 3px 0 #7a0d08;
   }
-  .dlg-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 12px 18px}
+  .dlg-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:10px 10px 12px}
   .panel{background:linear-gradient(#1b2d8f,#11206e);border:2px solid var(--line);border-radius:14px}
-  .note{background:rgba(255,210,58,.1);border:1px solid rgba(255,210,58,.7);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin:12px 0 0}
+  .note{background:rgba(255,210,58,.1);border:1px solid rgba(255,210,58,.7);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin:8px 0 0;font-size:12.5px;padding:7px 10px}
   .note b{color:#ffe36e}
   .ico{display:inline-block;width:22px;height:22px;vertical-align:-6px;flex:none}
 
-  /* blitz */
-  .tables{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media (max-width:540px){.tables{grid-template-columns:1fr}}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th{background:#0b1450;color:#cfe0ff;font-weight:700;padding:8px 6px;font-size:13px}
-  td{padding:7px 6px;text-align:center;border-top:1px solid rgba(61,99,255,.35)}
-  tr:nth-child(even) td{background:rgba(61,99,255,.14)}
-  td.n{font-family:var(--num);font-size:16px}
-  td.rw{text-align:left}
-  td.rw span{display:flex;align-items:center;gap:6px}
-  tr.big td{color:#ffe36e;font-weight:700}
+  /* blitz: reward tiles */
+  .legend{margin:0 0 8px;font-size:12px;color:var(--muted)}
+  .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  @media (max-width:540px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
+    padding:17px 3px 5px;border-radius:10px;background:var(--panel2);border:1px solid #22348f;text-align:center}
+  .tile .st{position:absolute;left:5px;top:2px;font-family:var(--num);font-size:12px;color:var(--muted)}
+  .tile .dr{position:absolute;right:5px;top:2px;font-family:var(--num);font-size:12px;color:var(--cyan)}
+  .tile .row{display:flex;align-items:center;justify-content:center;gap:3px;min-height:26px}
+  .tile svg{width:24px;height:24px;flex:none}
+  .tile b{font-family:var(--num);font-weight:400;font-size:16px;line-height:1}
+  .tile small{font-size:10.5px;color:#dfe8ff;line-height:1.15;overflow-wrap:anywhere}
+  .tile.big{border-color:var(--gold2);background:linear-gradient(rgba(255,210,58,.18),var(--panel2))}
+  .tile.big b{color:#ffe36e}
 
-  /* daily: week list */
-  .week{display:grid;gap:8px;list-style:none;margin:0;padding:0}
-  .wd{
-    display:grid;grid-template-columns:6.2em 1fr 1fr;align-items:center;gap:8px;
-    padding:10px;border-radius:14px;background:var(--panel2);border:2px solid #22348f;
-  }
-  .wd .day{font-weight:900;font-size:15px;line-height:1.25}
-  .wd .day small{display:block;font-weight:700;font-size:11px;color:var(--cyan)}
-  .stat{display:flex;align-items:center;gap:8px;min-width:0;background:rgba(255,255,255,.05);border-radius:10px;padding:6px 8px}
-  .stat svg{width:38px;height:38px;flex:none}
-  .stat .v{font-family:var(--num);font-size:20px;line-height:1.05;letter-spacing:.02em}
-  .stat .v i{font-style:normal;color:var(--pink);font-size:.8em}
-  .stat .k{font-size:12px;color:var(--muted);line-height:1.3}
+  /* daily: compact week */
+  .week{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+  .wd{display:grid;grid-template-columns:minmax(3.8em,.75fr) 1.3fr 1fr;align-items:center;gap:6px;
+    padding:6px 8px;border-radius:12px;background:var(--panel2);border:2px solid #22348f}
+  .wd .day{font-weight:900;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+  .wd .day small{display:block;font-size:11px;color:var(--gold2)}
+  .stat{display:flex;align-items:center;gap:6px;min-width:0}
+  .stat svg{width:30px;height:30px;flex:none}
+  .stat .v{font-family:var(--num);font-size:17px;line-height:1.05}
+  .stat .v i{font-style:normal;color:var(--pink);font-size:.85em}
+  .stat .k{font-size:11px;color:var(--muted);line-height:1.2}
   .wd.today{border-color:var(--gold2);background:linear-gradient(90deg,rgba(255,210,58,.16),var(--panel2) 60%)}
-  @media (max-width:440px){
-    .wd{grid-template-columns:1fr 1fr}
-    .wd .day{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
-    .wd .day small{display:inline}
-  }
 
-  /* run: flight log */
-  .tabs{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
-  .tabs button{font-weight:900;font-size:16px;padding:8px 22px;min-height:44px;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:#0b1450;color:#cfe0ff}
+  /* run: shared table style for both rounds */
+  .tabs{display:flex;gap:8px;justify-content:center;margin:0 0 8px}
+  .tabs button{font-weight:900;font-size:15px;padding:6px 22px;min-height:40px;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:#0b1450;color:#cfe0ff}
   .tabs button[aria-selected="true"]{color:var(--brown);background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border-color:var(--goldEdge);box-shadow:0 2px 0 var(--goldEdge)}
-  .summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  .sum{background:var(--panel2);border:2px solid #22348f;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
-  .sum svg{width:36px;height:36px;flex:none}
-  .sum .v{font-family:var(--num);font-size:22px;line-height:1}
-  .sum .k{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
-  @media (max-width:400px){.summary{grid-template-columns:1fr}}
-  .log{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
-  .log::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:4px;border-radius:2px;background:linear-gradient(var(--cyan),#7a5cff)}
-  .step{position:relative;margin:0 0 8px;padding:10px 10px 10px 14px;border-radius:12px;background:var(--panel2);border:1px solid #22348f}
-  .step::before{
-    content:attr(data-n);position:absolute;left:-26px;top:10px;width:26px;height:26px;border-radius:50%;
-    display:grid;place-items:center;font-family:var(--num);font-size:13px;color:var(--brown);
-    background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border:2px solid var(--goldEdge)
-  }
-  .step-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .step-top h4{margin:0;font-size:15px;font-weight:900;flex:1;min-width:6em}
-  .cost{display:inline-flex;align-items:center;gap:5px;font-family:var(--num);font-size:15px;color:#ffe36e;background:rgba(0,0,0,.25);border-radius:999px;padding:3px 10px 3px 6px}
-  .cost svg{width:26px;height:18px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:rgba(95,242,255,.1);border:1px solid rgba(95,242,255,.35);border-radius:999px;padding:3px 10px 3px 4px}
-  .chip svg{width:24px;height:24px}
-  .chip b{font-family:var(--num);font-weight:400;font-size:15px}
-  .lbl{font-size:12px;color:var(--muted);margin:8px 0 0}
-  .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
-  .podium div{background:rgba(255,255,255,.05);border-radius:10px;padding:6px 4px;text-align:center;font-size:12px;line-height:1.3}
-  .podium .pl{display:block;font-weight:900;color:#ffe36e}
-  .podium svg{width:30px;height:30px;display:block;margin:3px auto}
-  .podium b{font-family:var(--num);font-weight:400;font-size:14px}
-  .step.grand{background:linear-gradient(rgba(255,210,58,.2),rgba(90,60,0,.12));border:2px solid var(--gold2)}
-  .step.grand::before{content:"★";font-family:inherit}
-  .step.grand p{margin:6px 0 0;font-size:13px;color:#ffe9a6;line-height:1.5}
   .round[hidden]{display:none}
+  .tip{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:5px 12px;border-radius:12px;
+    background:rgba(255,210,58,.12);border:1px solid rgba(255,210,58,.7);font-weight:900;color:#ffe9a6;font-size:15px;line-height:1.3}
+  .tip svg{width:30px;height:30px;flex:none}
+  .rt-wrap{display:grid;gap:8px;align-items:start}
+  .rt-wrap.two{grid-template-columns:1fr 1fr}
+  .rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;background:var(--panel2);border:1px solid #22348f;border-radius:12px;overflow:hidden;table-layout:fixed}
+  .rt th{background:#0b1450;color:#cfe0ff;font-size:11px;font-weight:700;padding:5px 2px;line-height:1.2;overflow-wrap:anywhere}
+  .rt td{padding:2px 2px;text-align:center;border-top:1px solid rgba(61,99,255,.3);vertical-align:middle;line-height:1.15}
+  .rt .n{width:32px}
+  .rt .u{width:40px}
+  .lvn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-family:var(--num);font-size:12px;color:var(--brown);
+    background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border:2px solid var(--goldEdge)}
+  .rt td.c{font-family:var(--num);color:#ffe36e;font-size:14px}
+  .rt .dash{color:#5a6aa8}
+  .rw2{display:inline-flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.1;vertical-align:middle;overflow-wrap:anywhere;max-width:100%}
+  .rw2 svg{width:22px;height:22px}
+  .rw2 b{font-family:var(--num);font-weight:400;font-size:13px}
+  .rt tr.gold td{background:linear-gradient(rgba(255,210,58,.24),rgba(90,60,0,.12))}
+  .gnote{margin:8px 0 0;font-size:12.5px;color:#ffe9a6;line-height:1.45;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,210,58,.6);background:rgba(255,210,58,.08)}
+  .gnote b{color:var(--gold2)}
 
   /* tasks */
-  .stabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 12px}
-  @media (max-width:500px){.stabs{grid-template-columns:repeat(3,1fr)}}
+  .stabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 0 8px}
   .stabs button{
-    min-height:44px;padding:6px 4px;border-radius:12px;cursor:pointer;font-weight:900;font-size:14px;line-height:1.2;
+    min-height:40px;padding:4px 2px;border-radius:12px;cursor:pointer;font-weight:900;font-size:13px;line-height:1.15;
     color:#f3e6ff;background:linear-gradient(#a64aff,#6a1fc9);border:2px solid #3a0a80;box-shadow:0 3px 0 #3a0a80;
   }
   .stabs button[aria-selected="true"]{color:#3a0a80;background:linear-gradient(#ffe0ff,#ff8fe8);border-color:#a01f9a;box-shadow:0 3px 0 #a01f9a}
-  .tsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--panel2);border:2px solid #22348f;font-size:14px}
-  .tsum b{font-family:var(--num);font-weight:400;font-size:18px}
+  .stabs .num{display:none}
+  @media (max-width:520px){.stabs .full{display:none}.stabs .num{display:inline;font-family:var(--num);font-weight:400;font-size:19px}}
+  .tsum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px;padding:6px 10px;border-radius:12px;background:var(--panel2);border:2px solid #22348f;font-size:13px}
+  .tsum strong{color:var(--gold2)}
+  .tsum b{font-family:var(--num);font-weight:400;font-size:17px}
   .tsum span{display:inline-flex;align-items:center;gap:4px}
-  .tsum svg{width:26px;height:26px}
-  .tlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:t}
-  .task{
-    display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;
-    padding:10px;border-radius:12px;background:var(--panel2);border:1px solid #22348f
-  }
-  .task > svg{width:34px;height:34px}
-  .task p{margin:0;font-size:15px;font-weight:700;line-height:1.4}
-  .gets{display:flex;align-items:center;gap:4px;white-space:nowrap}
-  .gets span{display:inline-flex;align-items:center;gap:2px;font-family:var(--num);font-size:17px}
-  .gets svg{width:30px;height:30px}
-  .gets i{font-style:normal;color:var(--muted);font-size:14px}
-  @media (max-width:420px){
-    .task{grid-template-columns:30px minmax(0,1fr)}
-    .task > svg{width:30px;height:30px}
-    .gets{grid-column:2;justify-content:flex-start}
-  }
+  .tsum svg{width:24px;height:24px}
+  .tlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .task{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 8px;border-radius:12px;background:var(--panel2);border:1px solid #22348f}
+  .task > svg{width:26px;height:26px}
+  .task p{margin:0;font-size:13.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+  .gets{display:flex;align-items:center;gap:3px;white-space:nowrap}
+  .gets span{display:inline-flex;align-items:center;gap:2px;font-family:var(--num);font-size:15px}
+  .gets svg{width:24px;height:24px}
+  .gets i{font-style:normal;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -326,6 +299,16 @@
     <rect x="12" y="24" width="40" height="30" rx="4" fill="#c7841f" stroke="#5a3006" stroke-width="3"/>
     <circle cx="24" cy="38" r="6" fill="#ffd23a" stroke="#8a4a00" stroke-width="2"/><rect x="32" y="32" width="14" height="12" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="2"/>
   </symbol>
+  <path id="pmArc" d="M19 60a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/>
+  <symbol id="postmark" viewBox="0 0 120 120">
+    <g fill="none" stroke="#ff5a4f" stroke-width="3">
+      <circle cx="60" cy="60" r="55" stroke-dasharray="4 3"/><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="31"/>
+    </g>
+    <text font-size="12" font-weight="900" fill="#ff5a4f" letter-spacing="2"><textPath href="#pmArc">★ 大佬群CSL 製作 ★ 宇宙之旅 ★</textPath></text>
+    <text x="60" y="58" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#ff5a4f">CSL</text>
+    <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#ff5a4f" letter-spacing="1">大佬群</text>
+    <path d="M44 82q4-3 8 0t8 0 8 0 8 0" stroke="#ff5a4f" stroke-width="2.5" fill="none"/>
+  </symbol>
   <symbol id="i-globe" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="10" fill="none" stroke="#5ff2ff" stroke-width="2"/>
     <path d="M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z" fill="none" stroke="#5ff2ff" stroke-width="2"/>
@@ -350,26 +333,9 @@
     </label>
   </div>
 
-  <header class="site">
-    <h1>宇宙之旅</h1>
-    <svg class="postmark" viewBox="0 0 120 120" role="img" aria-label="大佬群CSL 製作">
-      <defs><path id="pmArc" d="M19 60a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs>
-      <g fill="none" stroke="#ff5a4f" stroke-width="3" opacity=".95">
-        <circle cx="60" cy="60" r="55" stroke-dasharray="4 3"/>
-        <circle cx="60" cy="60" r="50"/>
-        <circle cx="60" cy="60" r="31"/>
-      </g>
-      <text font-size="12" font-weight="900" fill="#ff5a4f" letter-spacing="2">
-        <textPath href="#pmArc">★ 大佬群CSL 製作 ★ 宇宙之旅 ★</textPath>
-      </text>
-      <text x="60" y="58" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#ff5a4f">CSL</text>
-      <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#ff5a4f" letter-spacing="1">大佬群</text>
-      <path d="M44 82q4-3 8 0t8 0 8 0 8 0" stroke="#ff5a4f" stroke-width="2.5" fill="none"/>
-    </svg>
-  </header>
 
   <!-- ================= 主畫面 ================= -->
-  <div class="stage">
+  <div class="stage-box"><div class="stage">
     <svg id="scene" viewBox="0 0 900 1620" role="group" aria-label="宇宙之旅">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -443,16 +409,11 @@
       <use class="float d2" href="#coin" x="360" y="1400" width="90" height="90"/>
       <use class="float" href="#coin" x="110" y="1060" width="70" height="70"/>
 
-      <text id="sceneTitle" x="450" y="205" text-anchor="middle" font-family="Lilita One,Noto Sans TC,sans-serif" font-weight="900" font-size="96" fill="url(#titleG)" stroke="#3a1a80" stroke-width="10" paint-order="stroke" data-fit="580">宇宙之旅</text>
+      <text id="sceneTitle" x="170" text-anchor="start" y="205" font-family="Lilita One,Noto Sans TC,sans-serif" font-weight="900" font-size="96" fill="url(#titleG)" stroke="#3a1a80" stroke-width="10" paint-order="stroke" data-fit="680">宇宙之旅</text>
+      <g id="pmMark" transform="translate(640 100)"><g transform="rotate(-12 60 60)"><use href="#postmark" width="120" height="120"/></g></g>
       <text x="450" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke" data-i18n="sub1" data-fit="640">探索所有星際活動</text>
       <text x="450" y="332" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke" data-i18n="sub2" data-fit="640">贏取超級大獎！</text>
 
-      <g class="btn" id="btnInfo" tabindex="0" role="button" aria-label="i" data-i18n-aria="info">
-        <circle class="ring" cx="78" cy="160" r="40"/>
-        <circle cx="78" cy="160" r="32" fill="#4cc22a" stroke="#1f6a0d" stroke-width="5"/>
-        <circle cx="70" cy="150" r="12" fill="#fff" opacity=".35"/>
-        <text x="78" y="178" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="48" fill="#fff" stroke="#1f6a0d" stroke-width="4" paint-order="stroke">i</text>
-      </g>
 
       <!-- Bits Payback -->
       <g class="btn" data-open="dlgSoon" data-key="bits" tabindex="0" role="button">
@@ -490,7 +451,6 @@
           <rect class="ring" x="619" y="776" width="252" height="74" rx="37"/>
           <use href="#pill" x="625" y="782" width="240" height="62"/>
           <text x="745" y="824" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300" data-i18n="daily" data-fit="178">每日任務</text>
-          <circle class="dot" cx="852" cy="786" r="13" fill="#e8261c" stroke="#7a0d08" stroke-width="3"/>
         </g>
       </g>
 
@@ -530,7 +490,6 @@
           <rect class="ring" x="302" y="1129" width="284" height="80" rx="40"/>
           <use href="#pill" x="308" y="1135" width="272" height="68"/>
           <text x="444" y="1181" text-anchor="middle" font-size="32" font-weight="900" fill="#4a2300" data-i18n="blitz" data-fit="206">銀河閃擊</text>
-          <circle class="dot" cx="570" cy="1140" r="13" fill="#e8261c" stroke="#7a0d08" stroke-width="3"/>
         </g>
       </g>
 
@@ -548,7 +507,6 @@
           <rect class="ring" x="82" y="1480" width="252" height="74" rx="37"/>
           <use href="#pill" x="88" y="1486" width="240" height="62"/>
           <text x="208" y="1528" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300" data-i18n="tasks" data-fit="180">任務</text>
-          <circle class="dot" cx="318" cy="1490" r="13" fill="#e8261c" stroke="#7a0d08" stroke-width="3"/>
         </g>
       </g>
 
@@ -572,7 +530,8 @@
         </g>
       </g>
     </svg>
-  </div>
+  </div></div>
+  <footer>Copyright © <span id="year">2026</span> <b>大佬群CSL</b> 製作</footer>
 </div>
 
 <!-- ================= dialogs ================= -->
@@ -582,7 +541,7 @@
     <h2 id="hBlitz"><span data-i18n="blitz"></span><p data-i18n="blitzSub"></p></h2>
     <button class="close" data-i18n-aria="close">✕</button>
   </div>
-  <div class="dlg-body"><div class="tables" id="blitzTables"></div></div>
+  <div class="dlg-body"><p class="legend" id="blitzLegend"></p><div class="tiles" id="blitzTables"></div></div>
 </dialog>
 
 <dialog id="dlgDaily" aria-labelledby="hDaily">
@@ -635,16 +594,7 @@
   <div class="dlg-body"><p style="margin:6px 0;color:var(--muted);line-height:1.6" data-i18n="soon"></p></div>
 </dialog>
 
-<dialog id="dlgInfo" aria-labelledby="hInfo">
-  <div class="dlg-head">
-    <svg aria-hidden="true" viewBox="0 0 60 40"><use href="#i-ufo"/></svg>
-    <h2 id="hInfo" data-i18n="info"></h2>
-    <button class="close" data-i18n-aria="close">✕</button>
-  </div>
-  <div class="dlg-body"><ul id="infoList" style="line-height:1.8;color:#dfe8ff;padding-left:20px;margin:4px 0"></ul></div>
-</dialog>
 
-<footer>Copyright © <span id="year">2026</span> <b>大佬群CSL</b> 製作</footer>
 
 <script>
 (() => {
@@ -657,7 +607,6 @@
     zh:{ locale:'zh-Hant', event:'宇宙之旅', sub1:'探索所有星際活動', sub2:'贏取超級大獎！',
       bits:'碎片回饋', daily:'每日任務', blitz:'銀河閃擊', tasks:'任務', run:'銀河競速',
       soon:'這一區的資訊還在整理中，稍後再回來看看。', close:'關閉', info:'活動說明',
-      infoList:['銀河閃擊：累計抽數，解鎖 24 階段獎勵。','每日任務：每天的攻擊或突襲目標，以及可收集的宇宙碎片。','銀河競速：花費 UFO 推進關卡，分為第一輪與第二輪。','活動期間共 7 天。'],
       blitzSub:'累計抽數達標即可領取', colLv:'階段', colReach:'累計抽數', colReward:'獎勵',
       u:{spin:'旋轉',gem:'寶石',potion:'藥水'}, seasonChest:'季節寶箱', chest:'寶箱',
       dailySub:'完成當天目標，收集宇宙碎片', attack:'攻擊', raid:'突襲', bitsName:'宇宙碎片', adv:'進階',
@@ -671,7 +620,6 @@
     en:{ locale:'en', event:'Cosmic Voyage', sub1:'Explore every intergalactic event', sub2:'and win BIG!',
       bits:'Bits Payback', daily:'Daily Quests', blitz:'Galactic Blitz', tasks:'Tasks', run:'Galactic Run',
       soon:'Details for this section are still being collected. Check back later.', close:'Close', info:'About the event',
-      infoList:['Galactic Blitz: keep drawing to unlock 24 reward stages.','Daily Quests: each day’s attack or raid goal and the Cosmic Bits you can earn.','Galactic Run: spend UFOs to climb levels, in Round 1 and Round 2.','The event lasts 7 days.'],
       blitzSub:'Claim each reward when your total draws reach it', colLv:'Stage', colReach:'Draws', colReward:'Reward',
       u:{spin:'Spins',gem:'Gems',potion:'Potions'}, seasonChest:'Seasonal Chest', chest:'Chest',
       dailySub:'Hit the daily goal to collect Cosmic Bits', attack:'Attacks', raid:'Raids', bitsName:'Cosmic Bits', adv:'Advanced',
@@ -685,7 +633,6 @@
     vi:{ locale:'vi', event:'Hành Trình Vũ Trụ', sub1:'Khám phá mọi sự kiện liên ngân hà', sub2:'và thắng lớn!',
       bits:'Hoàn Mảnh', daily:'Nhiệm Vụ Ngày', blitz:'Chớp Nhoáng Ngân Hà', tasks:'Nhiệm Vụ', run:'Đua Ngân Hà',
       soon:'Thông tin mục này đang được cập nhật. Hãy quay lại sau.', close:'Đóng', info:'Giới thiệu sự kiện',
-      infoList:['Chớp Nhoáng Ngân Hà: tích lũy lượt rút để mở 24 mốc thưởng.','Nhiệm Vụ Ngày: mục tiêu tấn công hoặc đột kích mỗi ngày và Mảnh Vũ Trụ nhận được.','Đua Ngân Hà: dùng UFO để vượt màn, gồm Vòng 1 và Vòng 2.','Sự kiện kéo dài 7 ngày.'],
       blitzSub:'Nhận thưởng khi tổng lượt rút đạt mốc', colLv:'Mốc', colReach:'Lượt rút', colReward:'Phần thưởng',
       u:{spin:'lượt quay',gem:'đá quý',potion:'bình thuốc'}, seasonChest:'Rương mùa', chest:'Rương',
       dailySub:'Hoàn thành mục tiêu ngày để nhận Mảnh Vũ Trụ', attack:'Tấn công', raid:'Đột kích', bitsName:'Mảnh Vũ Trụ', adv:'Nâng cao',
@@ -699,7 +646,6 @@
     ja:{ locale:'ja', event:'宇宙の旅', sub1:'銀河のイベントを探検して', sub2:'大当たりを狙おう！',
       bits:'ビッツ還元', daily:'デイリークエスト', blitz:'ギャラクティック・ブリッツ', tasks:'タスク', run:'ギャラクティック・ラン',
       soon:'このコーナーの情報は準備中です。後でまた確認してください。', close:'閉じる', info:'イベント説明',
-      infoList:['ギャラクティック・ブリッツ：累計ドロー数で24段階の報酬を解放。','デイリークエスト：毎日の攻撃・襲撃の目標と獲得できるコズミックビッツ。','ギャラクティック・ラン：UFOを使ってレベルを進める。第1ラウンドと第2ラウンドあり。','開催期間は7日間です。'],
       blitzSub:'累計ドロー数が到達すると受け取れます', colLv:'段階', colReach:'累計ドロー', colReward:'報酬',
       u:{spin:'スピン',gem:'ジェム',potion:'ポーション'}, seasonChest:'シーズンチェスト', chest:'チェスト',
       dailySub:'その日の目標を達成してコズミックビッツを集めよう', attack:'攻撃', raid:'襲撃', bitsName:'コズミックビッツ', adv:'上級',
@@ -713,7 +659,6 @@
     ko:{ locale:'ko', event:'우주 여행', sub1:'모든 은하 이벤트를 탐험하고', sub2:'대박을 터뜨리세요!',
       bits:'비츠 페이백', daily:'일일 퀘스트', blitz:'갤럭틱 블리츠', tasks:'과제', run:'갤럭틱 런',
       soon:'이 항목의 정보는 준비 중입니다. 나중에 다시 확인해 주세요.', close:'닫기', info:'이벤트 안내',
-      infoList:['갤럭틱 블리츠: 누적 뽑기 수로 24단계 보상을 해금합니다.','일일 퀘스트: 매일의 공격·습격 목표와 받을 수 있는 코스믹 비츠.','갤럭틱 런: UFO를 사용해 단계를 올립니다. 1라운드와 2라운드로 진행됩니다.','이벤트 기간은 7일입니다.'],
       blitzSub:'누적 뽑기 수가 도달하면 받을 수 있어요', colLv:'단계', colReach:'누적 뽑기', colReward:'보상',
       u:{spin:'스핀',gem:'보석',potion:'포션'}, seasonChest:'시즌 상자', chest:'상자',
       dailySub:'그날의 목표를 달성하고 코스믹 비츠를 모으세요', attack:'공격', raid:'습격', bitsName:'코스믹 비츠', adv:'고급',
@@ -727,7 +672,6 @@
     th:{ locale:'th', event:'การเดินทางสู่จักรวาล', sub1:'สำรวจทุกกิจกรรมข้ามกาแล็กซี', sub2:'แล้วรับรางวัลใหญ่!',
       bits:'คืนบิตส์', daily:'ภารกิจรายวัน', blitz:'กาแล็กติกบลิตซ์', tasks:'งาน', run:'กาแล็กติกรัน',
       soon:'ข้อมูลส่วนนี้กำลังรวบรวม กลับมาดูใหม่ภายหลัง', close:'ปิด', info:'รายละเอียดกิจกรรม',
-      infoList:['กาแล็กติกบลิตซ์: สะสมจำนวนการสุ่มเพื่อปลดล็อกรางวัล 24 ขั้น','ภารกิจรายวัน: เป้าหมายโจมตีหรือบุกปล้นแต่ละวัน และคอสมิกบิตส์ที่ได้รับ','กาแล็กติกรัน: ใช้ UFO เพื่อผ่านด่าน มีรอบที่ 1 และรอบที่ 2','กิจกรรมมีระยะเวลา 7 วัน'],
       blitzSub:'รับรางวัลเมื่อจำนวนการสุ่มสะสมถึงเป้า', colLv:'ขั้น', colReach:'การสุ่มสะสม', colReward:'รางวัล',
       u:{spin:'สปิน',gem:'อัญมณี',potion:'โพชั่น'}, seasonChest:'หีบประจำฤดูกาล', chest:'หีบ',
       dailySub:'ทำเป้าหมายของวันให้ครบเพื่อเก็บคอสมิกบิตส์', attack:'โจมตี', raid:'บุกปล้น', bitsName:'คอสมิกบิตส์', adv:'ขั้นสูง',
@@ -741,7 +685,6 @@
     id:{ locale:'id', event:'Perjalanan Kosmik', sub1:'Jelajahi semua event antargalaksi', sub2:'dan menangkan hadiah BESAR!',
       bits:'Bits Kembali', daily:'Misi Harian', blitz:'Kilat Galaksi', tasks:'Tugas', run:'Lari Galaksi',
       soon:'Info bagian ini masih dikumpulkan. Cek lagi nanti.', close:'Tutup', info:'Tentang event',
-      infoList:['Kilat Galaksi: kumpulkan jumlah tarikan untuk membuka 24 tahap hadiah.','Misi Harian: target serangan atau serbuan tiap hari dan Bits Kosmik yang bisa didapat.','Lari Galaksi: gunakan UFO untuk naik level, ada Ronde 1 dan Ronde 2.','Event berlangsung 7 hari.'],
       blitzSub:'Ambil hadiah saat total tarikan mencapai target', colLv:'Tahap', colReach:'Tarikan', colReward:'Hadiah',
       u:{spin:'Putaran',gem:'Permata',potion:'Ramuan'}, seasonChest:'Peti Musiman', chest:'Peti',
       dailySub:'Capai target harian untuk mengumpulkan Bits Kosmik', attack:'Serangan', raid:'Serbuan', bitsName:'Bits Kosmik', adv:'Lanjutan',
@@ -755,7 +698,6 @@
     es:{ locale:'es', event:'Viaje Cósmico', sub1:'Explora todos los eventos intergalácticos', sub2:'¡y gana a lo GRANDE!',
       bits:'Reembolso de Bits', daily:'Misiones diarias', blitz:'Blitz Galáctico', tasks:'Tareas', run:'Carrera Galáctica',
       soon:'La información de esta sección aún se está reuniendo. Vuelve más tarde.', close:'Cerrar', info:'Sobre el evento',
-      infoList:['Blitz Galáctico: acumula tiradas para desbloquear 24 etapas de premios.','Misiones diarias: el objetivo de ataques o asaltos de cada día y los Bits Cósmicos que puedes ganar.','Carrera Galáctica: gasta OVNIs para subir de nivel, en la Ronda 1 y la Ronda 2.','El evento dura 7 días.'],
       blitzSub:'Reclama cada premio al alcanzar el total de tiradas', colLv:'Etapa', colReach:'Tiradas', colReward:'Premio',
       u:{spin:'tiradas',gem:'gemas',potion:'pociones'}, seasonChest:'Cofre de temporada', chest:'Cofre',
       dailySub:'Cumple el objetivo del día para reunir Bits Cósmicos', attack:'Ataques', raid:'Asaltos', bitsName:'Bits Cósmicos', adv:'Avanzado',
@@ -769,7 +711,6 @@
     pt:{ locale:'pt-BR', event:'Viagem Cósmica', sub1:'Explore todos os eventos intergalácticos', sub2:'e ganhe MUITO!',
       bits:'Reembolso de Bits', daily:'Missões diárias', blitz:'Blitz Galáctico', tasks:'Tarefas', run:'Corrida Galáctica',
       soon:'As informações desta seção ainda estão sendo reunidas. Volte mais tarde.', close:'Fechar', info:'Sobre o evento',
-      infoList:['Blitz Galáctico: acumule sorteios para desbloquear 24 etapas de prêmios.','Missões diárias: a meta de ataques ou saques de cada dia e os Bits Cósmicos que você pode ganhar.','Corrida Galáctica: gaste OVNIs para subir de nível, na Rodada 1 e na Rodada 2.','O evento dura 7 dias.'],
       blitzSub:'Resgate cada prêmio quando o total de sorteios chegar lá', colLv:'Etapa', colReach:'Sorteios', colReward:'Prêmio',
       u:{spin:'giros',gem:'gemas',potion:'poções'}, seasonChest:'Baú sazonal', chest:'Baú',
       dailySub:'Cumpra a meta do dia para juntar Bits Cósmicos', attack:'Ataques', raid:'Saques', bitsName:'Bits Cósmicos', adv:'Avançado',
@@ -829,7 +770,20 @@
         collectCards:'Ganhe {n} cartas', spendGems:'Gaste {n} gemas', raid:'Saqueie {n} vezes', feedPet:'Alimente seu pet {n} vezes', attackTiger:'Ataque {n} vezes com o Tigre',
         raidFox:'Saqueie {n} vezes com a Raposa', buy:'Compre {n} itens da loja', spendTokens:'Gaste {n} fichas'} }
   };
-  for(const k in TASK_I18N){ Object.assign(I18N[k], TASK_I18N[k]); I18N[k].infoList = I18N[k].infoList.slice(0,3).concat(TASK_I18N[k].tasksInfo, I18N[k].infoList.slice(3)); }
+  for(const k in TASK_I18N) Object.assign(I18N[k], TASK_I18N[k]);
+
+  const EXTRA = {
+    zh:{saveTip:'存到 290 幽浮代幣再開', blitzLegend:'右上角數字為所需累計抽數', colLevel:'關卡'},
+    en:{saveTip:'Save up 290 UFO Tokens before you start', blitzLegend:'Top-right number = total draws needed', colLevel:'Level'},
+    vi:{saveTip:'Tích đủ 290 Xu UFO rồi mới bắt đầu', blitzLegend:'Số góc trên bên phải = tổng lượt rút cần đạt', colLevel:'Màn'},
+    ja:{saveTip:'UFOトークンを290個貯めてから始めよう', blitzLegend:'右上の数字は必要な累計ドロー数です', colLevel:'レベル'},
+    ko:{saveTip:'UFO 토큰을 290개 모은 뒤 시작하세요', blitzLegend:'오른쪽 위 숫자는 필요한 누적 뽑기 수입니다', colLevel:'단계'},
+    th:{saveTip:'สะสมโทเค็น UFO ให้ครบ 290 ก่อนค่อยเริ่ม', blitzLegend:'ตัวเลขมุมขวาบนคือจำนวนการสุ่มสะสมที่ต้องการ', colLevel:'ด่าน'},
+    id:{saveTip:'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend:'Angka kanan atas = total tarikan yang dibutuhkan', colLevel:'Level'},
+    es:{saveTip:'Junta 290 Fichas OVNI antes de empezar', blitzLegend:'El número de arriba a la derecha = tiradas totales necesarias', colLevel:'Nivel'},
+    pt:{saveTip:'Junte 290 Fichas de OVNI antes de começar', blitzLegend:'Número no canto superior direito = total de sorteios necessários', colLevel:'Nível'}
+  };
+  for(const k in EXTRA) Object.assign(I18N[k], EXTRA[k]);
 
   const HTML_LANG = {zh:'zh-Hant',en:'en',vi:'vi',ja:'ja',ko:'ko',th:'th',id:'id',es:'es',pt:'pt'};
   let T = I18N.zh;
@@ -918,19 +872,15 @@
   stars($('#stars'), 900, 1250, 140, 2.6);
 
   /* ================= renderers ================= */
+  const compactN = n => n>=1000 ? (n%1000===0 ? n/1000 : (n/1000).toFixed(1).replace(/\.0$/,'')) + 'K' : String(n);
   function renderBlitz(){
-    const name = (t, amt) => t==='chest' ? T.seasonChest : `${fmt(amt)} ${T.u[t]}`;
     const ic = {spin:'i-spin',gem:'i-gem',potion:'i-potion',chest:'i-chest'};
-    const table = (a,b) => {
-      let rows = '';
-      for(let i=a;i<b;i++){
-        const [reach,t,amt] = blitz[i];
-        const big = (t==='spin' && amt>=10000) || (t==='potion' && amt>=500000);
-        rows += `<tr class="${big?'big':''}"><td class="n">${i+1}</td><td class="n">${fmt(reach)}</td><td class="rw"><span>${icon(ic[t],'ico')}${name(t,amt)}</span></td></tr>`;
-      }
-      return `<div class="panel" style="overflow:hidden"><table><thead><tr><th scope="col">${T.colLv}</th><th scope="col">${T.colReach}</th><th scope="col">${T.colReward}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-    };
-    $('#blitzTables').innerHTML = table(0,12) + table(12,24);
+    $('#blitzLegend').textContent = T.blitzLegend;
+    $('#blitzTables').innerHTML = blitz.map(([reach,t,amt],i)=>{
+      const big = (t==='spin' && amt>=10000) || (t==='potion' && amt>=500000);
+      return `<div class="tile${big?' big':''}"><span class="st">${i+1}</span><span class="dr">${fmt(reach)}</span>
+        <div class="row">${icon(ic[t])}${amt!=null?`<b>${compactN(amt)}</b>`:''}</div><small>${t==='chest'?T.seasonChest:T.u[t]}</small></div>`;
+    }).join('');
   }
 
   function renderWeek(){
@@ -939,46 +889,48 @@
       <li class="wd${i===todayIdx?' today':''}">
         <div class="day">${T.days[i]}${i===todayIdx?`<small>${T.today}</small>`:''}</div>
         <div class="stat">${icon(t==='attack'?'i-hammer':'i-pig')}
-          <div><div class="v">${a}${b?` <i>/ ${b}</i>`:''}</div><div class="k">${t==='attack'?T.attack:T.raid}${b?` · <span style="color:var(--pink)">${T.adv}</span>`:''}</div></div></div>
+          <div><div class="v">${a}${b?`<i> / ${b}</i>`:''}</div><div class="k">${t==='attack'?T.attack:T.raid}</div></div></div>
         <div class="stat">${icon('i-cell')}
           <div><div class="v">${fmt(bits)}</div><div class="k">${T.bitsName}</div></div></div>
       </li>`).join('');
   }
 
+  const cell = (it, extra) => `<span class="rw2">${icon(it[0])}${it[1]?`<b>${it[1]}</b>`:`<span>${T.chest}</span>`}${extra?`<span>+ ${T.chest}</span>`:''}</span>`;
+  function rtable(r, from, to, rank){
+    let h = `<table class="rt"><thead><tr><th class="n">${T.colLevel}</th><th class="u">UFO</th><th>${T.clear}</th>${rank?T.places.map(p=>`<th>${p}</th>`).join(''):''}</tr></thead><tbody>`;
+    for(let i=from;i<to;i++){
+      const s = r.steps[i], last = rank && i===r.steps.length-1;
+      h += `<tr class="${last?'gold':''}"><td class="n"><span class="lvn">${i+1}</span></td><td class="u c">${s.cost ?? '<span class="dash">–</span>'}</td>`;
+      h += `<td>${s.clear.length ? s.clear.map(it=>cell(it)).join(' ') : '<span class="dash">–</span>'}</td>`;
+      if(rank){ const pr = s.rank || r.grand.podium; h += pr.map((it,k)=>`<td>${cell(it, k===0 && s.rank1Extra)}</td>`).join(''); }
+      h += `</tr>`;
+    }
+    return h + `</tbody></table>`;
+  }
   function renderRound(id){
     const r = rounds[id];
-    let h = `<div class="summary">
-      <div class="sum">${icon('i-ufo')}<div><div class="v">${r.total} UFO</div><div class="k">${T.totalCost} · ${T[r.totalKey]}</div></div></div>
-      <div class="sum">${icon('i-trophy')}<div><div class="k" style="color:#ffe36e;font-weight:700">${T.tipKey}</div><div class="k">${T[r.tipKey]}</div></div></div>
-    </div><ol class="log">`;
-    r.steps.forEach((s,i)=>{
-      h += `<li class="step" data-n="${i+1}"><div class="step-top"><h4>${lvName(i+1)}</h4>${s.cost?`<span class="cost">${icon('i-ufo')}${s.cost}</span>`:''}</div>`;
-      if(s.clear.length) h += `<div class="chips">${s.clear.map(chip).join('')}</div>`;
-      if(s.rank){
-        h += `<p class="lbl">${T.rank}</p><div class="podium">${s.rank.map((it,k)=>`<div><span class="pl">${T.places[k]}</span>${icon(it[0])}${itemText(it)}${k===0&&s.rank1Extra?` + ${T.chest}`:''}</div>`).join('')}</div>`;
-      }
-      h += `</li>`;
-    });
-    const g = r.grand;
-    h += `<li class="step grand"><div class="step-top"><h4>${T.grand}</h4></div>`;
-    if(g.items) h += `<div class="chips">${g.items.map(chip).join('')}</div>`;
-    if(g.podium) h += `<div class="podium">${g.podium.map((it,k)=>`<div><span class="pl">${T.places[k]}</span>${icon(it[0])}${itemText(it)}</div>`).join('')}</div>`;
-    h += `<p>${T[g.noteKey]}</p></li></ol>`;
+    let h = `<div class="tip">${icon('i-ufocoin')}<span>${T.saveTip}</span></div>`;
+    if(id==='r1'){
+      h += `<div class="rt-wrap two">${rtable(r,0,7,false)}${rtable(r,7,r.steps.length,false)}</div>`;
+      h += `<p class="gnote"><b>${T.grand}:</b> ${r.grand.items.map(it=>it[1]?`${it[1]} ${T.u.spin}`:T.chest).join(' + ')}<br>${T[r.grand.noteKey]}</p>`;
+    } else {
+      h += `<div class="rt-wrap">${rtable(r,0,r.steps.length,true)}</div>`;
+      h += `<p class="gnote"><b>${T.grand} (${T.lv.replace('{n}', r.steps.length)}):</b> ${T[r.grand.noteKey]}</p>`;
+    }
     $('#'+id).innerHTML = h;
   }
 
   function renderTasks(){
-    $('#stabs').innerHTML = stages.map((_,i)=>
-      `<button role="tab" id="st${i}" aria-controls="stagePanel" aria-selected="${i===curStage}" tabindex="${i===curStage?0:-1}" data-stage="${i}">${T.stageN.replace('{n}', i+1)}</button>`).join('');
+    $('#stabs').innerHTML = stages.map((_,i)=>{ const name = T.stageN.replace('{n}', i+1);
+      return `<button role="tab" id="st${i}" aria-controls="stagePanel" aria-label="${name}" aria-selected="${i===curStage}" tabindex="${i===curStage?0:-1}" data-stage="${i}"><span class="full">${name}</span><span class="num">${i+1}</span></button>`; }).join('');
     $('#stagePanel').setAttribute('aria-labelledby', 'st'+curStage);
     const list = stages[curStage];
     const det = list.reduce((a,t)=>a+t[2],0), tok = list.reduce((a,t)=>a+t[3],0);
-    const det1 = `<span title="${T.detector}">${icon('i-detector')}`, tok1 = `<span title="${T.ufoToken}">${icon('i-ufocoin')}`;
     $('#stagePanel').innerHTML =
-      `<div class="tsum">${T.stageTotal}<span>${icon('i-detector')}<b>${det}</b> ${T.detector}</span><span>${icon('i-ufocoin')}<b>${tok}</b> ${T.ufoToken}</span></div>` +
+      `<div class="tsum"><strong>${T.stageN.replace('{n}', curStage+1)}</strong>${T.stageTotal}<span>${icon('i-detector')}<b>${det}</b> ${T.detector}</span><span>${icon('i-ufocoin')}<b>${tok}</b> ${T.ufoToken}</span></div>` +
       `<ol class="tlist">${list.map(([k,n,d,u])=>`
         <li class="task">${icon(taskIcon[k])}<p>${T.tk[k].replace('{n}', n)}</p>
-          <div class="gets" aria-label="${T.detector} ${d}, ${T.ufoToken} ${u}">${det1}${d}</span><i>+</i>${tok1}${u}</span></div></li>`).join('')}</ol>`;
+          <div class="gets" aria-label="${T.detector} ${d}, ${T.ufoToken} ${u}"><span>${icon('i-detector')}${d}</span><i>+</i><span>${icon('i-ufocoin')}${u}</span></div></li>`).join('')}</ol>`;
   }
   $('#stabs').addEventListener('click', e => {
     const b = e.target.closest('[data-stage]'); if(!b) return;
@@ -989,6 +941,15 @@
     curStage = (curStage + (e.key==='ArrowRight'?1:5)) % 6; renderTasks(); $('#st'+curStage).focus();
   });
 
+  // title + postmark centred together on the scene
+  function layoutTitle(){
+    const t = $('#sceneTitle'), pm = $('#pmMark'), size = 120, gap = 16;
+    let w = 0; try{ w = t.getComputedTextLength(); }catch(e){}
+    const x0 = 450 - (w + gap + size) / 2;
+    t.setAttribute('x', x0.toFixed(1));
+    pm.setAttribute('transform', `translate(${(x0 + w + gap).toFixed(1)} 98)`);
+  }
+
   function applyLang(code){
     if(!I18N[code]) code = 'zh';
     T = I18N[code];
@@ -998,9 +959,9 @@
     $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T[el.dataset.i18nAria]));
     $$('[data-key]').forEach(el => el.setAttribute('aria-label', T[el.dataset.key]));
     $('#sceneTitle').textContent = T.event;
-    $('#infoList').innerHTML = T.infoList.map(s=>`<li>${s}</li>`).join('');
+    document.title = T.event;
     renderBlitz(); renderWeek(); renderRound('r1'); renderRound('r2'); renderTasks();
-    fitSvgText();
+    fitSvgText(); layoutTitle();
     try{ localStorage.setItem('cv-lang', code); }catch(e){}
   }
 
@@ -1013,7 +974,6 @@
     if(el.dataset.open === 'dlgSoon') $('#hSoon').textContent = T[el.dataset.key];
     document.getElementById(el.dataset.open).showModal();
   }));
-  bindOpen($('#btnInfo'), () => $('#dlgInfo').showModal());
   $$('dialog').forEach(d => {
     d.querySelector('.close').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if(e.target === d) d.close(); });
@@ -1034,7 +994,7 @@
   let saved = null;
   try{ saved = new URLSearchParams(location.search).get('lang') || localStorage.getItem('cv-lang'); }catch(e){}
   applyLang(saved || 'zh');
-  if(document.fonts) document.fonts.ready.then(fitSvgText);
+  if(document.fonts) document.fonts.ready.then(()=>{ fitSvgText(); layoutTitle(); });
 })();
 </script>
 </body>
