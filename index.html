@@ -92,6 +92,48 @@
   .note b{color:#ffe36e}
   .ico{display:inline-block;width:22px;height:22px;vertical-align:-6px;flex:none}
 
+  /* guide */
+  .topbar{justify-content:space-between;align-items:center;gap:8px}
+  .guide-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px 6px 8px;border-radius:999px;cursor:pointer;
+    font-weight:900;font-size:15px;color:var(--brown);background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border:2px solid var(--goldEdge);box-shadow:0 2px 0 var(--goldEdge)}
+  .guide-btn svg{width:24px;height:24px}
+  .gsec{margin:0 0 14px}
+  .gsec h3{margin:0 0 8px;font-size:16px;color:var(--gold2);display:flex;align-items:center;gap:6px}
+  .gsec h3 svg{width:24px;height:24px}
+  .flow{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .flow li{padding:8px 10px;border-radius:12px;background:var(--panel2);border:1px solid #22348f}
+  .chain{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+  .chain svg{width:34px;height:34px;flex:none}
+  .chain .ar{width:18px;height:18px;color:var(--cyan)}
+  .chain .op{font-family:var(--num);font-size:18px;color:var(--muted)}
+  .flow p{margin:4px 0 0;font-size:13px;line-height:1.4;color:#dfe8ff}
+  .dgrid{display:grid;grid-template-columns:5.4em repeat(7,minmax(0,1fr));gap:3px;align-items:center;text-align:center;font-size:12px}
+  .dgrid .h{font-weight:900;color:var(--muted);font-size:11.5px}
+  .dgrid .rl{text-align:left;font-weight:900;font-size:11.5px;display:flex;align-items:center;gap:2px;overflow-wrap:anywhere}
+  .dgrid .rl svg{width:16px;height:16px;flex:none}
+  .dgrid svg.ic{width:24px;height:24px;display:block;margin:0 auto}
+  .dgrid .val{display:block;font-family:var(--num);font-size:12px;letter-spacing:-.02em;white-space:nowrap}
+  @media (max-width:400px){.dgrid .val{font-size:10px}.dgrid svg.ic{width:20px;height:20px}}
+  .pr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-family:var(--num);font-size:13px;color:#0a1046;margin:0 auto}
+  .pr.p1{background:#3fd17a}.pr.p2{background:#ffd23a}.pr.p3{background:#ff9a3a}.pr.px{background:#4a5590;color:#c9d2ff}
+  .bar{height:14px;border-radius:7px;background:rgba(255,255,255,.08)}
+  .bar.on{background:linear-gradient(#5ff2ff,#3fa8ff)}
+  .legend2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 0;font-size:12px;color:var(--muted)}
+  .legend2 span{display:inline-flex;align-items:center;gap:4px}
+  .legend2 .pr{width:18px;height:18px;font-size:11px;margin:0}
+  .tl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;font-weight:700}
+  .tl .track{position:relative;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(95,242,255,.35) 0 8px,transparent 8px 14px)}
+  .tl .track::after{content:"";position:absolute;right:0;top:0;bottom:0;width:22%;border-radius:8px;background:linear-gradient(90deg,#ffd23a,#ff7a1a)}
+  .tl svg{width:26px;height:26px;vertical-align:middle}
+  .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+  .case{padding:8px 4px;border-radius:12px;background:var(--panel2);border:1px solid #22348f;text-align:center;font-size:12px;line-height:1.3}
+  .case .cmp{display:block;font-family:var(--num);font-size:18px;color:#ffe36e}
+  .case svg{width:30px;height:30px;display:block;margin:4px auto}
+  .case.best{border-color:var(--gold2)}
+  .facts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .facts li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.35;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.04)}
+  .facts svg{width:26px;height:26px;flex:none}
+
   /* blitz: reward tiles */
   .legend{margin:0 0 8px;font-size:12px;color:var(--muted)}
   .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
@@ -154,6 +196,28 @@
   }
   .stabs button[aria-selected="true"]{color:#3a0a80;background:linear-gradient(#ffe0ff,#ff8fe8);border-color:#a01f9a;box-shadow:0 3px 0 #a01f9a}
   .stabs .num{display:none}
+  @media (max-width:360px){
+    .guide-btn{padding:6px 10px 6px 6px;font-size:14px}
+    .lang select{padding:7px 28px 7px 32px;font-size:14px;background-position:right 9px center}
+    .lang svg{left:9px}
+    .wd{padding:4px 6px;gap:4px}
+    .stat svg{width:24px;height:24px}
+    .stat .v{font-size:15px}
+    .tabs button{padding:5px 16px;min-height:36px}
+    .tip{font-size:13.5px;padding:4px 8px}
+    .tip svg{width:24px;height:24px}
+    .rt{font-size:11px}
+    .rt .n{width:26px}.rt .u{width:32px}
+    .lvn{width:19px;height:19px;font-size:11px}
+    .rt td.c{font-size:12.5px}
+    .rw2{font-size:9.5px}
+    .rw2 svg{width:18px;height:18px}
+    .rw2 b{font-size:11.5px}
+    .gnote{font-size:12px}
+    .task{padding:5px 6px;gap:6px}
+    .task p{font-size:12.5px}
+    .tsum{padding:4px 8px}
+  }
   @media (max-width:520px){.stabs .full{display:none}.stabs .num{display:inline;font-family:var(--num);font-weight:400;font-size:19px}}
   .tsum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px;padding:6px 10px;border-radius:12px;background:var(--panel2);border:2px solid #22348f;font-size:13px}
   .tsum strong{color:var(--gold2)}
@@ -301,14 +365,24 @@
   </symbol>
   <path id="pmArc" d="M19 60a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/>
   <symbol id="postmark" viewBox="0 0 120 120">
-    <g fill="none" stroke="#ff5a4f" stroke-width="3">
+    <circle cx="60" cy="60" r="57" fill="#0a1450" opacity=".82"/>
+    <g fill="none" stroke="#ff9a1f" stroke-width="3">
       <circle cx="60" cy="60" r="55" stroke-dasharray="4 3"/><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="31"/>
     </g>
-    <text font-size="12" font-weight="900" fill="#ff5a4f" letter-spacing="2"><textPath href="#pmArc">★ 大佬群CSL 製作 ★ 宇宙之旅 ★</textPath></text>
-    <text x="60" y="58" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#ff5a4f">CSL</text>
-    <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#ff5a4f" letter-spacing="1">大佬群</text>
-    <path d="M44 82q4-3 8 0t8 0 8 0 8 0" stroke="#ff5a4f" stroke-width="2.5" fill="none"/>
+    <text font-size="12" font-weight="900" fill="#ff9a1f" letter-spacing="2"><textPath href="#pmArc">★ 大佬群CSL 製作 ★ 宇宙之旅 ★</textPath></text>
+    <text x="60" y="58" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#ff9a1f">CSL</text>
+    <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#ff9a1f" letter-spacing="1">大佬群</text>
+    <path d="M44 82q4-3 8 0t8 0 8 0 8 0" stroke="#ff9a1f" stroke-width="2.5" fill="none"/>
   </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="#fff6d0" stroke="#4a2300" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 9h3M6 12h3M15 9h3M15 12h3" stroke="#4a2300" stroke-width="1.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-payback" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="8" fill="url(#gFrame)" stroke="#2a1580" stroke-width="3" transform="rotate(-8 32 32)"/><rect x="25" y="20" width="14" height="24" rx="4" fill="#3fd17a" stroke="#0e4c2a" stroke-width="2.5" transform="rotate(-8 32 32)"/><path d="M16 10c10-8 26-6 32 4l4-4v12H40l4-4c-6-8-16-10-28-8z" fill="#ffb52a" stroke="#8a4a00" stroke-width="2"/><path d="M48 54c-10 8-26 6-32-4l-4 4V42h12l-4 4c6 8 16 10 28 8z" fill="#ffb52a" stroke="#8a4a00" stroke-width="2"/></symbol>
+  <symbol id="i-alien" viewBox="0 0 64 64"><path d="M6 46c0-8 10-14 26-14s26 6 26 14c-2 6-12 10-26 10S8 52 6 46z" fill="#f2f6ff" stroke="#3a4a8a" stroke-width="3"/><circle cx="32" cy="28" r="18" fill="#9fe6ff" opacity=".45" stroke="#e8fbff" stroke-width="2.5"/><ellipse cx="32" cy="32" rx="13" ry="12" fill="#3fd13a" stroke="#145a10" stroke-width="2.5"/><ellipse cx="26" cy="30" rx="5" ry="4" fill="#5a2a9a"/><ellipse cx="38" cy="30" rx="5" ry="4" fill="#5a2a9a"/></symbol>
+  <symbol id="i-hold" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#4a5590" stroke="#c9d2ff" stroke-width="3"/><rect x="22" y="19" width="7" height="26" rx="2" fill="#fff"/><rect x="35" y="19" width="7" height="26" rx="2" fill="#fff"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#3fd17a" stroke="#145a36" stroke-width="3"/><path d="M19 33l9 9 18-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18l-1-11 6 5 4-7 4 7 6-5-1 11z" fill="#ffd23a" stroke="#8a4a00" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="#9fc4ff"/><path d="M3 21c1-5 5-7 9-7s8 2 9 7z" fill="#9fc4ff"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 64 64"><path d="M8 12h48v30H28l-12 10v-10H8z" fill="#fff" stroke="#1a3d8a" stroke-width="3" stroke-linejoin="round"/><path d="M36 17 26 30h7l-3 9 11-13h-7z" fill="#3fb6e8" stroke="#0e4c7a" stroke-width="1.5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="10" fill="none" stroke="#5ff2ff" stroke-width="2"/>
     <path d="M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z" fill="none" stroke="#5ff2ff" stroke-width="2"/>
@@ -317,6 +391,7 @@
 
 <div class="wrap">
   <div class="topbar">
+    <button class="guide-btn" id="btnGuide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg><span data-i18n="guide">攻略</span></button>
     <label class="lang">
       <svg aria-hidden="true"><use href="#i-globe"/></svg>
       <select id="langSel" aria-label="Language">
@@ -410,7 +485,7 @@
       <use class="float" href="#coin" x="110" y="1060" width="70" height="70"/>
 
       <text id="sceneTitle" x="170" text-anchor="start" y="205" font-family="Lilita One,Noto Sans TC,sans-serif" font-weight="900" font-size="96" fill="url(#titleG)" stroke="#3a1a80" stroke-width="10" paint-order="stroke" data-fit="680">宇宙之旅</text>
-      <g id="pmMark" transform="translate(640 100)"><g transform="rotate(-12 60 60)"><use href="#postmark" width="120" height="120"/></g></g>
+      <g id="pmMark" style="filter:drop-shadow(0 0 3px #0a1240) drop-shadow(0 0 1px #0a1240)" transform="translate(640 100)"><g transform="rotate(-12 60 60)"><use href="#postmark" width="120" height="120"/></g></g>
       <text x="450" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke" data-i18n="sub1" data-fit="640">探索所有星際活動</text>
       <text x="450" y="332" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke" data-i18n="sub2" data-fit="640">贏取超級大獎！</text>
 
@@ -585,6 +660,15 @@
   </div>
 </dialog>
 
+<dialog id="dlgGuide" aria-labelledby="hGuide">
+  <div class="dlg-head">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>
+    <h2 id="hGuide" data-i18n="guide"></h2>
+    <button class="close" data-i18n-aria="close">✕</button>
+  </div>
+  <div class="dlg-body" id="guideBody"></div>
+</dialog>
+
 <dialog id="dlgSoon" aria-labelledby="hSoon">
   <div class="dlg-head">
     <svg aria-hidden="true" viewBox="0 0 60 40"><use href="#i-ufo"/></svg>
@@ -623,15 +707,15 @@
       blitzSub:'Claim each reward when your total draws reach it', colLv:'Stage', colReach:'Draws', colReward:'Reward',
       u:{spin:'Spins',gem:'Gems',potion:'Potions'}, seasonChest:'Seasonal Chest', chest:'Chest',
       dailySub:'Hit the daily goal to collect Cosmic Bits', attack:'Attacks', raid:'Raids', bitsName:'Cosmic Bits', adv:'Advanced',
-      today:'Today', days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+      today:'Today', days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
       dailyNote:'Pink numbers are the advanced goal. Bits shown are the total for finishing all of that day’s quests.',
       runSub:'Spend UFOs to climb levels and win ranking prizes', round1:'Round 1', round2:'Round 2',
       lv:'Level {n}', clear:'Level reward', rank:'Ranking prizes', places:['1st','2nd','3rd'],
       grand:'Grand prize', totalCost:'Total cost', bet1:'All levels at 1x bet', tipKey:'To rank high',
       r1Tip:'Save 290 UFOs and spend them all at 10x', r1Grand:'Goes to the player who spends the most UFOs before the race ends.',
       r2Tip:'Finish the last level in 1st place to win the grand prize', r2Grand:'Goes to 1st place with the most UFOs when time runs out.', allLv:'All levels' },
-    vi:{ locale:'vi', event:'Hành Trình Vũ Trụ', sub1:'Khám phá mọi sự kiện liên ngân hà', sub2:'và thắng lớn!',
-      bits:'Hoàn Mảnh', daily:'Nhiệm Vụ Ngày', blitz:'Chớp Nhoáng Ngân Hà', tasks:'Nhiệm Vụ', run:'Đua Ngân Hà',
+    vi:{ locale:'vi', event:'Du Hành Vũ Trụ', sub1:'Khám phá mọi sự kiện liên ngân hà', sub2:'và thắng lớn!',
+      bits:'Hoàn Mảnh', daily:'Nhiệm Vụ Ngày', blitz:'Chớp Nhoáng', tasks:'Nhiệm Vụ', run:'Đua Ngân Hà',
       soon:'Thông tin mục này đang được cập nhật. Hãy quay lại sau.', close:'Đóng', info:'Giới thiệu sự kiện',
       blitzSub:'Nhận thưởng khi tổng lượt rút đạt mốc', colLv:'Mốc', colReach:'Lượt rút', colReward:'Phần thưởng',
       u:{spin:'lượt quay',gem:'đá quý',potion:'bình thuốc'}, seasonChest:'Rương mùa', chest:'Rương',
@@ -644,7 +728,7 @@
       r1Tip:'Để dành 290 UFO và dùng hết ở cược 10x', r1Grand:'Dành cho người dùng nhiều UFO nhất trước khi cuộc đua kết thúc.',
       r2Tip:'Về nhất ở màn cuối để nhận giải lớn', r2Grand:'Dành cho hạng 1 dùng nhiều UFO nhất khi hết giờ.', allLv:'Tất cả các màn' },
     ja:{ locale:'ja', event:'宇宙の旅', sub1:'銀河のイベントを探検して', sub2:'大当たりを狙おう！',
-      bits:'ビッツ還元', daily:'デイリークエスト', blitz:'ギャラクティック・ブリッツ', tasks:'タスク', run:'ギャラクティック・ラン',
+      bits:'ビッツ還元', daily:'デイリー', blitz:'銀河ブリッツ', tasks:'タスク', run:'銀河ラン',
       soon:'このコーナーの情報は準備中です。後でまた確認してください。', close:'閉じる', info:'イベント説明',
       blitzSub:'累計ドロー数が到達すると受け取れます', colLv:'段階', colReach:'累計ドロー', colReward:'報酬',
       u:{spin:'スピン',gem:'ジェム',potion:'ポーション'}, seasonChest:'シーズンチェスト', chest:'チェスト',
@@ -669,7 +753,7 @@
       grand:'최종 대상', totalCost:'총 비용', bet1:'전 단계 1배 베팅', tipKey:'상위권 팁',
       r1Tip:'UFO 290개를 모아 10배로 한 번에 사용', r1Grand:'레이스 종료 전 UFO를 가장 많이 사용한 플레이어에게 지급됩니다.',
       r2Tip:'마지막 단계를 1위로 완료하면 대상 획득', r2Grand:'시간 종료 시 UFO를 가장 많이 사용한 1위에게 지급됩니다.', allLv:'전체 단계' },
-    th:{ locale:'th', event:'การเดินทางสู่จักรวาล', sub1:'สำรวจทุกกิจกรรมข้ามกาแล็กซี', sub2:'แล้วรับรางวัลใหญ่!',
+    th:{ locale:'th', event:'ท่องจักรวาล', sub1:'สำรวจทุกกิจกรรมข้ามกาแล็กซี', sub2:'แล้วรับรางวัลใหญ่!',
       bits:'คืนบิตส์', daily:'ภารกิจรายวัน', blitz:'กาแล็กติกบลิตซ์', tasks:'งาน', run:'กาแล็กติกรัน',
       soon:'ข้อมูลส่วนนี้กำลังรวบรวม กลับมาดูใหม่ภายหลัง', close:'ปิด', info:'รายละเอียดกิจกรรม',
       blitzSub:'รับรางวัลเมื่อจำนวนการสุ่มสะสมถึงเป้า', colLv:'ขั้น', colReach:'การสุ่มสะสม', colReward:'รางวัล',
@@ -682,7 +766,7 @@
       grand:'รางวัลใหญ่', totalCost:'ค่าใช้จ่ายรวม', bet1:'ทุกด่านที่เดิมพัน 1 เท่า', tipKey:'เคล็ดลับติดอันดับ',
       r1Tip:'เก็บ UFO 290 ลำ แล้วใช้หมดที่เดิมพัน 10 เท่า', r1Grand:'มอบให้ผู้เล่นที่ใช้ UFO มากที่สุดก่อนการแข่งขันจบ',
       r2Tip:'จบด่านสุดท้ายเป็นอันดับ 1 เพื่อรับรางวัลใหญ่', r2Grand:'มอบให้อันดับ 1 ที่ใช้ UFO มากที่สุดเมื่อหมดเวลา', allLv:'ทุกด่าน' },
-    id:{ locale:'id', event:'Perjalanan Kosmik', sub1:'Jelajahi semua event antargalaksi', sub2:'dan menangkan hadiah BESAR!',
+    id:{ locale:'id', event:'Jelajah Kosmik', sub1:'Jelajahi semua event antargalaksi', sub2:'dan menangkan hadiah BESAR!',
       bits:'Bits Kembali', daily:'Misi Harian', blitz:'Kilat Galaksi', tasks:'Tugas', run:'Lari Galaksi',
       soon:'Info bagian ini masih dikumpulkan. Cek lagi nanti.', close:'Tutup', info:'Tentang event',
       blitzSub:'Ambil hadiah saat total tarikan mencapai target', colLv:'Tahap', colReach:'Tarikan', colReward:'Hadiah',
@@ -691,30 +775,30 @@
       today:'Hari ini', days:['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'],
       dailyNote:'Angka merah muda adalah target lanjutan. Jumlah Bits adalah total jika semua misi hari itu selesai.',
       runSub:'Gunakan UFO untuk naik level dan rebut hadiah peringkat', round1:'Ronde 1', round2:'Ronde 2',
-      lv:'Level {n}', clear:'Hadiah level', rank:'Hadiah peringkat', places:['Peringkat 1','Peringkat 2','Peringkat 3'],
+      lv:'Level {n}', clear:'Hadiah level', rank:'Hadiah peringkat', places:['Juara 1','Juara 2','Juara 3'],
       grand:'Hadiah utama', totalCost:'Total biaya', bet1:'Semua level dengan taruhan 1x', tipKey:'Agar masuk peringkat',
       r1Tip:'Simpan 290 UFO lalu habiskan dengan taruhan 10x', r1Grand:'Untuk pemain yang memakai UFO terbanyak sebelum balapan berakhir.',
       r2Tip:'Selesaikan level terakhir di posisi 1 untuk menang hadiah utama', r2Grand:'Untuk peringkat 1 dengan UFO terbanyak saat waktu habis.', allLv:'Semua level' },
-    es:{ locale:'es', event:'Viaje Cósmico', sub1:'Explora todos los eventos intergalácticos', sub2:'¡y gana a lo GRANDE!',
-      bits:'Reembolso de Bits', daily:'Misiones diarias', blitz:'Blitz Galáctico', tasks:'Tareas', run:'Carrera Galáctica',
+    es:{ locale:'es', event:'Viaje Cósmico', sub1:'Explora los eventos galácticos', sub2:'¡y gana a lo GRANDE!',
+      bits:'Canje de Bits', daily:'Diarias', blitz:'Blitz Galáctico', tasks:'Tareas', run:'Carrera Galáctica',
       soon:'La información de esta sección aún se está reuniendo. Vuelve más tarde.', close:'Cerrar', info:'Sobre el evento',
       blitzSub:'Reclama cada premio al alcanzar el total de tiradas', colLv:'Etapa', colReach:'Tiradas', colReward:'Premio',
       u:{spin:'tiradas',gem:'gemas',potion:'pociones'}, seasonChest:'Cofre de temporada', chest:'Cofre',
       dailySub:'Cumple el objetivo del día para reunir Bits Cósmicos', attack:'Ataques', raid:'Asaltos', bitsName:'Bits Cósmicos', adv:'Avanzado',
-      today:'Hoy', days:['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],
+      today:'Hoy', days:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],
       dailyNote:'Los números rosas son el objetivo avanzado. Los Bits indicados son el total al completar todas las misiones del día.',
       runSub:'Gasta OVNIs para subir de nivel y ganar premios de clasificación', round1:'Ronda 1', round2:'Ronda 2',
       lv:'Nivel {n}', clear:'Premio del nivel', rank:'Premios por puesto', places:['1.º','2.º','3.º'],
       grand:'Gran premio', totalCost:'Coste total', bet1:'Todos los niveles con apuesta x1', tipKey:'Para quedar arriba',
       r1Tip:'Guarda 290 OVNIs y gástalos todos con apuesta x10', r1Grand:'Para quien gaste más OVNIs antes de que termine la carrera.',
       r2Tip:'Termina el último nivel en 1.er lugar para ganar el gran premio', r2Grand:'Para el 1.er puesto con más OVNIs al acabar el tiempo.', allLv:'Todos los niveles' },
-    pt:{ locale:'pt-BR', event:'Viagem Cósmica', sub1:'Explore todos os eventos intergalácticos', sub2:'e ganhe MUITO!',
-      bits:'Reembolso de Bits', daily:'Missões diárias', blitz:'Blitz Galáctico', tasks:'Tarefas', run:'Corrida Galáctica',
+    pt:{ locale:'pt-BR', event:'Viagem Cósmica', sub1:'Explore os eventos galácticos', sub2:'e ganhe MUITO!',
+      bits:'Troca de Bits', daily:'Diárias', blitz:'Blitz Galáctico', tasks:'Tarefas', run:'Corrida Galáctica',
       soon:'As informações desta seção ainda estão sendo reunidas. Volte mais tarde.', close:'Fechar', info:'Sobre o evento',
       blitzSub:'Resgate cada prêmio quando o total de sorteios chegar lá', colLv:'Etapa', colReach:'Sorteios', colReward:'Prêmio',
       u:{spin:'giros',gem:'gemas',potion:'poções'}, seasonChest:'Baú sazonal', chest:'Baú',
       dailySub:'Cumpra a meta do dia para juntar Bits Cósmicos', attack:'Ataques', raid:'Saques', bitsName:'Bits Cósmicos', adv:'Avançado',
-      today:'Hoje', days:['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],
+      today:'Hoje', days:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],
       dailyNote:'Números rosa são a meta avançada. Os Bits mostrados são o total ao concluir todas as missões do dia.',
       runSub:'Gaste OVNIs para subir de nível e ganhar prêmios de ranking', round1:'Rodada 1', round2:'Rodada 2',
       lv:'Nível {n}', clear:'Prêmio do nível', rank:'Prêmios de ranking', places:['1º','2º','3º'],
@@ -754,7 +838,7 @@
       tk:{reqSpins:'ขอสปินในแชททีม ×{n}', collectBits:'สะสมคอสมิกบิตส์ {n} ชิ้น', openChests:'เปิดหีบประจำฤดูกาล {n} ใบ', attack:'โจมตี {n} ครั้ง', useSpins:'ใช้สปิน {n} ครั้ง',
         collectCards:'รับการ์ด {n} ใบ', spendGems:'ใช้อัญมณี {n} เม็ด', raid:'บุกปล้น {n} ครั้ง', feedPet:'ให้อาหารสัตว์เลี้ยง {n} ครั้ง', attackTiger:'โจมตีร่วมกับเสือ {n} ครั้ง',
         raidFox:'บุกปล้นร่วมกับจิ้งจอก {n} ครั้ง', buy:'ซื้อสินค้าในร้าน {n} ครั้ง', spendTokens:'ใช้โทเค็น {n} เหรียญ'} },
-    id:{ stageN:'Tahap {n}', tasksSub:'Selesaikan tiap tahap untuk membuka tahap berikutnya', detector:'Detektor', ufoToken:'Token UFO', stageTotal:'Total tahap',
+    id:{ stageN:'Tahap {n}', tasksSub:'Selesaikan tiap tahap untuk membuka tahap berikutnya', detector:'Detektor', ufoToken:'Token UFO', stageTotal:'Total',
       tasksNote:'Item yang dibeli dengan mata uang dalam game tidak dihitung dalam progres.', tasksInfo:'Tugas: 6 tahap, masing-masing 5 tugas, berhadiah Detektor dan Token UFO.',
       tk:{reqSpins:'Minta putaran di chat tim ×{n}', collectBits:'Kumpulkan {n} Bits Kosmik', openChests:'Buka {n} peti musiman', attack:'Serang {n} kali', useSpins:'Gunakan {n} putaran',
         collectCards:'Dapatkan {n} kartu', spendGems:'Habiskan {n} permata', raid:'Serbu {n} kali', feedPet:'Beri makan peliharaan {n} kali', attackTiger:'Serang {n} kali bersama Harimau',
@@ -774,16 +858,56 @@
 
   const EXTRA = {
     zh:{saveTip:'存到 290 幽浮代幣再開', blitzLegend:'右上角數字為所需累計抽數', colLevel:'關卡'},
-    en:{saveTip:'Save up 290 UFO Tokens before you start', blitzLegend:'Top-right number = total draws needed', colLevel:'Level'},
+    en:{saveTip:'Save up 290 UFO Tokens before you start', blitzLegend:'Top-right number = total draws needed', colLevel:'Lv'},
     vi:{saveTip:'Tích đủ 290 Xu UFO rồi mới bắt đầu', blitzLegend:'Số góc trên bên phải = tổng lượt rút cần đạt', colLevel:'Màn'},
-    ja:{saveTip:'UFOトークンを290個貯めてから始めよう', blitzLegend:'右上の数字は必要な累計ドロー数です', colLevel:'レベル'},
+    ja:{saveTip:'UFOトークンを290個貯めてから始めよう', blitzLegend:'右上の数字は必要な累計ドロー数です', colLevel:'Lv'},
     ko:{saveTip:'UFO 토큰을 290개 모은 뒤 시작하세요', blitzLegend:'오른쪽 위 숫자는 필요한 누적 뽑기 수입니다', colLevel:'단계'},
     th:{saveTip:'สะสมโทเค็น UFO ให้ครบ 290 ก่อนค่อยเริ่ม', blitzLegend:'ตัวเลขมุมขวาบนคือจำนวนการสุ่มสะสมที่ต้องการ', colLevel:'ด่าน'},
-    id:{saveTip:'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend:'Angka kanan atas = total tarikan yang dibutuhkan', colLevel:'Level'},
-    es:{saveTip:'Junta 290 Fichas OVNI antes de empezar', blitzLegend:'El número de arriba a la derecha = tiradas totales necesarias', colLevel:'Nivel'},
-    pt:{saveTip:'Junte 290 Fichas de OVNI antes de começar', blitzLegend:'Número no canto superior direito = total de sorteios necessários', colLevel:'Nível'}
+    id:{saveTip:'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend:'Angka kanan atas = total tarikan yang dibutuhkan', colLevel:'Lv'},
+    es:{saveTip:'Junta 290 Fichas OVNI antes de empezar', blitzLegend:'El número de arriba a la derecha = tiradas totales necesarias', colLevel:'Lv'},
+    pt:{saveTip:'Junte 290 Fichas de OVNI antes de começar', blitzLegend:'Número no canto superior direito = total de sorteios necessários', colLevel:'Lv'}
   };
   for(const k in EXTRA) Object.assign(I18N[k], EXTRA[k]);
+
+  const GUIDE = {
+    zh:{guide:'攻略', gLoop:'遊玩流程', gSpin:'轉到錘子或豬，收集碎片', gExchange:'碎片回饋：換 UFO、寶石、旋轉', gTasks:'任務送碎片＋UFO，6 階段全清拿更多', gUse:'UFO 用來抽獎，花越多競速排名越高', gAsk:'請隊友送能量，任務解更快',
+      gDaily:'每日任務難易度', gPrio:'優先', gSkip:'可略過', gVip:'VIP', gNormal:'一般', gTeam:'以團隊活動門檻為準',
+      gRun:'銀河競速怎麼跑', gTime:'週四 17:00', gEnd:'週一結束', gSave:'先存代幣，結束前再一次投入', gHold:'先別投入', gRival:'看對手再衝第一', gFirst:'第一約需 20 萬+ 旋轉', gLv14:'1–13 關人人有，大獎只給第一', gDrop:'代幣不夠就放棄大獎，保住 1–13',
+      daysShort:['一','二','三','四','五','六','日']},
+    en:{guide:'Guide', gLoop:'How it works', gSpin:'Land hammers or pigs to collect Bits', gExchange:'Bits Payback: trade for UFOs, gems, spins', gTasks:'Tasks give Bits + UFOs; clear all 6 for more', gUse:'Draw with UFOs; spend more to rank higher', gAsk:'Ask teammates for spins to clear tasks faster',
+      gDaily:'Daily difficulty', gPrio:'Order', gSkip:'Skip', gVip:'VIP', gNormal:'Free', gTeam:'Team goals come first',
+      gRun:'Galactic Run plan', gTime:'Thu 17:00', gEnd:'Mon end', gSave:'Save tokens, spend all near the end', gHold:'Hold', gRival:'Check rivals first', gFirst:'1st ≈ 200K+ spins', gLv14:'1–13 for all; grand prize to 1st only', gDrop:'Short on tokens? Keep 1–13, skip the grand prize',
+      daysShort:['M','T','W','T','F','S','S']},
+    vi:{guide:'Mẹo', gLoop:'Cách chơi', gSpin:'Quay trúng búa hoặc heo để nhận Mảnh', gExchange:'Hoàn Mảnh: đổi UFO, đá quý, lượt quay', gTasks:'Nhiệm vụ tặng Mảnh + UFO; xong 6 giai đoạn được thêm', gUse:'Dùng UFO để rút; dùng nhiều, hạng cao', gAsk:'Nhờ đội tặng lượt quay để làm nhanh hơn',
+      gDaily:'Độ khó mỗi ngày', gPrio:'Ưu tiên', gSkip:'Bỏ qua', gVip:'VIP', gNormal:'Thường', gTeam:'Ưu tiên mục tiêu của đội',
+      gRun:'Cách đua', gTime:'T5 17:00', gEnd:'Hết T2', gSave:'Để dành xu, dùng hết lúc gần kết thúc', gHold:'Chờ', gRival:'Xem đối thủ trước', gFirst:'Hạng 1 ≈ 200K+ lượt quay', gLv14:'1–13 ai cũng có; giải lớn cho hạng 1', gDrop:'Thiếu xu thì giữ 1–13, bỏ giải lớn',
+      daysShort:['T2','T3','T4','T5','T6','T7','CN']},
+    ja:{guide:'攻略', gLoop:'遊び方', gSpin:'ハンマーかブタを当ててビッツ獲得', gExchange:'ビッツ還元：UFO・ジェム・スピンと交換', gTasks:'タスクでビッツ＋UFO、全6ステージでさらに', gUse:'UFOでドロー、多く使うほど上位に', gAsk:'チームにスピンを頼むとタスクが早い',
+      gDaily:'デイリー難易度', gPrio:'優先', gSkip:'見送り', gVip:'VIP', gNormal:'一般', gTeam:'チーム目標を優先',
+      gRun:'ランの進め方', gTime:'木 17:00', gEnd:'月 終了', gSave:'トークンを貯めて終了間際に使う', gHold:'待つ', gRival:'ライバルを確認', gFirst:'1位は約20万スピン以上', gLv14:'1–13は全員、グランプリは1位のみ', gDrop:'足りなければ1–13を確保',
+      daysShort:['月','火','水','木','金','土','日']},
+    ko:{guide:'공략', gLoop:'진행 순서', gSpin:'망치나 돼지를 맞혀 비츠 모으기', gExchange:'비츠 페이백: UFO·보석·스핀 교환', gTasks:'과제로 비츠+UFO, 6스테이지 완료 시 추가', gUse:'UFO로 뽑기, 많이 쓸수록 상위권', gAsk:'팀원에게 스핀을 요청하면 더 빨라요',
+      gDaily:'일일 난이도', gPrio:'우선', gSkip:'건너뛰기', gVip:'VIP', gNormal:'일반', gTeam:'팀 목표가 우선',
+      gRun:'갤럭틱 런 공략', gTime:'목 17:00', gEnd:'월 종료', gSave:'토큰을 모았다가 끝날 때 사용', gHold:'대기', gRival:'상대 먼저 확인', gFirst:'1위는 약 20만+ 스핀', gLv14:'1–13단계는 모두, 대상은 1위만', gDrop:'부족하면 1–13만 확보',
+      daysShort:['월','화','수','목','금','토','일']},
+    th:{guide:'เคล็ดลับ', gLoop:'วิธีเล่น', gSpin:'หมุนให้ได้ค้อนหรือหมูเพื่อเก็บบิตส์', gExchange:'คืนบิตส์: แลก UFO อัญมณี สปิน', gTasks:'งานให้บิตส์ + UFO ครบ 6 ขั้นได้เพิ่ม', gUse:'ใช้ UFO สุ่ม ใช้มากอันดับสูง', gAsk:'ขอสปินจากทีมเพื่อทำงานเร็วขึ้น',
+      gDaily:'ความยากรายวัน', gPrio:'ลำดับ', gSkip:'ข้าม', gVip:'VIP', gNormal:'ทั่วไป', gTeam:'ยึดเป้าทีมก่อน',
+      gRun:'แผนการวิ่ง', gTime:'พฤ. 17:00', gEnd:'จบ จ.', gSave:'เก็บโทเค็นไว้ ใช้ทีเดียวใกล้จบ', gHold:'รอ', gRival:'ดูคู่แข่งก่อน', gFirst:'ที่ 1 ≈ 200K+ สปิน', gLv14:'1–13 ได้ทุกคน รางวัลใหญ่ให้ที่ 1', gDrop:'ไม่พอก็เก็บแค่ 1–13',
+      daysShort:['จ','อ','พ','พฤ','ศ','ส','อา']},
+    id:{guide:'Tips', gLoop:'Alur main', gSpin:'Dapat palu atau babi untuk kumpulkan Bits', gExchange:'Bits Kembali: tukar UFO, permata, putaran', gTasks:'Tugas beri Bits + UFO; 6 tahap tamat dapat lebih', gUse:'Tarik dengan UFO; makin banyak, makin tinggi', gAsk:'Minta putaran ke tim agar tugas cepat',
+      gDaily:'Tingkat harian', gPrio:'Urutan', gSkip:'Lewati', gVip:'VIP', gNormal:'Biasa', gTeam:'Target tim tetap utama',
+      gRun:'Strategi lari', gTime:'Kam 17:00', gEnd:'Akhir Sen', gSave:'Simpan token, pakai jelang akhir', gHold:'Tahan', gRival:'Cek lawan dulu', gFirst:'Juara 1 ≈ 200K+ putaran', gLv14:'1–13 untuk semua; hadiah utama juara 1', gDrop:'Token kurang? Amankan 1–13 saja',
+      daysShort:['Sn','Sl','Rb','Km','Jm','Sb','Mg']},
+    es:{guide:'Guía', gLoop:'Cómo funciona', gSpin:'Saca martillos o cerdos para reunir Bits', gExchange:'Reembolso: cambia por OVNIs, gemas, tiradas', gTasks:'Tareas dan Bits + OVNIs; las 6 etapas dan más', gUse:'Sortea con OVNIs; gasta más para subir', gAsk:'Pide tiradas al equipo para ir más rápido',
+      gDaily:'Dificultad diaria', gPrio:'Orden', gSkip:'Omitir', gVip:'VIP', gNormal:'Base', gTeam:'Primero la meta del equipo',
+      gRun:'Plan de carrera', gTime:'Jue 17:00', gEnd:'Fin lun', gSave:'Ahorra fichas y gástalas al final', gHold:'Espera', gRival:'Mira rivales', gFirst:'1.º ≈ 200K+ tiradas', gLv14:'1–13 para todos; gran premio al 1.º', gDrop:'¿Faltan fichas? Asegura 1–13',
+      daysShort:['L','M','X','J','V','S','D']},
+    pt:{guide:'Guia', gLoop:'Como funciona', gSpin:'Tire martelos ou porcos para juntar Bits', gExchange:'Reembolso: troque por OVNIs, gemas, giros', gTasks:'Tarefas dão Bits + OVNIs; as 6 etapas dão mais', gUse:'Sorteie com OVNIs; gaste mais para subir', gAsk:'Peça giros à equipe para ir mais rápido',
+      gDaily:'Dificuldade diária', gPrio:'Ordem', gSkip:'Pular', gVip:'VIP', gNormal:'Base', gTeam:'Meta da equipe primeiro',
+      gRun:'Plano da corrida', gTime:'Qui 17:00', gEnd:'Fim seg', gSave:'Guarde fichas e gaste no fim', gHold:'Espere', gRival:'Veja rivais', gFirst:'1º ≈ 200K+ giros', gLv14:'1–13 para todos; grande prêmio ao 1º', gDrop:'Faltam fichas? Garanta 1–13',
+      daysShort:['S','T','Q','Q','S','S','D']}
+  };
+  for(const k in GUIDE) Object.assign(I18N[k], GUIDE[k]);
 
   const HTML_LANG = {zh:'zh-Hant',en:'en',vi:'vi',ja:'ja',ko:'ko',th:'th',id:'id',es:'es',pt:'pt'};
   let T = I18N.zh;
@@ -941,6 +1065,40 @@
     curStage = (curStage + (e.key==='ArrowRight'?1:5)) % 6; renderTasks(); $('#st'+curStage).focus();
   });
 
+  function renderGuide(){
+    const A = `<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>`;
+    const I = id => icon(id);
+    const s1 = `<section class="gsec"><h3>${I('i-ufo')}${T.gLoop}</h3><ol class="flow">
+      <li><div class="chain">${I('i-spin')}${A}${I('i-hammer')}<span class="op">/</span>${I('i-pig')}${A}${I('i-cell')}</div><p>${T.gSpin}</p></li>
+      <li><div class="chain">${I('i-cell')}${A}${I('i-payback')}${A}${I('i-ufocoin')}${I('i-gem')}${I('i-spin')}</div><p>${T.gExchange}</p></li>
+      <li><div class="chain">${I('i-detector')}${A}${I('i-cell')}<span class="op">+</span>${I('i-ufocoin')}</div><p>${T.gTasks}</p></li>
+      <li><div class="chain">${I('i-ufocoin')}${A}${I('i-alien')}<span class="op">+</span>${I('i-trophy')}</div><p>${T.gUse}</p></li>
+      <li><div class="chain">${I('i-detector')}${A}${I('i-chat')}</div><p>${T.gAsk}</p></li></ol></section>`;
+    const prio = [2,1,1,0,0,3,3];
+    const vip = [1,1,1,0,0,0,0], reg = [0,1,1,0,0,0,0];
+    let g = `<div class="dgrid"><span></span>${T.daysShort.map(d=>`<span class="h">${d}</span>`).join('')}`;
+    g += `<span></span>${week.map(w=>`<span>${icon(w[0]==='attack'?'i-hammer':'i-pig','ic')}<span class="val">${w[1]}</span></span>`).join('')}`;
+    g += `<span class="rl">${T.gPrio}</span>${prio.map(p=>`<span class="pr ${p?'p'+p:'px'}">${p||'✕'}</span>`).join('')}`;
+    g += `<span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-crown"/></svg>${T.gVip}</span>${vip.map(v=>`<span class="bar${v?' on':''}"></span>`).join('')}`;
+    g += `<span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>${T.gNormal}</span>${reg.map(v=>`<span class="bar${v?' on':''}"></span>`).join('')}</div>`;
+    const s2 = `<section class="gsec"><h3>${I('i-cell')}${T.gDaily}</h3>${g}
+      <div class="legend2"><span><span class="pr p1">1</span><span class="pr p2">2</span><span class="pr p3">3</span>${T.gPrio}</span><span><span class="pr px">✕</span>${T.gSkip}</span><span>${T.gTeam}</span></div></section>`;
+    const s3 = `<section class="gsec"><h3>${I('i-trophy')}${T.gRun}</h3>
+      <div class="tl"><span>${T.gTime}</span><div class="track"></div><span>${T.gEnd}</span></div>
+      <ul class="facts"><li>${I('i-ufocoin')}<span>${T.gSave}</span></li></ul>
+      <div class="cases">
+        <div class="case"><span class="cmp">&lt; 290</span>${I('i-hold')}${T.gHold}</div>
+        <div class="case"><span class="cmp">= 290</span>${I('i-ok')}1–13</div>
+        <div class="case best"><span class="cmp">&gt; 290</span>${I('i-trophy')}1–13 + ${T.grand}</div>
+      </div>
+      <ul class="facts">
+        <li>${I('i-ok')}<span>${T.gLv14}</span></li>
+        <li>${I('i-trophy')}<span>${T.gRival} · ${T.gFirst}</span></li>
+        <li>${I('i-hold')}<span>${T.gDrop}</span></li>
+      </ul></section>`;
+    $('#guideBody').innerHTML = s1 + s2 + s3;
+  }
+
   // title + postmark centred together on the scene
   function layoutTitle(){
     const t = $('#sceneTitle'), pm = $('#pmMark'), size = 120, gap = 16;
@@ -960,7 +1118,7 @@
     $$('[data-key]').forEach(el => el.setAttribute('aria-label', T[el.dataset.key]));
     $('#sceneTitle').textContent = T.event;
     document.title = T.event;
-    renderBlitz(); renderWeek(); renderRound('r1'); renderRound('r2'); renderTasks();
+    renderBlitz(); renderWeek(); renderRound('r1'); renderRound('r2'); renderTasks(); renderGuide();
     fitSvgText(); layoutTitle();
     try{ localStorage.setItem('cv-lang', code); }catch(e){}
   }
@@ -974,6 +1132,7 @@
     if(el.dataset.open === 'dlgSoon') $('#hSoon').textContent = T[el.dataset.key];
     document.getElementById(el.dataset.open).showModal();
   }));
+  $('#btnGuide').addEventListener('click', () => $('#dlgGuide').showModal());
   $$('dialog').forEach(d => {
     d.querySelector('.close').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if(e.target === d) d.close(); });
