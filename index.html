@@ -119,9 +119,9 @@
   .bar{height:14px;border-radius:7px;background:rgba(255,255,255,.08)}
   .bar.on{background:linear-gradient(#5ff2ff,#3fa8ff)}
   .legend2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 0;font-size:12px;color:var(--muted)}
-  .legend2 span{display:inline-flex;align-items:center;gap:4px}
-  .legend2 .pr{width:18px;height:18px;font-size:11px;margin:0}
-  .tl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;font-weight:700}
+  .legend2 > span{display:inline-flex;align-items:center;gap:4px}
+  .legend2 .pr{width:18px;height:18px;font-size:11px;margin:0;flex:none}
+  .tl{display:grid;grid-template-columns:auto 1fr auto;gap:8px 8px;align-items:center;font-size:12px;font-weight:700}
   .tl .track{position:relative;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(95,242,255,.35) 0 8px,transparent 8px 14px)}
   .tl .track::after{content:"";position:absolute;right:0;top:0;bottom:0;width:22%;border-radius:8px;background:linear-gradient(90deg,#ffd23a,#ff7a1a)}
   .tl svg{width:26px;height:26px;vertical-align:middle}
@@ -382,7 +382,6 @@
   <symbol id="i-ok" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#3fd17a" stroke="#145a36" stroke-width="3"/><path d="M19 33l9 9 18-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18l-1-11 6 5 4-7 4 7 6-5-1 11z" fill="#ffd23a" stroke="#8a4a00" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="#9fc4ff"/><path d="M3 21c1-5 5-7 9-7s8 2 9 7z" fill="#9fc4ff"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 64 64"><path d="M8 12h48v30H28l-12 10v-10H8z" fill="#fff" stroke="#1a3d8a" stroke-width="3" stroke-linejoin="round"/><path d="M36 17 26 30h7l-3 9 11-13h-7z" fill="#3fb6e8" stroke="#0e4c7a" stroke-width="1.5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="10" fill="none" stroke="#5ff2ff" stroke-width="2"/>
     <path d="M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z" fill="none" stroke="#5ff2ff" stroke-width="2"/>
@@ -870,41 +869,41 @@
   for(const k in EXTRA) Object.assign(I18N[k], EXTRA[k]);
 
   const GUIDE = {
-    zh:{guide:'攻略', gLoop:'遊玩流程', gSpin:'轉到錘子或豬，收集碎片', gExchange:'碎片回饋：換 UFO、寶石、旋轉', gTasks:'任務送碎片＋UFO，6 階段全清拿更多', gUse:'UFO 用來抽獎，花越多競速排名越高', gAsk:'請隊友送能量，任務解更快',
+    zh:{guide:'攻略', gLoop:'遊玩流程', gSpin:'轉到錘子或豬，收集碎片', gExchange:'碎片回饋：換 UFO、寶石、旋轉', gTasks:'任務送碎片＋UFO，6 階段全清拿更多', gUse:'UFO 用來抽獎，花越多競速排名越高',
       gDaily:'每日任務難易度', gPrio:'優先', gSkip:'可略過', gVip:'VIP', gNormal:'一般', gTeam:'以團隊活動門檻為準',
-      gRun:'銀河競速怎麼跑', gTime:'週四 17:00', gEnd:'週一結束', gSave:'先存代幣，結束前再一次投入', gHold:'先別投入', gRival:'看對手再衝第一', gFirst:'第一約需 20 萬+ 旋轉', gLv14:'1–13 關人人有，大獎只給第一', gDrop:'代幣不夠就放棄大獎，保住 1–13',
+      gRun:'銀河競速怎麼跑', gTime:'週四 17:00 前', gEnd:'活動結束前', gSave:'先存代幣，結束前再一次投入', gHold:'先別投入', gRival:'看對手再衝第一', gFirst:'第一約需 20 萬+ 旋轉', gLv14:'1–13 關人人有，大獎只給第一', gDrop:'代幣不夠就放棄大獎，保住 1–13',
       daysShort:['一','二','三','四','五','六','日']},
-    en:{guide:'Guide', gLoop:'How it works', gSpin:'Land hammers or pigs to collect Bits', gExchange:'Bits Payback: trade for UFOs, gems, spins', gTasks:'Tasks give Bits + UFOs; clear all 6 for more', gUse:'Draw with UFOs; spend more to rank higher', gAsk:'Ask teammates for spins to clear tasks faster',
+    en:{guide:'Guide', gLoop:'How it works', gSpin:'Land hammers or pigs to collect Bits', gExchange:'Bits Payback: trade for UFOs, gems, spins', gTasks:'Tasks give Bits + UFOs; clear all 6 for more', gUse:'Draw with UFOs; spend more to rank higher',
       gDaily:'Daily difficulty', gPrio:'Order', gSkip:'Skip', gVip:'VIP', gNormal:'Free', gTeam:'Team goals come first',
-      gRun:'Galactic Run plan', gTime:'Thu 17:00', gEnd:'Mon end', gSave:'Save tokens, spend all near the end', gHold:'Hold', gRival:'Check rivals first', gFirst:'1st ≈ 200K+ spins', gLv14:'1–13 for all; grand prize to 1st only', gDrop:'Short on tokens? Keep 1–13, skip the grand prize',
+      gRun:'Galactic Run plan', gTime:'By Thu 17:00', gEnd:'By event end', gSave:'Save tokens, spend all near the end', gHold:'Hold', gRival:'Check rivals first', gFirst:'1st ≈ 200K+ spins', gLv14:'1–13 for all; grand prize to 1st only', gDrop:'Short on tokens? Keep 1–13, skip the grand prize',
       daysShort:['M','T','W','T','F','S','S']},
-    vi:{guide:'Mẹo', gLoop:'Cách chơi', gSpin:'Quay trúng búa hoặc heo để nhận Mảnh', gExchange:'Hoàn Mảnh: đổi UFO, đá quý, lượt quay', gTasks:'Nhiệm vụ tặng Mảnh + UFO; xong 6 giai đoạn được thêm', gUse:'Dùng UFO để rút; dùng nhiều, hạng cao', gAsk:'Nhờ đội tặng lượt quay để làm nhanh hơn',
+    vi:{guide:'Mẹo', gLoop:'Cách chơi', gSpin:'Quay trúng búa hoặc heo để nhận Mảnh', gExchange:'Hoàn Mảnh: đổi UFO, đá quý, lượt quay', gTasks:'Nhiệm vụ tặng Mảnh + UFO; xong 6 giai đoạn được thêm', gUse:'Dùng UFO để rút; dùng nhiều, hạng cao',
       gDaily:'Độ khó mỗi ngày', gPrio:'Ưu tiên', gSkip:'Bỏ qua', gVip:'VIP', gNormal:'Thường', gTeam:'Ưu tiên mục tiêu của đội',
-      gRun:'Cách đua', gTime:'T5 17:00', gEnd:'Hết T2', gSave:'Để dành xu, dùng hết lúc gần kết thúc', gHold:'Chờ', gRival:'Xem đối thủ trước', gFirst:'Hạng 1 ≈ 200K+ lượt quay', gLv14:'1–13 ai cũng có; giải lớn cho hạng 1', gDrop:'Thiếu xu thì giữ 1–13, bỏ giải lớn',
+      gRun:'Cách đua', gTime:'Trước 17:00 T5', gEnd:'Trước kết thúc', gSave:'Để dành xu, dùng hết lúc gần kết thúc', gHold:'Chờ', gRival:'Xem đối thủ trước', gFirst:'Hạng 1 ≈ 200K+ lượt quay', gLv14:'1–13 ai cũng có; giải lớn cho hạng 1', gDrop:'Thiếu xu thì giữ 1–13, bỏ giải lớn',
       daysShort:['T2','T3','T4','T5','T6','T7','CN']},
-    ja:{guide:'攻略', gLoop:'遊び方', gSpin:'ハンマーかブタを当ててビッツ獲得', gExchange:'ビッツ還元：UFO・ジェム・スピンと交換', gTasks:'タスクでビッツ＋UFO、全6ステージでさらに', gUse:'UFOでドロー、多く使うほど上位に', gAsk:'チームにスピンを頼むとタスクが早い',
+    ja:{guide:'攻略', gLoop:'遊び方', gSpin:'ハンマーかブタを当ててビッツ獲得', gExchange:'ビッツ還元：UFO・ジェム・スピンと交換', gTasks:'タスクでビッツ＋UFO、全6ステージでさらに', gUse:'UFOでドロー、多く使うほど上位に',
       gDaily:'デイリー難易度', gPrio:'優先', gSkip:'見送り', gVip:'VIP', gNormal:'一般', gTeam:'チーム目標を優先',
-      gRun:'ランの進め方', gTime:'木 17:00', gEnd:'月 終了', gSave:'トークンを貯めて終了間際に使う', gHold:'待つ', gRival:'ライバルを確認', gFirst:'1位は約20万スピン以上', gLv14:'1–13は全員、グランプリは1位のみ', gDrop:'足りなければ1–13を確保',
+      gRun:'ランの進め方', gTime:'木 17:00 まで', gEnd:'イベント終了まで', gSave:'トークンを貯めて終了間際に使う', gHold:'待つ', gRival:'ライバルを確認', gFirst:'1位は約20万スピン以上', gLv14:'1–13は全員、グランプリは1位のみ', gDrop:'足りなければ1–13を確保',
       daysShort:['月','火','水','木','金','土','日']},
-    ko:{guide:'공략', gLoop:'진행 순서', gSpin:'망치나 돼지를 맞혀 비츠 모으기', gExchange:'비츠 페이백: UFO·보석·스핀 교환', gTasks:'과제로 비츠+UFO, 6스테이지 완료 시 추가', gUse:'UFO로 뽑기, 많이 쓸수록 상위권', gAsk:'팀원에게 스핀을 요청하면 더 빨라요',
+    ko:{guide:'공략', gLoop:'진행 순서', gSpin:'망치나 돼지를 맞혀 비츠 모으기', gExchange:'비츠 페이백: UFO·보석·스핀 교환', gTasks:'과제로 비츠+UFO, 6스테이지 완료 시 추가', gUse:'UFO로 뽑기, 많이 쓸수록 상위권',
       gDaily:'일일 난이도', gPrio:'우선', gSkip:'건너뛰기', gVip:'VIP', gNormal:'일반', gTeam:'팀 목표가 우선',
-      gRun:'갤럭틱 런 공략', gTime:'목 17:00', gEnd:'월 종료', gSave:'토큰을 모았다가 끝날 때 사용', gHold:'대기', gRival:'상대 먼저 확인', gFirst:'1위는 약 20만+ 스핀', gLv14:'1–13단계는 모두, 대상은 1위만', gDrop:'부족하면 1–13만 확보',
+      gRun:'갤럭틱 런 공략', gTime:'목 17:00 전', gEnd:'이벤트 종료 전', gSave:'토큰을 모았다가 끝날 때 사용', gHold:'대기', gRival:'상대 먼저 확인', gFirst:'1위는 약 20만+ 스핀', gLv14:'1–13단계는 모두, 대상은 1위만', gDrop:'부족하면 1–13만 확보',
       daysShort:['월','화','수','목','금','토','일']},
-    th:{guide:'เคล็ดลับ', gLoop:'วิธีเล่น', gSpin:'หมุนให้ได้ค้อนหรือหมูเพื่อเก็บบิตส์', gExchange:'คืนบิตส์: แลก UFO อัญมณี สปิน', gTasks:'งานให้บิตส์ + UFO ครบ 6 ขั้นได้เพิ่ม', gUse:'ใช้ UFO สุ่ม ใช้มากอันดับสูง', gAsk:'ขอสปินจากทีมเพื่อทำงานเร็วขึ้น',
+    th:{guide:'เคล็ดลับ', gLoop:'วิธีเล่น', gSpin:'หมุนให้ได้ค้อนหรือหมูเพื่อเก็บบิตส์', gExchange:'คืนบิตส์: แลก UFO อัญมณี สปิน', gTasks:'งานให้บิตส์ + UFO ครบ 6 ขั้นได้เพิ่ม', gUse:'ใช้ UFO สุ่ม ใช้มากอันดับสูง',
       gDaily:'ความยากรายวัน', gPrio:'ลำดับ', gSkip:'ข้าม', gVip:'VIP', gNormal:'ทั่วไป', gTeam:'ยึดเป้าทีมก่อน',
-      gRun:'แผนการวิ่ง', gTime:'พฤ. 17:00', gEnd:'จบ จ.', gSave:'เก็บโทเค็นไว้ ใช้ทีเดียวใกล้จบ', gHold:'รอ', gRival:'ดูคู่แข่งก่อน', gFirst:'ที่ 1 ≈ 200K+ สปิน', gLv14:'1–13 ได้ทุกคน รางวัลใหญ่ให้ที่ 1', gDrop:'ไม่พอก็เก็บแค่ 1–13',
+      gRun:'แผนการวิ่ง', gTime:'ก่อน พฤ. 17:00', gEnd:'ก่อนจบกิจกรรม', gSave:'เก็บโทเค็นไว้ ใช้ทีเดียวใกล้จบ', gHold:'รอ', gRival:'ดูคู่แข่งก่อน', gFirst:'ที่ 1 ≈ 200K+ สปิน', gLv14:'1–13 ได้ทุกคน รางวัลใหญ่ให้ที่ 1', gDrop:'ไม่พอก็เก็บแค่ 1–13',
       daysShort:['จ','อ','พ','พฤ','ศ','ส','อา']},
-    id:{guide:'Tips', gLoop:'Alur main', gSpin:'Dapat palu atau babi untuk kumpulkan Bits', gExchange:'Bits Kembali: tukar UFO, permata, putaran', gTasks:'Tugas beri Bits + UFO; 6 tahap tamat dapat lebih', gUse:'Tarik dengan UFO; makin banyak, makin tinggi', gAsk:'Minta putaran ke tim agar tugas cepat',
+    id:{guide:'Tips', gLoop:'Alur main', gSpin:'Dapat palu atau babi untuk kumpulkan Bits', gExchange:'Bits Kembali: tukar UFO, permata, putaran', gTasks:'Tugas beri Bits + UFO; 6 tahap tamat dapat lebih', gUse:'Tarik dengan UFO; makin banyak, makin tinggi',
       gDaily:'Tingkat harian', gPrio:'Urutan', gSkip:'Lewati', gVip:'VIP', gNormal:'Biasa', gTeam:'Target tim tetap utama',
-      gRun:'Strategi lari', gTime:'Kam 17:00', gEnd:'Akhir Sen', gSave:'Simpan token, pakai jelang akhir', gHold:'Tahan', gRival:'Cek lawan dulu', gFirst:'Juara 1 ≈ 200K+ putaran', gLv14:'1–13 untuk semua; hadiah utama juara 1', gDrop:'Token kurang? Amankan 1–13 saja',
+      gRun:'Strategi lari', gTime:'Hingga Kam 17:00', gEnd:'Hingga akhir event', gSave:'Simpan token, pakai jelang akhir', gHold:'Tahan', gRival:'Cek lawan dulu', gFirst:'Juara 1 ≈ 200K+ putaran', gLv14:'1–13 untuk semua; hadiah utama juara 1', gDrop:'Token kurang? Amankan 1–13 saja',
       daysShort:['Sn','Sl','Rb','Km','Jm','Sb','Mg']},
-    es:{guide:'Guía', gLoop:'Cómo funciona', gSpin:'Saca martillos o cerdos para reunir Bits', gExchange:'Reembolso: cambia por OVNIs, gemas, tiradas', gTasks:'Tareas dan Bits + OVNIs; las 6 etapas dan más', gUse:'Sortea con OVNIs; gasta más para subir', gAsk:'Pide tiradas al equipo para ir más rápido',
+    es:{guide:'Guía', gLoop:'Cómo funciona', gSpin:'Saca martillos o cerdos para reunir Bits', gExchange:'Reembolso: cambia por OVNIs, gemas, tiradas', gTasks:'Tareas dan Bits + OVNIs; las 6 etapas dan más', gUse:'Sortea con OVNIs; gasta más para subir',
       gDaily:'Dificultad diaria', gPrio:'Orden', gSkip:'Omitir', gVip:'VIP', gNormal:'Base', gTeam:'Primero la meta del equipo',
-      gRun:'Plan de carrera', gTime:'Jue 17:00', gEnd:'Fin lun', gSave:'Ahorra fichas y gástalas al final', gHold:'Espera', gRival:'Mira rivales', gFirst:'1.º ≈ 200K+ tiradas', gLv14:'1–13 para todos; gran premio al 1.º', gDrop:'¿Faltan fichas? Asegura 1–13',
+      gRun:'Plan de carrera', gTime:'Hasta jue 17:00', gEnd:'Hasta el final', gSave:'Ahorra fichas y gástalas al final', gHold:'Espera', gRival:'Mira rivales', gFirst:'1.º ≈ 200K+ tiradas', gLv14:'1–13 para todos; gran premio al 1.º', gDrop:'¿Faltan fichas? Asegura 1–13',
       daysShort:['L','M','X','J','V','S','D']},
-    pt:{guide:'Guia', gLoop:'Como funciona', gSpin:'Tire martelos ou porcos para juntar Bits', gExchange:'Reembolso: troque por OVNIs, gemas, giros', gTasks:'Tarefas dão Bits + OVNIs; as 6 etapas dão mais', gUse:'Sorteie com OVNIs; gaste mais para subir', gAsk:'Peça giros à equipe para ir mais rápido',
+    pt:{guide:'Guia', gLoop:'Como funciona', gSpin:'Tire martelos ou porcos para juntar Bits', gExchange:'Reembolso: troque por OVNIs, gemas, giros', gTasks:'Tarefas dão Bits + OVNIs; as 6 etapas dão mais', gUse:'Sorteie com OVNIs; gaste mais para subir',
       gDaily:'Dificuldade diária', gPrio:'Ordem', gSkip:'Pular', gVip:'VIP', gNormal:'Base', gTeam:'Meta da equipe primeiro',
-      gRun:'Plano da corrida', gTime:'Qui 17:00', gEnd:'Fim seg', gSave:'Guarde fichas e gaste no fim', gHold:'Espere', gRival:'Veja rivais', gFirst:'1º ≈ 200K+ giros', gLv14:'1–13 para todos; grande prêmio ao 1º', gDrop:'Faltam fichas? Garanta 1–13',
+      gRun:'Plano da corrida', gTime:'Até qui 17:00', gEnd:'Até o fim', gSave:'Guarde fichas e gaste no fim', gHold:'Espere', gRival:'Veja rivais', gFirst:'1º ≈ 200K+ giros', gLv14:'1–13 para todos; grande prêmio ao 1º', gDrop:'Faltam fichas? Garanta 1–13',
       daysShort:['S','T','Q','Q','S','S','D']}
   };
   for(const k in GUIDE) Object.assign(I18N[k], GUIDE[k]);
@@ -1072,8 +1071,7 @@
       <li><div class="chain">${I('i-spin')}${A}${I('i-hammer')}<span class="op">/</span>${I('i-pig')}${A}${I('i-cell')}</div><p>${T.gSpin}</p></li>
       <li><div class="chain">${I('i-cell')}${A}${I('i-payback')}${A}${I('i-ufocoin')}${I('i-gem')}${I('i-spin')}</div><p>${T.gExchange}</p></li>
       <li><div class="chain">${I('i-detector')}${A}${I('i-cell')}<span class="op">+</span>${I('i-ufocoin')}</div><p>${T.gTasks}</p></li>
-      <li><div class="chain">${I('i-ufocoin')}${A}${I('i-alien')}<span class="op">+</span>${I('i-trophy')}</div><p>${T.gUse}</p></li>
-      <li><div class="chain">${I('i-detector')}${A}${I('i-chat')}</div><p>${T.gAsk}</p></li></ol></section>`;
+      <li><div class="chain">${I('i-ufocoin')}${A}${I('i-alien')}<span class="op">+</span>${I('i-trophy')}</div><p>${T.gUse}</p></li></ol></section>`;
     const prio = [2,1,1,0,0,3,3];
     const vip = [1,1,1,0,0,0,0], reg = [0,1,1,0,0,0,0];
     let g = `<div class="dgrid"><span></span>${T.daysShort.map(d=>`<span class="h">${d}</span>`).join('')}`;
@@ -1084,7 +1082,7 @@
     const s2 = `<section class="gsec"><h3>${I('i-cell')}${T.gDaily}</h3>${g}
       <div class="legend2"><span><span class="pr p1">1</span><span class="pr p2">2</span><span class="pr p3">3</span>${T.gPrio}</span><span><span class="pr px">✕</span>${T.gSkip}</span><span>${T.gTeam}</span></div></section>`;
     const s3 = `<section class="gsec"><h3>${I('i-trophy')}${T.gRun}</h3>
-      <div class="tl"><span>${T.gTime}</span><div class="track"></div><span>${T.gEnd}</span></div>
+      <div class="tl"><b>${T.round1}</b><div class="track"></div><span>${T.gTime}</span><b>${T.round2}</b><div class="track"></div><span>${T.gEnd}</span></div>
       <ul class="facts"><li>${I('i-ufocoin')}<span>${T.gSave}</span></li></ul>
       <div class="cases">
         <div class="case"><span class="cmp">&lt; 290</span>${I('i-hold')}${T.gHold}</div>
