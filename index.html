@@ -166,6 +166,35 @@
   .step.grand::before{content:"★";font-family:inherit}
   .step.grand p{margin:6px 0 0;font-size:13px;color:#ffe9a6;line-height:1.5}
   .round[hidden]{display:none}
+
+  /* tasks */
+  .stabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 12px}
+  @media (max-width:500px){.stabs{grid-template-columns:repeat(3,1fr)}}
+  .stabs button{
+    min-height:44px;padding:6px 4px;border-radius:12px;cursor:pointer;font-weight:900;font-size:14px;line-height:1.2;
+    color:#f3e6ff;background:linear-gradient(#a64aff,#6a1fc9);border:2px solid #3a0a80;box-shadow:0 3px 0 #3a0a80;
+  }
+  .stabs button[aria-selected="true"]{color:#3a0a80;background:linear-gradient(#ffe0ff,#ff8fe8);border-color:#a01f9a;box-shadow:0 3px 0 #a01f9a}
+  .tsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--panel2);border:2px solid #22348f;font-size:14px}
+  .tsum b{font-family:var(--num);font-weight:400;font-size:18px}
+  .tsum span{display:inline-flex;align-items:center;gap:4px}
+  .tsum svg{width:26px;height:26px}
+  .tlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:t}
+  .task{
+    display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;
+    padding:10px;border-radius:12px;background:var(--panel2);border:1px solid #22348f
+  }
+  .task > svg{width:34px;height:34px}
+  .task p{margin:0;font-size:15px;font-weight:700;line-height:1.4}
+  .gets{display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .gets span{display:inline-flex;align-items:center;gap:2px;font-family:var(--num);font-size:17px}
+  .gets svg{width:30px;height:30px}
+  .gets i{font-style:normal;color:var(--muted);font-size:14px}
+  @media (max-width:420px){
+    .task{grid-template-columns:30px minmax(0,1fr)}
+    .task > svg{width:30px;height:30px}
+    .gets{grid-column:2;justify-content:flex-start}
+  }
 </style>
 </head>
 <body>
@@ -260,6 +289,42 @@
     <path d="M28 40h8v8h-8z" fill="#ffd23a" stroke="#8a4a00" stroke-width="3"/>
     <rect x="18" y="48" width="28" height="9" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="3"/>
     <path d="M24 20l4 4 4-7 4 7 4-4-2 10H26z" fill="#3fd17a"/>
+  </symbol>
+  <!-- detector: handheld scanner -->
+  <symbol id="i-detector" viewBox="0 0 64 64">
+    <path d="M44 8c2-4 8-4 9 0" fill="none" stroke="#2a2f55" stroke-width="3"/><circle cx="53" cy="7" r="4" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="2"/>
+    <rect x="12" y="10" width="40" height="48" rx="12" fill="#4a8cff" stroke="#1a2a6a" stroke-width="3" transform="rotate(-10 32 34)"/>
+    <g transform="rotate(-10 32 34)">
+      <rect x="18" y="16" width="28" height="22" rx="6" fill="#0e2a4a" stroke="#9fe6ff" stroke-width="2"/>
+      <path d="M24 27l5 5 10-10" fill="none" stroke="#3fd17a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="24" cy="47" r="4" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="2"/>
+      <rect x="33" y="44" width="12" height="6" rx="3" fill="#bff4ff" stroke="#1a2a6a" stroke-width="2"/>
+    </g>
+  </symbol>
+  <!-- UFO token: gold hexagon coin -->
+  <symbol id="i-ufocoin" viewBox="0 0 64 64">
+    <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="3"/>
+    <path d="M32 10 51 21v22L32 54 13 43V21z" fill="#7a3ad9" stroke="#3a1080" stroke-width="2.5"/>
+    <ellipse cx="32" cy="29" rx="8" ry="7" fill="#9ff6ff" stroke="#1a3d8a" stroke-width="2"/>
+    <ellipse cx="32" cy="35" rx="15" ry="5.5" fill="url(#gGold)" stroke="#8a4a00" stroke-width="2"/>
+    <circle cx="24" cy="35" r="1.6" fill="#5ff2ff"/><circle cx="32" cy="37" r="1.6" fill="#5ff2ff"/><circle cx="40" cy="35" r="1.6" fill="#5ff2ff"/>
+  </symbol>
+  <symbol id="i-card" viewBox="0 0 64 64">
+    <rect x="10" y="12" width="30" height="42" rx="5" fill="#8f6bff" stroke="#2a1580" stroke-width="3" transform="rotate(-12 25 33)"/>
+    <rect x="24" y="10" width="30" height="42" rx="5" fill="#fff" stroke="#2a1580" stroke-width="3" transform="rotate(8 39 31)"/>
+    <path d="M39 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd23a" stroke="#8a4a00" stroke-width="1.5" transform="rotate(8 39 31)"/>
+  </symbol>
+  <symbol id="i-paw" viewBox="0 0 64 64">
+    <g fill="#ffb52a" stroke="#8a4a00" stroke-width="3">
+      <ellipse cx="32" cy="42" rx="14" ry="12"/>
+      <ellipse cx="14" cy="28" rx="6" ry="8"/><ellipse cx="25" cy="17" rx="6" ry="8"/><ellipse cx="39" cy="17" rx="6" ry="8"/><ellipse cx="50" cy="28" rx="6" ry="8"/>
+    </g>
+  </symbol>
+  <symbol id="i-shop" viewBox="0 0 64 64">
+    <path d="M8 24 14 10h36l6 14z" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="3"/>
+    <path d="M18 10v14M32 10v14M46 10v14" stroke="#fff" stroke-width="4"/>
+    <rect x="12" y="24" width="40" height="30" rx="4" fill="#c7841f" stroke="#5a3006" stroke-width="3"/>
+    <circle cx="24" cy="38" r="6" fill="#ffd23a" stroke="#8a4a00" stroke-width="2"/><rect x="32" y="32" width="14" height="12" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="2"/>
   </symbol>
   <symbol id="i-globe" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="10" fill="none" stroke="#5ff2ff" stroke-width="2"/>
@@ -470,7 +535,7 @@
       </g>
 
       <!-- Tasks -->
-      <g class="btn" data-open="dlgSoon" data-key="tasks" tabindex="0" role="button">
+      <g class="btn" data-open="dlgTasks" data-key="tasks" tabindex="0" role="button">
         <g class="lift">
           <g class="float d2">
             <rect x="108" y="1245" width="152" height="120" rx="14" fill="#5fb6ff" opacity=".55" stroke="#bff4ff" stroke-width="5"/>
@@ -545,6 +610,19 @@
     </div>
     <section class="round" id="r1" role="tabpanel" aria-labelledby="tab-r1"></section>
     <section class="round" id="r2" role="tabpanel" aria-labelledby="tab-r2" hidden></section>
+  </div>
+</dialog>
+
+<dialog id="dlgTasks" aria-labelledby="hTasks">
+  <div class="dlg-head">
+    <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-detector"/></svg>
+    <h2 id="hTasks"><span data-i18n="tasks"></span><p data-i18n="tasksSub"></p></h2>
+    <button class="close" data-i18n-aria="close">✕</button>
+  </div>
+  <div class="dlg-body">
+    <div class="stabs" role="tablist" id="stabs"></div>
+    <div id="stagePanel" role="tabpanel"></div>
+    <p class="note" data-i18n="tasksNote"></p>
   </div>
 </dialog>
 
@@ -703,6 +781,56 @@
       r1Tip:'Guarde 290 OVNIs e gaste tudo com aposta 10x', r1Grand:'Vai para quem gastar mais OVNIs antes do fim da corrida.',
       r2Tip:'Termine o último nível em 1º lugar para ganhar o grande prêmio', r2Grand:'Vai para o 1º lugar com mais OVNIs quando o tempo acabar.', allLv:'Todos os níveis' }
   };
+  /* ---- Tasks (左下任務) translations ---- */
+  const TASK_I18N = {
+    zh:{ stageN:'階段 {n}', tasksSub:'完成每個階段以解鎖下一個', detector:'探測器', ufoToken:'幽浮代幣', stageTotal:'本階段合計',
+      tasksNote:'使用遊戲內貨幣購買的項目不會計入進度。', tasksInfo:'任務：6 個階段，每階段 5 項任務，獎勵探測器與幽浮代幣。',
+      tk:{reqSpins:'在團隊聊天室請求旋轉 {n} 次', collectBits:'收集 {n} 個宇宙碎片', openChests:'打開 {n} 個賽季寶箱', attack:'攻擊 {n} 次', useSpins:'使用 {n} 次旋轉',
+        collectCards:'領取 {n} 張卡牌', spendGems:'花費 {n} 顆寶石', raid:'突襲 {n} 次', feedPet:'餵食寵物 {n} 次', attackTiger:'與老虎一起攻擊 {n} 次',
+        raidFox:'與狐狸一起突襲 {n} 次', buy:'購買商品 {n} 次', spendTokens:'花費 {n} 枚代幣'} },
+    en:{ stageN:'Stage {n}', tasksSub:'Complete each stage to unlock the next', detector:'Detectors', ufoToken:'UFO Tokens', stageTotal:'Stage total',
+      tasksNote:'Items bought with in-game currency don’t count toward progress.', tasksInfo:'Tasks: 6 stages of 5 tasks each, rewarding Detectors and UFO Tokens.',
+      tk:{reqSpins:'Request spins in team chat ×{n}', collectBits:'Collect {n} Cosmic Bits', openChests:'Open {n} seasonal chests', attack:'Attack {n} times', useSpins:'Use {n} spins',
+        collectCards:'Collect {n} cards', spendGems:'Spend {n} gems', raid:'Raid {n} times', feedPet:'Feed your pet {n} times', attackTiger:'Attack {n} times with the Tiger',
+        raidFox:'Raid {n} times with the Fox', buy:'Buy {n} store items', spendTokens:'Spend {n} tokens'} },
+    vi:{ stageN:'Giai đoạn {n}', tasksSub:'Hoàn thành mỗi giai đoạn để mở khóa giai đoạn tiếp theo', detector:'Máy dò', ufoToken:'Xu UFO', stageTotal:'Tổng giai đoạn',
+      tasksNote:'Vật phẩm mua bằng tiền trong game không được tính vào tiến độ.', tasksInfo:'Nhiệm Vụ: 6 giai đoạn, mỗi giai đoạn 5 nhiệm vụ, thưởng Máy dò và Xu UFO.',
+      tk:{reqSpins:'Xin lượt quay trong chat đội ×{n}', collectBits:'Thu thập {n} Mảnh Vũ Trụ', openChests:'Mở {n} rương mùa', attack:'Tấn công {n} lần', useSpins:'Dùng {n} lượt quay',
+        collectCards:'Nhận {n} thẻ bài', spendGems:'Tiêu {n} đá quý', raid:'Đột kích {n} lần', feedPet:'Cho thú cưng ăn {n} lần', attackTiger:'Tấn công {n} lần cùng Hổ',
+        raidFox:'Đột kích {n} lần cùng Cáo', buy:'Mua {n} vật phẩm trong cửa hàng', spendTokens:'Tiêu {n} xu'} },
+    ja:{ stageN:'ステージ{n}', tasksSub:'各ステージをクリアすると次が解放されます', detector:'探知機', ufoToken:'UFOトークン', stageTotal:'ステージ合計',
+      tasksNote:'ゲーム内通貨で購入したアイテムは進行度に含まれません。', tasksInfo:'タスク：全6ステージ・各5タスク。報酬は探知機とUFOトークン。',
+      tk:{reqSpins:'チームチャットでスピンをリクエスト ×{n}', collectBits:'コズミックビッツを{n}個集める', openChests:'シーズンチェストを{n}個開ける', attack:'{n}回攻撃する', useSpins:'スピンを{n}回使う',
+        collectCards:'カードを{n}枚獲得する', spendGems:'ジェムを{n}個使う', raid:'{n}回襲撃する', feedPet:'ペットに{n}回エサをあげる', attackTiger:'トラと一緒に{n}回攻撃する',
+        raidFox:'キツネと一緒に{n}回襲撃する', buy:'ショップで{n}回購入する', spendTokens:'トークンを{n}枚使う'} },
+    ko:{ stageN:'스테이지 {n}', tasksSub:'각 스테이지를 완료하면 다음 스테이지가 열립니다', detector:'탐지기', ufoToken:'UFO 토큰', stageTotal:'스테이지 합계',
+      tasksNote:'게임 내 재화로 구매한 항목은 진행도에 포함되지 않습니다.', tasksInfo:'과제: 6개 스테이지, 스테이지마다 과제 5개. 보상은 탐지기와 UFO 토큰입니다.',
+      tk:{reqSpins:'팀 채팅에서 스핀 요청 ×{n}', collectBits:'코스믹 비츠 {n}개 모으기', openChests:'시즌 상자 {n}개 열기', attack:'{n}회 공격하기', useSpins:'스핀 {n}회 사용하기',
+        collectCards:'카드 {n}장 받기', spendGems:'보석 {n}개 사용하기', raid:'{n}회 습격하기', feedPet:'펫에게 먹이 {n}회 주기', attackTiger:'호랑이와 함께 {n}회 공격하기',
+        raidFox:'여우와 함께 {n}회 습격하기', buy:'상점 상품 {n}회 구매하기', spendTokens:'토큰 {n}개 사용하기'} },
+    th:{ stageN:'ขั้นที่ {n}', tasksSub:'ทำแต่ละขั้นให้ครบเพื่อปลดล็อกขั้นถัดไป', detector:'เครื่องตรวจจับ', ufoToken:'โทเค็น UFO', stageTotal:'รวมขั้นนี้',
+      tasksNote:'ไอเทมที่ซื้อด้วยสกุลเงินในเกมจะไม่นับรวมในความคืบหน้า', tasksInfo:'งาน: มี 6 ขั้น ขั้นละ 5 งาน รับเครื่องตรวจจับและโทเค็น UFO',
+      tk:{reqSpins:'ขอสปินในแชททีม ×{n}', collectBits:'สะสมคอสมิกบิตส์ {n} ชิ้น', openChests:'เปิดหีบประจำฤดูกาล {n} ใบ', attack:'โจมตี {n} ครั้ง', useSpins:'ใช้สปิน {n} ครั้ง',
+        collectCards:'รับการ์ด {n} ใบ', spendGems:'ใช้อัญมณี {n} เม็ด', raid:'บุกปล้น {n} ครั้ง', feedPet:'ให้อาหารสัตว์เลี้ยง {n} ครั้ง', attackTiger:'โจมตีร่วมกับเสือ {n} ครั้ง',
+        raidFox:'บุกปล้นร่วมกับจิ้งจอก {n} ครั้ง', buy:'ซื้อสินค้าในร้าน {n} ครั้ง', spendTokens:'ใช้โทเค็น {n} เหรียญ'} },
+    id:{ stageN:'Tahap {n}', tasksSub:'Selesaikan tiap tahap untuk membuka tahap berikutnya', detector:'Detektor', ufoToken:'Token UFO', stageTotal:'Total tahap',
+      tasksNote:'Item yang dibeli dengan mata uang dalam game tidak dihitung dalam progres.', tasksInfo:'Tugas: 6 tahap, masing-masing 5 tugas, berhadiah Detektor dan Token UFO.',
+      tk:{reqSpins:'Minta putaran di chat tim ×{n}', collectBits:'Kumpulkan {n} Bits Kosmik', openChests:'Buka {n} peti musiman', attack:'Serang {n} kali', useSpins:'Gunakan {n} putaran',
+        collectCards:'Dapatkan {n} kartu', spendGems:'Habiskan {n} permata', raid:'Serbu {n} kali', feedPet:'Beri makan peliharaan {n} kali', attackTiger:'Serang {n} kali bersama Harimau',
+        raidFox:'Serbu {n} kali bersama Rubah', buy:'Beli {n} item toko', spendTokens:'Habiskan {n} token'} },
+    es:{ stageN:'Etapa {n}', tasksSub:'Completa cada etapa para desbloquear la siguiente', detector:'Detectores', ufoToken:'Fichas OVNI', stageTotal:'Total de la etapa',
+      tasksNote:'Los artículos comprados con moneda del juego no cuentan para el progreso.', tasksInfo:'Tareas: 6 etapas de 5 tareas cada una, con Detectores y Fichas OVNI de premio.',
+      tk:{reqSpins:'Pide tiradas en el chat del equipo ×{n}', collectBits:'Reúne {n} Bits Cósmicos', openChests:'Abre {n} cofres de temporada', attack:'Ataca {n} veces', useSpins:'Usa {n} tiradas',
+        collectCards:'Consigue {n} cartas', spendGems:'Gasta {n} gemas', raid:'Asalta {n} veces', feedPet:'Alimenta a tu mascota {n} veces', attackTiger:'Ataca {n} veces con el Tigre',
+        raidFox:'Asalta {n} veces con el Zorro', buy:'Compra {n} artículos de la tienda', spendTokens:'Gasta {n} fichas'} },
+    pt:{ stageN:'Etapa {n}', tasksSub:'Conclua cada etapa para desbloquear a próxima', detector:'Detectores', ufoToken:'Fichas de OVNI', stageTotal:'Total da etapa',
+      tasksNote:'Itens comprados com moeda do jogo não contam para o progresso.', tasksInfo:'Tarefas: 6 etapas com 5 tarefas cada, com Detectores e Fichas de OVNI de prêmio.',
+      tk:{reqSpins:'Peça giros no chat da equipe ×{n}', collectBits:'Junte {n} Bits Cósmicos', openChests:'Abra {n} baús sazonais', attack:'Ataque {n} vezes', useSpins:'Use {n} giros',
+        collectCards:'Ganhe {n} cartas', spendGems:'Gaste {n} gemas', raid:'Saqueie {n} vezes', feedPet:'Alimente seu pet {n} vezes', attackTiger:'Ataque {n} vezes com o Tigre',
+        raidFox:'Saqueie {n} vezes com a Raposa', buy:'Compre {n} itens da loja', spendTokens:'Gaste {n} fichas'} }
+  };
+  for(const k in TASK_I18N){ Object.assign(I18N[k], TASK_I18N[k]); I18N[k].infoList = I18N[k].infoList.slice(0,3).concat(TASK_I18N[k].tasksInfo, I18N[k].infoList.slice(3)); }
+
   const HTML_LANG = {zh:'zh-Hant',en:'en',vi:'vi',ja:'ja',ko:'ko',th:'th',id:'id',es:'es',pt:'pt'};
   let T = I18N.zh;
 
@@ -742,6 +870,19 @@
       grand:{ podium:[S('100K'),C('i-chest2'),C()], noteKey:'r2Grand' }
     }
   };
+
+  // [task type, amount, detectors, UFO tokens]
+  const stages = [
+    [['reqSpins','1',10,3],['collectBits','100',10,6],['openChests','2',15,5],['attack','450',20,6],['useSpins','6.5K',20,6]],
+    [['collectCards','80',10,4],['spendGems','150',20,5],['collectBits','600',20,4],['useSpins','40K',20,5],['raid','1.2K',20,6]],
+    [['openChests','6',25,4],['feedPet','2',15,4],['spendGems','500',25,5],['attack','7K',25,7],['useSpins','100K',25,6]],
+    [['spendGems','800',30,6],['collectBits','8K',25,6],['raid','8K',25,6],['reqSpins','3',20,5],['attackTiger','28K',30,8]],
+    [['collectCards','1.5K',30,7],['useSpins','350K',30,6],['openChests','10',30,7],['raidFox','20K',35,8],['attack','65K',40,10]],
+    [['spendGems','5K',70,10],['buy','2',100,15],['collectBits','20K',80,10],['spendTokens','60',80,20],['attack','450K',450,30]]
+  ];
+  const taskIcon = {reqSpins:'i-spin',collectBits:'i-cell',openChests:'i-chest',attack:'i-hammer',useSpins:'i-spin',collectCards:'i-card',
+    spendGems:'i-gem',raid:'i-pig',feedPet:'i-paw',attackTiger:'i-hammer',raidFox:'i-pig',buy:'i-shop',spendTokens:'i-ufocoin'};
+  let curStage = 0;
 
   /* ================= helpers ================= */
   const icon = (id, cls='') => {
@@ -826,6 +967,28 @@
     $('#'+id).innerHTML = h;
   }
 
+  function renderTasks(){
+    $('#stabs').innerHTML = stages.map((_,i)=>
+      `<button role="tab" id="st${i}" aria-controls="stagePanel" aria-selected="${i===curStage}" tabindex="${i===curStage?0:-1}" data-stage="${i}">${T.stageN.replace('{n}', i+1)}</button>`).join('');
+    $('#stagePanel').setAttribute('aria-labelledby', 'st'+curStage);
+    const list = stages[curStage];
+    const det = list.reduce((a,t)=>a+t[2],0), tok = list.reduce((a,t)=>a+t[3],0);
+    const det1 = `<span title="${T.detector}">${icon('i-detector')}`, tok1 = `<span title="${T.ufoToken}">${icon('i-ufocoin')}`;
+    $('#stagePanel').innerHTML =
+      `<div class="tsum">${T.stageTotal}<span>${icon('i-detector')}<b>${det}</b> ${T.detector}</span><span>${icon('i-ufocoin')}<b>${tok}</b> ${T.ufoToken}</span></div>` +
+      `<ol class="tlist">${list.map(([k,n,d,u])=>`
+        <li class="task">${icon(taskIcon[k])}<p>${T.tk[k].replace('{n}', n)}</p>
+          <div class="gets" aria-label="${T.detector} ${d}, ${T.ufoToken} ${u}">${det1}${d}</span><i>+</i>${tok1}${u}</span></div></li>`).join('')}</ol>`;
+  }
+  $('#stabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-stage]'); if(!b) return;
+    curStage = +b.dataset.stage; renderTasks(); $('#st'+curStage).focus();
+  });
+  $('#stabs').addEventListener('keydown', e => {
+    if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+    curStage = (curStage + (e.key==='ArrowRight'?1:5)) % 6; renderTasks(); $('#st'+curStage).focus();
+  });
+
   function applyLang(code){
     if(!I18N[code]) code = 'zh';
     T = I18N[code];
@@ -836,7 +999,7 @@
     $$('[data-key]').forEach(el => el.setAttribute('aria-label', T[el.dataset.key]));
     $('#sceneTitle').textContent = T.event;
     $('#infoList').innerHTML = T.infoList.map(s=>`<li>${s}</li>`).join('');
-    renderBlitz(); renderWeek(); renderRound('r1'); renderRound('r2');
+    renderBlitz(); renderWeek(); renderRound('r1'); renderRound('r2'); renderTasks();
     fitSvgText();
     try{ localStorage.setItem('cv-lang', code); }catch(e){}
   }
