@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宇宙之旅 Cosmic Voyage｜大佬群CSL</title>
+<meta name="description" content="宇宙之旅活動攻略：銀河閃擊、每日任務、銀河競速第一輪與第二輪。大佬群CSL 製作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1240;
+    --gold1:#fff2a6; --gold2:#ffd23a; --gold3:#f39a00; --goldEdge:#a85300;
+    --brown:#4a2300;
+    --cyan:#5ff2ff;
+    --line:#3d63ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Noto Sans TC",system-ui,sans-serif;
+    color:#fff;
+    background:radial-gradient(ellipse at 50% 0%,#1b3aa8 0%,#0a1250 45%,#050826 100%) fixed;
+    min-height:100vh;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:16px 12px 0}
+  header.site{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 14px}
+  header.site h1{
+    margin:0;font-weight:900;font-size:clamp(30px,8vw,46px);letter-spacing:.08em;
+    background:linear-gradient(#fff7c2,#ffd23a 55%,#f08a00);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 #6a2c00) drop-shadow(0 0 14px rgba(95,242,255,.35));
+  }
+  header.site h1 small{display:block;font-family:"Lilita One",sans-serif;font-size:.42em;letter-spacing:.12em;text-align:center}
+  .postmark{width:96px;height:96px;flex:none;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+  .stage{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 0 0 3px #2b4bd6,0 18px 50px rgba(0,0,0,.6)}
+  .stage svg{display:block;width:100%;height:auto}
+  .btn{cursor:pointer;outline:none}
+  .btn:hover .lift,.btn:focus-visible .lift{transform:translateY(-6px)}
+  .btn:focus-visible .pill{filter:drop-shadow(0 0 8px #fff)}
+  .btn:active .lift{transform:translateY(2px)}
+  .lift{transition:transform .18s ease}
+  .float{animation:float 4s ease-in-out infinite}
+  .float.d2{animation-delay:-1.3s}.float.d3{animation-delay:-2.6s}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .beam{animation:beam 3.5s ease-in-out infinite}
+  @keyframes beam{50%{opacity:.65}}
+  .twinkle{animation:tw 2.4s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.2}}
+  .dot{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{50%{transform:scale(1.2)}}
+  @media (prefers-reduced-motion:reduce){.float,.beam,.twinkle,.dot{animation:none}}
+  .hint{text-align:center;color:#a9c4ff;font-size:14px;margin:12px 0 0}
+
+  footer{text-align:center;padding:26px 10px 30px;color:#b9c8ff;font-size:14px;letter-spacing:.05em}
+  footer b{color:#ffd23a}
+
+  /* ---------- dialogs ---------- */
+  dialog{
+    border:none;padding:0;width:min(560px,96vw);max-height:92vh;border-radius:22px;color:#fff;
+    background:linear-gradient(#0d1660,#070b35);
+    box-shadow:0 0 0 3px #3d63ff,0 0 40px rgba(95,242,255,.35),0 30px 80px rgba(0,0,0,.7);
+    overflow:hidden;
+  }
+  dialog::backdrop{background:rgba(2,4,25,.75);backdrop-filter:blur(3px)}
+  dialog[open]{animation:pop .25s ease-out}
+  @keyframes pop{from{transform:scale(.9);opacity:0}}
+  .dlg-body{overflow:auto;max-height:92vh;padding:0 14px 20px;position:relative}
+  .close{
+    position:sticky;top:10px;float:right;z-index:5;width:44px;height:44px;border-radius:50%;border:3px solid #fff;
+    background:radial-gradient(circle at 35% 30%,#ff7a6b,#d4231a 70%);color:#fff;font-size:22px;font-weight:900;cursor:pointer;
+    box-shadow:0 3px 0 #7a0d08;margin-top:10px
+  }
+  .dlg-hero{display:block;width:100%;height:auto;margin-top:-34px}
+  .panel{background:linear-gradient(#1b2d8f,#11206e);border:2px solid var(--line);border-radius:14px;box-shadow:inset 0 0 20px rgba(95,242,255,.18)}
+  .gold-tag{
+    display:inline-block;padding:4px 16px;border-radius:999px;color:var(--brown);font-weight:900;
+    background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border:2px solid var(--goldEdge);box-shadow:0 2px 0 var(--goldEdge)
+  }
+  .center{text-align:center}
+  h3.sec{margin:18px 0 10px;text-align:center}
+
+  /* blitz tables */
+  .tables{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:520px){.tables{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{background:#0b1450;color:#cfe0ff;font-weight:700;padding:8px 4px;font-size:13px}
+  td{padding:7px 4px;text-align:center;border-top:1px solid rgba(61,99,255,.35)}
+  tr:nth-child(even) td{background:rgba(61,99,255,.16)}
+  td.rw{text-align:left;white-space:nowrap}
+  td.rw svg{width:20px;height:20px;vertical-align:-5px;margin-right:4px}
+  tr.big td{color:#ffe36e;font-weight:700}
+
+  /* daily */
+  .days{display:grid;gap:12px;margin-top:6px}
+  .day{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;border:2px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 24%,#0a1046),#0a1046);position:relative;padding:34px 12px 12px}
+  .day .tag{position:absolute;top:-2px;left:-2px;padding:4px 14px 4px 12px;border-radius:12px 0 12px 0;background:var(--c);font-weight:900;letter-spacing:.05em;font-size:14px;color:#0a1046}
+  .day .tag em{font-style:normal;font-weight:700;opacity:.8;margin-left:8px}
+  .day .cell{display:flex;align-items:center;gap:10px}
+  .day .cell + .cell{border-left:1px solid rgba(255,255,255,.25);padding-left:12px}
+  .day svg{width:40px;height:40px;flex:none}
+  .day .num{font-size:22px;font-weight:900;line-height:1.1}
+  .day .num .alt{color:#ff8a7a}
+  .day .lbl{font-size:12px;color:#cfd8ff}
+  .day.today{box-shadow:0 0 0 2px #fff,0 0 22px var(--c)}
+  .day.today::after{content:"今天";position:absolute;top:6px;right:64px;font-size:12px;font-weight:900;background:#fff;color:#0a1046;border-radius:8px;padding:1px 8px}
+
+  /* run tabs */
+  .tabs{display:flex;gap:8px;justify-content:center;margin:14px 0}
+  .tabs button{font:inherit;font-weight:900;font-size:16px;padding:8px 22px;border-radius:999px;cursor:pointer;border:2px solid #3d63ff;background:#0b1450;color:#cfe0ff}
+  .tabs button[aria-selected="true"]{color:var(--brown);background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border-color:var(--goldEdge);box-shadow:0 2px 0 var(--goldEdge)}
+  .round[hidden]{display:none}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  @media (max-width:520px){.split{grid-template-columns:1fr}}
+  .costs{list-style:none;margin:0;padding:8px 12px}
+  .costs li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:14px}
+  .costs li svg{width:22px;height:15px;flex:none}
+  .costs li b{margin-left:auto;color:#ffe36e}
+  .note{background:rgba(255,210,58,.12);border:1px solid #ffd23a;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin-top:10px}
+  .note b{color:#ffe36e}
+  .lvcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media (max-width:520px){.lvcards{grid-template-columns:1fr}}
+  .lv{padding:10px;border-radius:14px;background:linear-gradient(rgba(170,220,255,.18),rgba(90,120,255,.08));border:2px solid rgba(190,230,255,.6);box-shadow:inset 0 0 16px rgba(190,230,255,.25)}
+  .lv h4{margin:0 0 8px;color:#ffd23a;text-align:center;font-size:17px}
+  .lv h4 small{color:#fff;font-weight:500;font-size:12px;margin-left:6px}
+  .podium{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px}
+  .podium div{font-size:12px;color:#dfe8ff}
+  .podium .pl{font-weight:900;color:#ffe36e;font-size:13px}
+  .podium svg{width:34px;height:34px;display:block;margin:2px auto}
+  .lv.main{grid-column:1/-1;border-color:#ffd23a;background:linear-gradient(rgba(255,210,58,.22),rgba(90,60,0,.1))}
+</style>
+</head>
+<body>
+
+<!-- ================= shared SVG symbols ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffd23a"/><stop offset="1" stop-color="#f08f00"/>
+    </linearGradient>
+    <linearGradient id="gCan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fb6e8"/><stop offset=".5" stop-color="#bff4ff"/><stop offset="1" stop-color="#2a8fcf"/>
+    </linearGradient>
+    <linearGradient id="gGem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3ec"/><stop offset=".5" stop-color="#ff4fc4"/><stop offset="1" stop-color="#b0127f"/>
+    </linearGradient>
+    <linearGradient id="gChest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f6bff"/><stop offset="1" stop-color="#3a1d9e"/>
+    </linearGradient>
+    <linearGradient id="gPotion" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ff6ff"/><stop offset="1" stop-color="#1f8fd6"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-spin" viewBox="0 0 64 64">
+    <rect x="10" y="14" width="44" height="36" rx="6" fill="url(#gCan)" stroke="#0e4c7a" stroke-width="3"/>
+    <rect x="6" y="8" width="52" height="10" rx="5" fill="#8a4a1f" stroke="#4b2208" stroke-width="3"/>
+    <rect x="6" y="46" width="52" height="10" rx="5" fill="#8a4a1f" stroke="#4b2208" stroke-width="3"/>
+    <path d="M36 19 24 34h8l-4 12 13-16h-8z" fill="#fff" stroke="#0e4c7a" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-gem" viewBox="0 0 64 64">
+    <path d="M32 4 56 18v28L32 60 8 46V18z" fill="url(#gGem)" stroke="#7a0a55" stroke-width="3"/>
+    <path d="M32 4v20M8 18l24 6 24-6M32 24v36M8 46l24-22 24 22" fill="none" stroke="#ffd6f4" stroke-width="2" opacity=".7"/>
+    <circle cx="22" cy="16" r="3" fill="#fff"/>
+  </symbol>
+  <symbol id="i-chest" viewBox="0 0 64 64">
+    <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="url(#gChest)" stroke="#1d0a5c" stroke-width="3"/>
+    <rect x="8" y="28" width="48" height="28" rx="4" fill="url(#gChest)" stroke="#1d0a5c" stroke-width="3"/>
+    <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4"/>
+    <rect x="27" y="24" width="10" height="13" rx="2" fill="#ffd23a" stroke="#8a4a00" stroke-width="2"/>
+    <circle cx="32" cy="15" r="3" fill="#5ff2ff"/>
+  </symbol>
+  <symbol id="i-chest2" viewBox="0 0 64 64">
+    <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="#e3462e" stroke="#6b1005" stroke-width="3"/>
+    <rect x="8" y="28" width="48" height="28" rx="4" fill="#c7301d" stroke="#6b1005" stroke-width="3"/>
+    <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4"/>
+    <circle cx="32" cy="34" r="7" fill="#3fd17a" stroke="#ffd23a" stroke-width="3"/>
+  </symbol>
+  <symbol id="i-chest3" viewBox="0 0 64 64">
+    <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="#2fb6a6" stroke="#0b4a43" stroke-width="3"/>
+    <rect x="8" y="28" width="48" height="28" rx="4" fill="#1f8f84" stroke="#0b4a43" stroke-width="3"/>
+    <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4"/>
+    <rect x="27" y="24" width="10" height="13" rx="2" fill="#ffd23a" stroke="#8a4a00" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-potion" viewBox="0 0 64 64">
+    <rect x="24" y="4" width="16" height="10" rx="2" fill="#a0582a" stroke="#4b2208" stroke-width="3"/>
+    <path d="M26 14h12v8c10 4 16 12 16 21 0 11-10 17-22 17S10 54 10 43c0-9 6-17 16-21z" fill="url(#gPotion)" stroke="#0b3e78" stroke-width="3"/>
+    <path d="M14 44c6 4 30 4 36 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+    <circle cx="22" cy="34" r="3" fill="#fff"/>
+  </symbol>
+  <symbol id="i-ufo" viewBox="0 0 60 40">
+    <ellipse cx="30" cy="16" rx="12" ry="11" fill="#9ff6ff" stroke="#1a3d8a" stroke-width="2.5"/>
+    <ellipse cx="30" cy="24" rx="28" ry="9" fill="#b8c3d9" stroke="#1a3d8a" stroke-width="2.5"/>
+    <circle cx="15" cy="24" r="2.5" fill="#5ff2ff"/><circle cx="30" cy="27" r="2.5" fill="#5ff2ff"/><circle cx="45" cy="24" r="2.5" fill="#5ff2ff"/>
+  </symbol>
+  <symbol id="i-attack" viewBox="0 0 64 64">
+    <g stroke="#2a2f55" stroke-width="3" stroke-linejoin="round">
+      <path d="M10 6 40 36l-4 4L6 10z" fill="#e9eef7"/>
+      <path d="M54 6 24 36l4 4L58 10z" fill="#e9eef7"/>
+      <path d="M34 34l8-8 6 6-8 8zM30 34l-8-8-6 6 8 8z" fill="#ffd23a"/>
+      <path d="M42 42l10 10M22 42 12 52" stroke="#a0582a" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="i-raid" viewBox="0 0 64 64">
+    <rect x="22" y="34" width="34" height="22" rx="3" fill="#c7841f" stroke="#5a3006" stroke-width="3"/>
+    <path d="M22 42h34" stroke="#5a3006" stroke-width="3"/><rect x="35" y="38" width="8" height="8" fill="#ffd23a" stroke="#5a3006" stroke-width="2"/>
+    <path d="M12 54 38 10" stroke="#a0582a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M30 6c10-2 18 4 18 12-8-6-14-6-20-4z" fill="#d9e2ee" stroke="#2a2f55" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-bits" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="28" fill="url(#gGold)" stroke="#a85300" stroke-width="3"/>
+    <path d="M32 12 49 22v20L32 52 15 42V22z" fill="#7a5cff" stroke="#2c1680" stroke-width="3"/>
+    <path d="M32 12v40M15 22l34 20M49 22 15 42" stroke="#c9b8ff" stroke-width="2" opacity=".8"/>
+    <circle cx="32" cy="32" r="6" fill="#5ff2ff"/>
+  </symbol>
+  <symbol id="i-trophy" viewBox="0 0 64 64">
+    <path d="M18 8h28v16c0 10-6 16-14 16s-14-6-14-16z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="3"/>
+    <path d="M18 14H8c0 10 4 14 10 14M46 14h10c0 10-4 14-10 14" fill="none" stroke="#8a4a00" stroke-width="3"/>
+    <path d="M28 40h8v8h-8z" fill="#ffd23a" stroke="#8a4a00" stroke-width="3"/>
+    <rect x="18" y="48" width="28" height="9" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="3"/>
+    <path d="M24 20l4 4 4-7 4 7 4-4-2 10H26z" fill="#3fd17a"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header class="site">
+    <h1>宇宙之旅<small>COSMIC VOYAGE</small></h1>
+    <!-- 專屬郵戳 -->
+    <svg class="postmark" viewBox="0 0 120 120" role="img" aria-label="大佬群CSL 製作 郵戳">
+      <defs><path id="pmArc" d="M19 60a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs>
+      <g fill="none" stroke="#ff5a4f" stroke-width="3" opacity=".95">
+        <circle cx="60" cy="60" r="55" stroke-dasharray="4 3"/>
+        <circle cx="60" cy="60" r="50"/>
+        <circle cx="60" cy="60" r="31"/>
+      </g>
+      <text font-size="11" font-weight="900" fill="#ff5a4f" letter-spacing="1">
+        <textPath href="#pmArc">★ 大佬群CSL 製作 ★ COSMIC VOYAGE</textPath>
+      </text>
+      <text x="60" y="58" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#ff5a4f">CSL</text>
+      <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#ff5a4f" letter-spacing="1">大佬群</text>
+      <path d="M44 82q4-3 8 0t8 0 8 0 8 0" stroke="#ff5a4f" stroke-width="2.5" fill="none"/>
+    </svg>
+  </header>
+
+  <!-- ================= 主畫面 ================= -->
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 900 2000" role="img" aria-label="宇宙之旅主畫面">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a1a63"/><stop offset=".35" stop-color="#0f2f8f"/>
+          <stop offset=".6" stop-color="#0d3c7a"/><stop offset="1" stop-color="#0a4a5a"/>
+        </linearGradient>
+        <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bff8ff" stop-opacity=".85"/><stop offset=".5" stop-color="#3fc7ff" stop-opacity=".35"/><stop offset="1" stop-color="#3fc7ff" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="saucer" cx=".5" cy=".3" r=".7">
+          <stop offset="0" stop-color="#5fb6ff"/><stop offset="1" stop-color="#14328f"/>
+        </radialGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0d6a6a" stop-opacity="0"/><stop offset=".3" stop-color="#0b5c63"/><stop offset="1" stop-color="#06303f"/>
+        </linearGradient>
+        <linearGradient id="titleG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffd23a"/><stop offset="1" stop-color="#f29300"/>
+        </linearGradient>
+        <linearGradient id="dev" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff7ad9"/><stop offset=".5" stop-color="#8f6bff"/><stop offset="1" stop-color="#3fc7ff"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+        <symbol id="pill" viewBox="0 0 250 64">
+          <rect x="3" y="8" width="244" height="54" rx="27" fill="#a65200"/>
+          <rect x="3" y="3" width="244" height="52" rx="26" fill="url(#gGold)" stroke="#b55a00" stroke-width="5"/>
+          <rect x="22" y="9" width="206" height="12" rx="6" fill="#fff" opacity=".45"/>
+          <circle cx="16" cy="29" r="5" fill="#ffe680" stroke="#a65200" stroke-width="2"/>
+          <circle cx="234" cy="29" r="5" fill="#ffe680" stroke="#a65200" stroke-width="2"/>
+        </symbol>
+        <symbol id="corn" viewBox="0 0 120 600">
+          <path d="M60 600V40" stroke="#1e7a4a" stroke-width="8"/>
+          <g fill="#2a9a5a" stroke="#145a36" stroke-width="3">
+            <path d="M60 520C20 480 0 430 4 380c20 40 40 70 56 90z"/>
+            <path d="M60 440c40-40 60-90 56-140-20 40-40 70-56 90z"/>
+            <path d="M60 340C20 300 2 250 6 200c20 40 38 70 54 90z"/>
+            <path d="M60 250c40-40 58-90 54-140-20 40-38 70-54 90z"/>
+            <path d="M60 160C30 130 16 90 20 50c16 30 30 56 40 74z"/>
+          </g>
+          <ellipse cx="72" cy="300" rx="10" ry="34" fill="#f2c74a" stroke="#8a6a00" stroke-width="3" transform="rotate(18 72 300)"/>
+        </symbol>
+        <symbol id="coin" viewBox="0 0 80 80">
+          <ellipse cx="40" cy="40" rx="36" ry="24" fill="#4a7f86" stroke="#2c4f55" stroke-width="4"/>
+          <ellipse cx="40" cy="36" rx="34" ry="22" fill="#7fb0a8" opacity=".8"/>
+          <path d="M44 24 32 40h8l-4 10 12-14h-8z" fill="#cfe9e0"/>
+        </symbol>
+      </defs>
+
+      <rect width="900" height="2000" fill="url(#sky)"/>
+      <g id="stars"></g>
+
+      <g opacity=".55">
+        <ellipse cx="820" cy="480" rx="70" ry="18" fill="#2d58b8"/><ellipse cx="820" cy="468" rx="30" ry="20" fill="#3f78d8"/>
+        <ellipse cx="70" cy="560" rx="55" ry="14" fill="#2d58b8"/>
+      </g>
+
+      <path class="beam" d="M300 330h300l250 1250H50z" fill="url(#beamG)"/>
+      <ellipse cx="450" cy="1560" rx="380" ry="60" fill="#5ff2ff" opacity=".15" filter="url(#glow)"/>
+
+      <g>
+        <ellipse cx="450" cy="280" rx="520" ry="150" fill="url(#saucer)" opacity=".9"/>
+        <ellipse cx="450" cy="190" rx="300" ry="110" fill="#2a64d8" opacity=".55"/>
+        <ellipse cx="450" cy="330" rx="170" ry="34" fill="#bff8ff" opacity=".85"/>
+        <g fill="#7fe8ff" class="twinkle">
+          <ellipse cx="80" cy="330" rx="26" ry="10"/><ellipse cx="200" cy="370" rx="26" ry="10"/>
+          <ellipse cx="700" cy="370" rx="26" ry="10"/><ellipse cx="820" cy="320" rx="26" ry="10"/>
+        </g>
+      </g>
+
+      <use href="#corn" x="-40" y="1000" width="140" height="700" opacity=".9"/>
+      <use href="#corn" x="40" y="1100" width="110" height="560" opacity=".7"/>
+      <use href="#corn" x="780" y="980" width="150" height="720" opacity=".9"/>
+      <use href="#corn" x="720" y="1120" width="110" height="560" opacity=".65"/>
+      <rect y="1500" width="900" height="500" fill="url(#ground)"/>
+      <g fill="none" stroke="#1fb3a8" stroke-width="6" opacity=".35">
+        <path d="M0 1640c150-40 300 40 450 0s300-40 450 0"/><path d="M0 1720c150-40 300 40 450 0s300-40 450 0"/>
+      </g>
+
+      <use class="float" href="#coin" x="440" y="430" width="110" height="110"/>
+      <use class="float d2" href="#coin" x="320" y="640" width="80" height="80"/>
+      <use class="float d3" href="#coin" x="750" y="1090" width="90" height="90"/>
+      <use class="float d2" href="#coin" x="320" y="1410" width="90" height="90"/>
+      <use class="float" href="#coin" x="110" y="1060" width="70" height="70"/>
+
+      <text x="450" y="215" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="96" fill="url(#titleG)" stroke="#3a1a80" stroke-width="10" paint-order="stroke" letter-spacing="2">Cosmic Voyage</text>
+      <text x="470" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke">探索所有星際活動</text>
+      <text x="470" y="330" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke">贏取超級大獎！</text>
+
+      <g class="btn" id="btnInfo" tabindex="0" role="button" aria-label="活動說明">
+        <circle cx="78" cy="172" r="32" fill="#4cc22a" stroke="#1f6a0d" stroke-width="5"/>
+        <circle cx="70" cy="162" r="12" fill="#fff" opacity=".35"/>
+        <text x="78" y="190" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="48" fill="#fff" stroke="#1f6a0d" stroke-width="4" paint-order="stroke">i</text>
+      </g>
+      <g>
+        <circle cx="134" cy="322" r="80" fill="#5a4a3a" stroke="#2a3f8a" stroke-width="6"/>
+        <circle cx="134" cy="322" r="72" fill="#7a6248" opacity=".6"/>
+        <path d="M78 340l28-30 10 8-26 32z" fill="#ff8a1f" stroke="#8a3a00" stroke-width="3"/>
+        <path d="M106 310l10-14 6 10 12-4-10 14z" fill="#3fd17a" stroke="#145a36" stroke-width="2"/>
+        <text x="162" y="350" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="76" fill="#3fd17a" opacity=".9">9</text>
+      </g>
+
+      <!-- Bits Payback -->
+      <g class="btn" data-open="dlgSoon" data-name="碎片回饋 Bits Payback" tabindex="0" role="button" aria-label="碎片回饋 Bits Payback">
+        <g class="lift">
+          <g class="float d3">
+            <rect x="105" y="620" width="70" height="100" rx="18" fill="#4fb8ff" stroke="#1a3d8a" stroke-width="5"/>
+            <rect x="275" y="620" width="60" height="100" rx="18" fill="#4fb8ff" stroke="#1a3d8a" stroke-width="5"/>
+            <rect x="140" y="590" width="160" height="160" rx="14" fill="url(#dev)" stroke="#2a1580" stroke-width="6" transform="rotate(-8 220 670)"/>
+            <rect x="190" y="630" width="60" height="80" rx="12" fill="#0e3a6a" stroke="#5ff2ff" stroke-width="5" transform="rotate(-8 220 670)"/>
+            <rect x="207" y="645" width="26" height="50" rx="6" fill="#3fd17a" stroke="#0e4c2a" stroke-width="3" transform="rotate(-8 220 670)"/>
+            <path d="M190 570c50-30 100-20 120 20l14-14v44h-44l14-14c-16-24-50-36-96-24z" fill="#ffb52a" stroke="#8a4a00" stroke-width="4"/>
+            <path d="M260 770c-50 30-100 20-120-20l-14 14v-44h44l-14 14c16 24 50 36 96 24z" fill="#ffb52a" stroke="#8a4a00" stroke-width="4"/>
+          </g>
+          <use class="pill" href="#pill" x="90" y="786" width="240" height="62"/>
+          <text x="210" y="828" text-anchor="middle" font-size="27" font-weight="900" fill="#4a2300">Bits Payback</text>
+        </g>
+      </g>
+
+      <!-- Daily Quests -->
+      <g class="btn" data-open="dlgDaily" tabindex="0" role="button" aria-label="每日任務 Daily Quests">
+        <g class="lift">
+          <g class="float">
+            <path d="M668 600c-30 0-36 60 0 60" fill="none" stroke="#8fd8ff" stroke-width="16" stroke-linecap="round"/>
+            <rect x="660" y="540" width="170" height="210" rx="40" fill="#5fb6ff" stroke="#1a3d8a" stroke-width="6" transform="rotate(14 745 645)"/>
+            <rect x="680" y="560" width="130" height="170" rx="30" fill="#bff4ff" opacity=".7" transform="rotate(14 745 645)"/>
+            <ellipse cx="770" cy="552" rx="34" ry="22" fill="#3fd17a" stroke="#145a36" stroke-width="4"/>
+            <path d="M700 640l36 34 64-72" fill="none" stroke="#3fd17a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M700 640l36 34 64-72" fill="none" stroke="#bfffbf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#e05ad8" stroke="#6a1a6a" stroke-width="3">
+              <rect x="652" y="584" width="30" height="26" rx="6"/><rect x="800" y="606" width="30" height="26" rx="6"/>
+              <rect x="682" y="726" width="30" height="26" rx="6"/><rect x="780" y="736" width="30" height="26" rx="6"/>
+            </g>
+          </g>
+          <use class="pill" href="#pill" x="625" y="782" width="240" height="62"/>
+          <text x="745" y="824" text-anchor="middle" font-size="27" font-weight="900" fill="#4a2300">Daily Quests</text>
+          <circle class="dot" cx="855" cy="782" r="13" fill="#e8261c" stroke="#7a0d08" stroke-width="3"/>
+        </g>
+      </g>
+
+      <!-- Galactic Blitz -->
+      <g class="btn" data-open="dlgBlitz" tabindex="0" role="button" aria-label="銀河閃擊 Galactic Blitz">
+        <g class="lift">
+          <g fill="none" stroke-width="5" opacity=".85">
+            <ellipse cx="350" cy="960" rx="90" ry="40" stroke="#5ff2ff" transform="rotate(-20 350 960)"/>
+            <ellipse cx="420" cy="900" rx="80" ry="36" stroke="#ff7ad9" transform="rotate(-20 420 900)"/>
+            <ellipse cx="470" cy="860" rx="70" ry="30" stroke="#5ff2ff" transform="rotate(-20 470 860)"/>
+          </g>
+          <g fill="#3fd17a" stroke="#d6ffd6" stroke-width="3" opacity=".9">
+            <rect x="268" y="950" width="44" height="20" transform="rotate(-20 290 960)"/>
+            <rect x="420" y="836" width="44" height="20" transform="rotate(-20 442 846)"/>
+            <rect x="460" y="880" width="44" height="20" transform="rotate(-20 482 890)"/>
+            <rect x="290" y="1000" width="44" height="20" transform="rotate(-20 312 1010)"/>
+          </g>
+          <g class="float d2">
+            <rect x="325" y="880" width="54" height="80" rx="10" fill="#c3404a" stroke="#5a0f14" stroke-width="4" transform="rotate(-15 352 920)"/>
+            <rect x="333" y="900" width="38" height="40" fill="#bff4ff" transform="rotate(-15 352 920)"/>
+          </g>
+          <path d="M320 1110c0-60 60-100 170-100s200 40 210 100c-10 30-80 50-190 50s-190-20-190-50z" fill="#f2f6ff" stroke="#3a4a8a" stroke-width="6"/>
+          <path d="M320 1100c20-30 60-50 110-56l-10 70c-50 0-90-4-100-14z" fill="#ffb52a" stroke="#8a4a00" stroke-width="4"/>
+          <path d="M370 1080l20 14-20 14" fill="none" stroke="#fff" stroke-width="6"/>
+          <circle cx="430" cy="1112" r="14" fill="#fff8c0" stroke="#8a6a00" stroke-width="3"/>
+          <circle cx="460" cy="1114" r="12" fill="#fff8c0" stroke="#8a6a00" stroke-width="3"/>
+          <path d="M600 1010l40-60" stroke="#e9eef7" stroke-width="18" stroke-linecap="round"/>
+          <ellipse cx="640" cy="950" rx="22" ry="14" fill="#e9eef7" stroke="#3a4a8a" stroke-width="4"/>
+          <circle cx="600" cy="1070" r="40" fill="#2a3a7a" stroke="#0e1640" stroke-width="5"/>
+          <ellipse cx="490" cy="1000" rx="110" ry="100" fill="#9fe6ff" opacity=".35" stroke="#e8fbff" stroke-width="5"/>
+          <ellipse cx="490" cy="1020" rx="72" ry="66" fill="#3fd13a" stroke="#145a10" stroke-width="5"/>
+          <path d="M455 960l-14-40M525 960l14-40" stroke="#145a10" stroke-width="5"/>
+          <circle cx="441" cy="918" r="9" fill="#3fd13a" stroke="#145a10" stroke-width="3"/><circle cx="539" cy="918" r="9" fill="#3fd13a" stroke="#145a10" stroke-width="3"/>
+          <ellipse cx="462" cy="1012" rx="24" ry="17" fill="#5a2a9a" stroke="#1a0a40" stroke-width="3" transform="rotate(-15 462 1012)"/>
+          <ellipse cx="520" cy="1012" rx="24" ry="17" fill="#5a2a9a" stroke="#1a0a40" stroke-width="3" transform="rotate(15 520 1012)"/>
+          <circle cx="456" cy="1006" r="5" fill="#fff"/><circle cx="514" cy="1006" r="5" fill="#fff"/>
+          <use class="pill" href="#pill" x="308" y="1135" width="272" height="68"/>
+          <text x="444" y="1181" text-anchor="middle" font-size="31" font-weight="900" fill="#4a2300">Galactic Blitz</text>
+          <circle class="dot" cx="572" cy="1137" r="13" fill="#e8261c" stroke="#7a0d08" stroke-width="3"/>
+        </g>
+      </g>
+
+      <!-- Tasks -->
+      <g class="btn" data-open="dlgSoon" data-name="任務 Tasks" tabindex="0" role="button" aria-label="任務 Tasks">
+        <g class="lift">
+          <g class="float d2">
+            <rect x="108" y="1245" width="152" height="120" rx="14" fill="#5fb6ff" opacity=".55" stroke="#bff4ff" stroke-width="5"/>
+            <rect x="138" y="1290" width="98" height="60" rx="8" fill="#c94adf" stroke="#4a0a6a" stroke-width="4"/>
+            <path d="M148 1310l30 28 64-66" fill="none" stroke="#3fd17a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="124" y="1262" width="40" height="8" rx="4" fill="#3fd17a"/>
+          </g>
+          <path d="M150 1390h90l20 50H130z" fill="#bff4ff" opacity=".25"/>
+          <ellipse cx="205" cy="1432" rx="68" ry="34" fill="#d9e2ee" stroke="#5a6a9a" stroke-width="5"/>
+          <ellipse cx="205" cy="1426" rx="30" ry="14" fill="#ff7ad9" stroke="#8a2a8a" stroke-width="3"/>
+          <path d="M150 1420l-24-10" stroke="#5a6a9a" stroke-width="6"/><circle cx="122" cy="1408" r="10" fill="#e8261c"/>
+          <use class="pill" href="#pill" x="88" y="1486" width="240" height="62"/>
+          <text x="208" y="1528" text-anchor="middle" font-size="27" font-weight="900" fill="#4a2300">Tasks</text>
+          <circle class="dot" cx="325" cy="1490" r="13" fill="#e8261c" stroke="#7a0d08" stroke-width="3"/>
+        </g>
+      </g>
+
+      <!-- Galactic Run -->
+      <g class="btn" data-open="dlgRun" tabindex="0" role="button" aria-label="銀河競速 Galactic Run">
+        <g class="lift">
+          <path d="M580 1290c-10-40 20-80 60-90 30-30 90-20 100 10" fill="none" stroke="#e9eef7" stroke-width="22" stroke-linecap="round" opacity=".7"/>
+          <g transform="translate(580 1270) rotate(-35)"><path d="M0 0c10-20 30-30 40-20-6 14-22 26-40 20z" fill="#e9eef7" stroke="#3a4a8a" stroke-width="3"/><circle cx="24" cy="-6" r="5" fill="#5ff2ff"/><path d="M0 0l-10 8" stroke="#ff7a1a" stroke-width="6"/></g>
+          <g class="float d3">
+            <path d="M630 1210h170v90c0 60-40 100-85 100s-85-40-85-100z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="6"/>
+            <path d="M630 1240h-30c0 50 20 70 46 80M800 1240h30c0 50-20 70-46 80" fill="none" stroke="#c97a00" stroke-width="14"/>
+            <rect x="660" y="1232" width="110" height="96" rx="14" fill="#bff4ff" stroke="#8a4a00" stroke-width="4"/>
+            <path d="M685 1300l8-38 22 20 18-24 18 24 22-20 8 38z" fill="#3fd17a" stroke="#145a36" stroke-width="3"/>
+            <rect x="696" y="1398" width="38" height="26" fill="#5fb6ff" stroke="#1a3d8a" stroke-width="4"/>
+            <path d="M670 1424h90l10 22h-110z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="5"/>
+            <circle cx="760" cy="1395" r="40" fill="url(#gGold)" stroke="#8a4a00" stroke-width="5"/>
+            <text x="760" y="1412" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="46" fill="#c97a00">1</text>
+          </g>
+          <rect x="595" y="1452" width="210" height="34" rx="17" fill="#4a2300" stroke="#b55a00" stroke-width="5"/>
+          <use class="pill" href="#pill" x="580" y="1476" width="240" height="62"/>
+          <text x="700" y="1518" text-anchor="middle" font-size="27" font-weight="900" fill="#4a2300">Galactic Run</text>
+        </g>
+      </g>
+
+      <!-- road sign -->
+      <g transform="rotate(-28 740 1840)" opacity=".9">
+        <rect x="560" y="1660" width="360" height="360" rx="40" fill="#f2d23a" stroke="#2a2200" stroke-width="10"/>
+        <rect x="590" y="1690" width="300" height="300" rx="20" fill="none" stroke="#2a2200" stroke-width="12"/>
+        <circle cx="760" cy="1760" r="22" fill="#2a2200"/>
+        <path d="M760 1790l-20 70 40 40M740 1860l-40 40M752 1810l50 20M752 1810l-50 10" stroke="#2a2200" stroke-width="18" stroke-linecap="round" fill="none"/>
+      </g>
+
+      <!-- store & box with timers -->
+      <g>
+        <rect x="66" y="1755" width="122" height="110" rx="22" fill="#8f4aff" stroke="#fff" stroke-width="5"/>
+        <path d="M66 1790h122l-10-30H76z" fill="#ff7ad9"/>
+        <rect x="92" y="1802" width="40" height="40" rx="6" fill="#c94adf" stroke="#fff" stroke-width="3"/>
+        <rect x="126" y="1798" width="44" height="44" rx="8" fill="#5fb6ff" stroke="#fff" stroke-width="3" transform="rotate(12 148 1820)"/>
+        <rect x="62" y="1868" width="132" height="40" rx="14" fill="#fff"/>
+        <text class="timer" x="128" y="1898" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="30" fill="#c81e1e">163:56:05</text>
+
+        <rect x="712" y="1752" width="116" height="40" rx="10" fill="#3fd17a" stroke="#145a36" stroke-width="4"/>
+        <path d="M758 1764l8-6 8 6 8-6-4 18h-24z" fill="#ffd23a"/>
+        <rect x="706" y="1782" width="128" height="88" rx="16" fill="#2a64d8" stroke="#fff" stroke-width="5"/>
+        <rect x="730" y="1796" width="40" height="48" rx="6" fill="#ffd23a" stroke="#8a4a00" stroke-width="3" transform="rotate(-10 750 1820)"/>
+        <rect x="772" y="1796" width="40" height="48" rx="6" fill="#ffd23a" stroke="#8a4a00" stroke-width="3" transform="rotate(10 792 1820)"/>
+        <circle cx="750" cy="1820" r="9" fill="#3fd13a"/><circle cx="792" cy="1820" r="9" fill="#3fd13a"/>
+        <rect x="704" y="1868" width="132" height="40" rx="14" fill="#fff"/>
+        <text class="timer" x="770" y="1898" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="30" fill="#c81e1e">163:56:05</text>
+      </g>
+      <text x="450" y="1968" text-anchor="middle" font-size="44" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke">活動倒數：<tspan id="daysLeft">7</tspan> 天</text>
+    </svg>
+  </div>
+  <p class="hint">點擊 <b>Galactic Blitz</b>、<b>Daily Quests</b>、<b>Galactic Run</b> 查看攻略資訊</p>
+</div>
+
+<!-- ================= 銀河閃擊 ================= -->
+<dialog id="dlgBlitz" aria-label="銀河閃擊 Galactic Blitz">
+  <div class="dlg-body">
+    <button class="close" aria-label="關閉">✕</button>
+    <svg class="dlg-hero" viewBox="0 0 520 200" aria-hidden="true">
+      <defs><linearGradient id="bt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fd8ff"/></linearGradient></defs>
+      <g id="heroStars"></g>
+      <g transform="translate(18 70) rotate(-18)">
+        <path d="M-30 50h-40l20-10z" fill="#5ff2ff" opacity=".7"/>
+        <path d="M0 30c40-30 100-30 130 0-30 30-90 30-130 0z" fill="#d93a3a" stroke="#5a0f14" stroke-width="3"/>
+        <path d="M0 30l-20-24h20zM0 30l-20 24h20z" fill="#d93a3a" stroke="#5a0f14" stroke-width="3"/>
+        <path d="M60 14c30-2 50 4 70 16-20 12-40 18-70 16z" fill="#5f8fff" stroke="#1a3d8a" stroke-width="3"/>
+        <circle cx="60" cy="12" r="20" fill="#bff4ff" opacity=".7" stroke="#fff" stroke-width="3"/>
+        <circle cx="60" cy="14" r="12" fill="#3fd13a"/><ellipse cx="55" cy="13" rx="4" ry="3" fill="#2a0a5a"/><ellipse cx="65" cy="13" rx="4" ry="3" fill="#2a0a5a"/>
+      </g>
+      <circle cx="470" cy="50" r="34" fill="#3f78d8"/><ellipse cx="470" cy="50" rx="56" ry="10" fill="none" stroke="#ffb52a" stroke-width="4" transform="rotate(-15 470 50)"/>
+      <path d="M140 52h240l22 22-22 70H140l-22-70z" fill="#0b1450" stroke="#5ff2ff" stroke-width="5"/>
+      <path d="M150 62h220l14 14-16 58H152l-16-58z" fill="none" stroke="#3d63ff" stroke-width="2"/>
+      <text x="260" y="100" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="40" fill="url(#bt)" stroke="#1a3d8a" stroke-width="3" paint-order="stroke">GALACTIC</text>
+      <text x="260" y="138" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="40" fill="url(#bt)" stroke="#1a3d8a" stroke-width="3" paint-order="stroke">BLITZ</text>
+      <text x="260" y="180" text-anchor="middle" font-size="18" font-weight="900" fill="#ffd23a">銀河閃擊・抽獎里程碑</text>
+    </svg>
+
+    <div class="panel" style="padding:10px 12px 14px">
+      <div class="center"><span class="gold-tag">已領取獎勵 0 / 24</span></div>
+      <svg viewBox="0 0 500 120" style="width:100%;display:block;margin-top:6px" aria-label="主要獎勵進度">
+        <rect x="20" y="96" width="460" height="8" rx="4" fill="#0b1450" stroke="#ffb52a" stroke-width="2"/>
+        <g fill="#ffb52a"><circle cx="135" cy="100" r="6"/><circle cx="255" cy="100" r="6"/><circle cx="375" cy="100" r="6"/></g>
+        <use href="#i-chest" x="30" y="16" width="70" height="70"/>
+        <use href="#i-gem" x="150" y="16" width="62" height="62"/>
+        <text x="181" y="90" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#ff7ad9" stroke="#3a0a2a" stroke-width="4" paint-order="stroke">50</text>
+        <use href="#i-spin" x="270" y="14" width="64" height="64"/>
+        <text x="302" y="90" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#9ff6ff" stroke="#0a1a4a" stroke-width="4" paint-order="stroke">500</text>
+        <use href="#i-potion" x="395" y="8" width="64" height="64"/>
+        <text x="427" y="84" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#9ff6ff" stroke="#0a1a4a" stroke-width="4" paint-order="stroke">100000</text>
+      </svg>
+      <div style="text-align:right;margin-top:-4px"><span class="gold-tag" style="font-size:13px">大獎 Grand Prize</span></div>
+    </div>
+
+    <h3 class="sec">24 階段抽獎獎勵（累計抽數）</h3>
+    <div class="tables" id="blitzTables"></div>
+  </div>
+</dialog>
+
+<!-- ================= 每日任務 ================= -->
+<dialog id="dlgDaily" aria-label="每日任務 Daily Quests">
+  <div class="dlg-body">
+    <button class="close" aria-label="關閉">✕</button>
+    <svg class="dlg-hero" viewBox="0 0 520 180" aria-hidden="true">
+      <defs><linearGradient id="dt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe4ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d0b8ff"/></linearGradient>
+        <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6ff"/><stop offset="1" stop-color="#ff7ad9" stop-opacity="0"/></linearGradient></defs>
+      <g id="heroStars2"></g>
+      <ellipse cx="460" cy="130" rx="50" ry="16" fill="#ff7ad9" opacity=".35" transform="rotate(-20 460 130)"/>
+      <g transform="translate(64 96) rotate(30)">
+        <path d="M-10 40q10 60 10 90 0-30 10-90z" fill="url(#flame)"/>
+        <path d="M0-70c26 20 34 60 26 110H-26c-8-50 0-90 26-110z" fill="#7a8cff" stroke="#2a1f8a" stroke-width="4"/>
+        <circle cx="0" cy="-14" r="13" fill="#5ff2ff" stroke="#fff" stroke-width="4"/>
+        <path d="M-26 20l-18 28 18-6zM26 20l18 28-18-6z" fill="#c94adf" stroke="#2a1f8a" stroke-width="3"/>
+      </g>
+      <text x="290" y="78" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="46" fill="url(#dt)" stroke="#2a1f8a" stroke-width="4" paint-order="stroke">COSMIC VOYAGE</text>
+      <text x="290" y="124" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="36" fill="url(#dt)" stroke="#2a1f8a" stroke-width="4" paint-order="stroke">DAILY QUESTS</text>
+      <text x="290" y="160" text-anchor="middle" font-size="18" font-weight="900" fill="#ffd23a">每日任務・宇宙碎片總量</text>
+    </svg>
+    <div class="days" id="days"></div>
+    <p class="note">紅字為進階門檻（例如 <b>225k / <span style="color:#ff8a7a">340k</span></b>）。左側為當日任務需要的攻擊／突襲累計，右側為可取得的 Cosmic Bits 總量。</p>
+  </div>
+</dialog>
+
+<!-- ================= 銀河競速 ================= -->
+<dialog id="dlgRun" aria-label="銀河競速 Galactic Run">
+  <div class="dlg-body">
+    <button class="close" aria-label="關閉">✕</button>
+    <svg class="dlg-hero" viewBox="0 0 520 170" aria-hidden="true">
+      <defs><linearGradient id="rt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset="1" stop-color="#f29300"/></linearGradient></defs>
+      <g id="heroStars3"></g>
+      <use href="#i-trophy" x="20" y="60" width="80" height="80"/>
+      <use href="#i-ufo" x="420" y="56" width="80" height="54"/>
+      <text x="260" y="78" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="42" fill="url(#rt)" stroke="#5a2a00" stroke-width="5" paint-order="stroke">GALACTIC RUN</text>
+      <text x="260" y="118" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="26" fill="#bff4ff" stroke="#1a1f5c" stroke-width="4" paint-order="stroke">SPACE RACE</text>
+      <text x="260" y="152" text-anchor="middle" font-size="18" font-weight="900" fill="#ffd23a">銀河競速・UFO 花費與獎勵</text>
+    </svg>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-round="r1">第一輪</button>
+      <button role="tab" aria-selected="false" data-round="r2">第二輪</button>
+    </div>
+
+    <section class="round" id="r1">
+      <div class="split">
+        <div class="panel" style="padding:6px">
+          <svg id="map1" viewBox="0 0 240 520" style="width:100%;display:block" aria-label="第一輪路線圖"></svg>
+        </div>
+        <div class="panel">
+          <div class="center" style="padding-top:10px"><span class="gold-tag">各關花費 & 條件</span></div>
+          <ul class="costs" id="costs1"></ul>
+          <div style="padding:0 12px 12px;text-align:center">
+            <svg viewBox="0 0 64 64" width="46" height="46"><use href="#i-trophy"/></svg>
+            <div style="font-size:13px;line-height:1.5;color:#ffe36e"><b>第 13 關：</b>比賽結束前花費最多 UFO 的玩家贏得主獎</div>
+          </div>
+        </div>
+      </div>
+      <div class="note">
+        <b>總花費：</b>以 1 倍下注打完全部關卡共 <b>255 UFO</b>。<br>
+        想拚前三名大獎，建議 <b>存好 290 UFO、開 10 倍一次用完</b>。
+      </div>
+    </section>
+
+    <section class="round" id="r2" hidden>
+      <div class="panel" style="padding:6px">
+        <svg id="map2" viewBox="0 0 500 300" style="width:100%;display:block" aria-label="第二輪路線圖"></svg>
+      </div>
+      <div class="note center">以第一名完成最後一關即可贏得大獎！<b>總花費：290 UFO</b><br>大獎頒給時間結束時花費最多 UFO 的第一名。</div>
+      <div class="lvcards" id="lv2"></div>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="dlgSoon" aria-label="敬請期待">
+  <div class="dlg-body center" style="padding-top:4px">
+    <button class="close" aria-label="關閉">✕</button>
+    <svg viewBox="0 0 60 40" width="160" style="display:block;margin:30px auto 0"><use href="#i-ufo"/></svg>
+    <h3 id="soonTitle" style="margin:10px 0 4px">—</h3>
+    <p style="color:#cfd8ff;margin:0 0 6px">此區資訊整理中，敬請期待！</p>
+  </div>
+</dialog>
+<dialog id="dlgInfo" aria-label="活動說明">
+  <div class="dlg-body" style="padding-top:4px">
+    <button class="close" aria-label="關閉">✕</button>
+    <h3 style="margin:22px 0 10px">宇宙之旅 活動說明</h3>
+    <ul style="line-height:1.9;color:#dfe8ff;padding-left:20px;margin:0 0 6px">
+      <li><b style="color:#ffd23a">Galactic Blitz 銀河閃擊</b>：累計抽數解鎖 24 階段獎勵。</li>
+      <li><b style="color:#ffd23a">Daily Quests 每日任務</b>：每天的攻擊／突襲目標與宇宙碎片。</li>
+      <li><b style="color:#ffd23a">Galactic Run 銀河競速</b>：花費 UFO 推進關卡，分第一輪、第二輪。</li>
+      <li>活動期間共 7 天。</li>
+    </ul>
+  </div>
+</dialog>
+
+<footer>Copyright © <span id="year">2026</span> <b>大佬群CSL</b> 製作</footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  $('#year').textContent = new Date().getFullYear();
+
+  function stars(g, w, h, n, rMax){
+    if(!g) return;
+    let out = '';
+    for(let i=0;i<n;i++){
+      const x = Math.random()*w, y = Math.random()*h, r = Math.random()*rMax+.6;
+      const cls = Math.random()<.3 ? ` class="twinkle" style="animation-delay:-${(Math.random()*2.4).toFixed(2)}s"` : '';
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(Math.random()*.6+.3).toFixed(2)}"${cls}/>`;
+    }
+    g.innerHTML = out;
+  }
+  stars($('#stars'), 900, 1300, 140, 2.6);
+  stars($('#heroStars'), 520, 200, 50, 1.8);
+  stars($('#heroStars2'), 520, 180, 50, 1.8);
+  stars($('#heroStars3'), 520, 170, 50, 1.8);
+
+  let secs = 163*3600 + 56*60 + 5;
+  const timers = document.querySelectorAll('.timer');
+  const pad = n => String(n).padStart(2,'0');
+  function tick(){
+    const h = Math.floor(secs/3600), m = Math.floor(secs%3600/60), s = secs%60;
+    timers.forEach(t => t.textContent = `${h}:${pad(m)}:${pad(s)}`);
+    $('#daysLeft').textContent = Math.max(1, Math.ceil(secs/86400));
+    if(secs>0) secs--;
+  }
+  tick(); setInterval(tick, 1000);
+
+  const bindOpen = (el, fn) => {
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } });
+  };
+  document.querySelectorAll('[data-open]').forEach(el => bindOpen(el, () => {
+    if(el.dataset.name) $('#soonTitle').textContent = el.dataset.name;
+    document.getElementById(el.dataset.open).showModal();
+  }));
+  bindOpen($('#btnInfo'), () => $('#dlgInfo').showModal());
+  document.querySelectorAll('dialog').forEach(d => {
+    d.querySelector('.close').addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if(e.target === d) d.close(); });
+  });
+
+  const icon = (id, size=20) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  const typeIcon = {spin:'i-spin', gem:'i-gem', potion:'i-potion', chest:'i-chest'};
+  const typeName = {spin:'Spins', gem:'Gems', potion:'Potions', chest:'季節寶箱 Seasonal Chest'};
+  const fmt = n => n.toLocaleString('en-US');
+
+  // Galactic Blitz
+  const blitz = [
+    [10,'chest',null],[25,'gem',50],[35,'spin',500],[45,'gem',80],[60,'potion',5000],[90,'spin',800],
+    [110,'potion',12500],[130,'spin',2000],[140,'potion',37500],[155,'spin',4000],[175,'potion',200000],[215,'spin',6000],
+    [235,'potion',250000],[275,'spin',10000],[335,'potion',625000],[405,'spin',12000],[475,'potion',700000],[555,'spin',15000],
+    [625,'potion',750000],[715,'spin',20000],[825,'potion',875000],[935,'spin',30000],[1185,'spin',40000],[1645,'spin',100000]
+  ];
+  const mkTable = (from, to) => {
+    let rows = '';
+    for(let i=from;i<to;i++){
+      const [reach, t, amt] = blitz[i];
+      const big = (t==='spin' && amt>=10000) || (t==='potion' && amt>=500000);
+      const label = amt==null ? typeName[t] : `${fmt(amt)} ${typeName[t]}`;
+      rows += `<tr class="${big?'big':''}"><td>${i+1}</td><td>${fmt(reach)}</td><td class="rw">${icon(typeIcon[t])}${label}</td></tr>`;
+    }
+    return `<div class="panel" style="overflow:hidden"><table><thead><tr><th>關卡</th><th>累計抽數</th><th>獎勵</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  };
+  $('#blitzTables').innerHTML = mkTable(0,12) + mkTable(12,24);
+
+  // Daily Quests
+  const days = [
+    ['MONDAY','星期一','#4a8cff','attack','225k',null,23635],
+    ['TUESDAY','星期二','#a64aff','raid','21k',null,23635],
+    ['WEDNESDAY','星期三','#3fc7e8','attack','81k',null,23635],
+    ['THURSDAY','星期四','#ff5a4f','raid','225k','340k',13570],
+    ['FRIDAY','星期五','#3fd13a','attack','720k','935k',13570],
+    ['SATURDAY','星期六','#ffc21a','raid','165k',null,13570],
+    ['SUNDAY','星期日','#e8a72a','attack','288k','375k',13570],
+  ];
+  const todayIdx = (new Date().getDay()+6)%7;
+  $('#days').innerHTML = days.map(([en,zh,c,t,a,b,bits],i)=>`
+    <div class="day${i===todayIdx?' today':''}" style="--c:${c}">
+      <span class="tag">${en}<em>${zh}</em></span>
+      <div class="cell">${icon(t==='attack'?'i-attack':'i-raid',40)}
+        <div><div class="num">${a}${b?`<span class="alt">/${b}</span>`:''}</div><div class="lbl">${t==='attack'?'Attacks 攻擊':'Raids 突襲'}</div></div></div>
+      <div class="cell">${icon('i-bits',40)}
+        <div><div class="num">${fmt(bits)}</div><div class="lbl">Cosmic Bits 總量</div></div></div>
+    </div>`).join('');
+
+  // Tabs
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x===b));
+    document.querySelectorAll('.round').forEach(r => r.hidden = r.id !== b.dataset.round);
+  }));
+
+  // Round 1
+  const r1 = [10,15,15,15,15,15,20,20,20,25,35,50];
+  $('#costs1').innerHTML = r1.map((c,i)=>`<li><svg viewBox="0 0 60 40"><use href="#i-ufo"/></svg>第 ${i+1} 關<b>${c} UFO</b></li>`).join('');
+  (function(){
+    const pts = [];
+    for(let i=0;i<13;i++){ pts.push([120 + Math.sin(i*1.1)*50, 495 - i*32]); }
+    let s = `<defs><radialGradient id="pl1"><stop offset="0" stop-color="#d7a0ff"/><stop offset="1" stop-color="#7a2adf"/></radialGradient>
+      <radialGradient id="pl2"><stop offset="0" stop-color="#a0fff0"/><stop offset="1" stop-color="#1f9f9f"/></radialGradient>
+      <radialGradient id="pl3"><stop offset="0" stop-color="#b8ff9a"/><stop offset="1" stop-color="#2f9f2a"/></radialGradient>
+      <radialGradient id="fire"><stop offset="0" stop-color="#fff1a0"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient></defs>`;
+    s += `<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#b9a8ff" stroke-width="12" stroke-dasharray="14 8" opacity=".5" stroke-linecap="round"/>`;
+    const planets = {10:['pl1','5K'],11:['pl2','10K'],12:['pl3','25K']};
+    pts.forEach(([x,y],i)=>{
+      if(planets[i]){
+        const px = x < 120 ? x + 78 : x - 78;
+        s += `<circle cx="${px}" cy="${y}" r="26" fill="url(#${planets[i][0]})"/>`;
+        s += `<use href="#i-spin" x="${px-14}" y="${y-18}" width="28" height="28"/>`;
+        s += `<text x="${px}" y="${y+20}" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="13" fill="#fff" stroke="#0a1046" stroke-width="3" paint-order="stroke">${planets[i][1]}</text>`;
+      }
+      s += `<circle cx="${x}" cy="${y}" r="12" fill="url(#gGold)" stroke="#8a4a00" stroke-width="2.5"/>`;
+      s += `<text x="${x}" y="${y+4.5}" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="12" fill="#5a2a00">${i+1}</text>`;
+    });
+    s += `<ellipse cx="120" cy="40" rx="80" ry="34" fill="url(#fire)"/>`;
+    s += `<path d="M60 52h120l-14 14H74z" fill="#c94adf" stroke="#4a0a6a" stroke-width="3"/>`;
+    s += `<rect x="58" y="46" width="124" height="8" rx="4" fill="#ff7ad9"/>`;
+    s += `<use href="#i-spin" x="76" y="8" width="38" height="38"/><use href="#i-chest2" x="124" y="8" width="38" height="38"/>`;
+    s += `<text x="95" y="50" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="12" fill="#fff" stroke="#0a1046" stroke-width="3" paint-order="stroke">60K</text>`;
+    $('#map1').innerHTML = s;
+  })();
+
+  // Round 2
+  const P = (k,v) => ({k,v});
+  const r2 = [
+    {n:1,c:15,node:P('i-chest',''),pr:[P('i-spin','500'),P('i-chest','寶箱'),P('i-chest3','寶箱')]},
+    {n:2,c:25,node:P('i-chest3',''),pr:[P('i-chest','寶箱'),P('i-spin','250'),P('i-spin','150')]},
+    {n:3,c:35,node:P('i-spin','2K'),pr:[P('i-spin','5K'),P('i-spin','800'),P('i-spin','300')]},
+    {n:4,c:45,node:P('i-spin','7K'),pr:[P('i-spin','10K＋寶箱'),P('i-spin','1.5K'),P('i-spin','400')]},
+    {n:5,c:60,node:P('i-chest2',''),pr:[P('i-chest2','寶箱'),P('i-chest','寶箱'),P('i-spin','500')]},
+    {n:6,c:90,node:P('i-spin','15K'),pr:[P('i-spin','20K＋寶箱'),P('i-spin','3K'),P('i-spin','1.5K')]},
+  ];
+  const mainPr = [P('i-spin','100K'),P('i-chest2','寶箱'),P('i-chest','寶箱')];
+  const podium = pr => `<div class="podium">${pr.map((p,i)=>`<div><div class="pl">${['第一名','第二名','第三名'][i]}</div>${icon(p.k,34)}${p.v}</div>`).join('')}</div>`;
+  $('#lv2').innerHTML =
+    `<div class="lv main"><h4>🏆 第 7 關・主獎<small>整場競速最終名次</small></h4>${podium(mainPr)}</div>` +
+    r2.map(l=>`<div class="lv"><h4>第 ${l.n} 關<small>${l.c} UFO</small></h4>${podium(l.pr)}</div>`).join('');
+  (function(){
+    const pts = [[250,256],[150,232],[290,198],[390,160],[250,132],[130,96],[250,52]];
+    let s = `<defs><linearGradient id="plat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#c97a00"/></linearGradient>
+      <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffb52a" stop-opacity=".3"/><stop offset=".5" stop-color="#fff1a0"/><stop offset="1" stop-color="#ffb52a" stop-opacity=".3"/></linearGradient></defs>`;
+    s += `<path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="url(#trail)" stroke-width="10" stroke-linejoin="round" opacity=".8"/>`;
+    pts.forEach(([x,y],i)=>{
+      if(i===6){
+        s += `<ellipse cx="${x}" cy="${y+12}" rx="70" ry="16" fill="#7a8cb8" stroke="#2a3a6a" stroke-width="3"/>`;
+        s += `<ellipse cx="${x}" cy="${y+6}" rx="54" ry="12" fill="url(#gGold)"/>`;
+        s += `<use href="#i-spin" x="${x-44}" y="${y-36}" width="38" height="38"/><use href="#i-chest2" x="${x+6}" y="${y-36}" width="38" height="38"/>`;
+        s += `<text x="${x-25}" y="${y-2}" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="12" fill="#fff" stroke="#0a1046" stroke-width="3" paint-order="stroke">100K</text>`;
+      } else {
+        const node = r2[i].node;
+        s += `<path d="M${x-30} ${y}h60l-12 22h-36z" fill="url(#plat)" stroke="#8a4a00" stroke-width="2.5"/>`;
+        s += `<ellipse cx="${x}" cy="${y}" rx="30" ry="9" fill="#fff1a0" stroke="#8a4a00" stroke-width="2.5"/>`;
+        s += `<use href="#${node.k}" x="${x-16}" y="${y-32}" width="32" height="32"/>`;
+        if(node.v) s += `<text x="${x}" y="${y-6}" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="12" fill="#fff" stroke="#0a1046" stroke-width="3" paint-order="stroke">${node.v}</text>`;
+      }
+      s += `<path d="M${x-10} ${y+14}h20v12l-10 6-10-6z" fill="#c81e1e" stroke="#fff" stroke-width="2"/>`;
+      s += `<text x="${x}" y="${y+27}" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="12" fill="#fff">${i+1}</text>`;
+    });
+    s += `<text x="490" y="292" text-anchor="end" font-family="Lilita One,sans-serif" font-size="18" fill="#bff4ff">TOTAL 290 UFO</text>`;
+    $('#map2').innerHTML = s;
+  })();
+})();
+</script>
+</body>
+</html>
