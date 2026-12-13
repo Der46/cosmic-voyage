@@ -1,1090 +1,2353 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>宇宙之旅</title>
-<meta name="description" content="宇宙之旅活動攻略。大佬群CSL 製作。">
-<meta name="theme-color" content="#0b1a5e">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --space:#0b1a5e; --panel:#13227a; --panel2:#0d1858; --line:#3557e8;
-    --cyan:#5ff2ff; --gold1:#fff2a6; --gold2:#ffd23a; --gold3:#f39a00; --goldEdge:#a85300;
-    --brown:#4a2300; --green:#3fd17a; --pink:#ff8fb8; --muted:#b9c8ff;
-    --num:"Lilita One","Noto Sans TC",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{
-    font-family:"Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
-    color:#fff;
-    background:radial-gradient(ellipse at 50% 0%,#1b3aa8 0%,#0a1250 45%,#050826 100%) fixed;
-    min-height:100vh;
-    -webkit-text-size-adjust:100%;
-  }
-  button,select{font:inherit}
-  :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>宇宙之旅</title>
+  <meta name="description" content="宇宙之旅活動攻略。大佬群CSL 製作。">
+  <meta name="theme-color" content="#0b1a5e">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans+TC:wght@500;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --space: #0b1a5e;
+      --panel: #13227a;
+      --panel2: #0d1858;
+      --line: #3557e8;
+      --cyan: #5ff2ff;
+      --gold1: #fff2a6;
+      --gold2: #ffd23a;
+      --gold3: #f39a00;
+      --goldEdge: #a85300;
+      --brown: #4a2300;
+      --green: #3fd17a;
+      --pink: #ff8fb8;
+      --muted: #b9c8ff;
+      --num: "Lilita One", "Noto Sans TC", system-ui, sans-serif;
+    }
 
-  .wrap{max-width:600px;margin:0 auto;padding:8px 10px 0;height:100vh;height:100dvh;min-height:420px;display:flex;flex-direction:column}
-  .topbar{flex:none;display:flex;justify-content:flex-end}
-  .stage-box{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;padding:8px 0 4px}
-  .lang{position:relative}
-  .lang select{
-    appearance:none;-webkit-appearance:none;cursor:pointer;
-    background:#0d1858 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235ff2ff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;
-    color:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 36px 7px 38px;font-size:15px;font-weight:700;min-height:40px;
-  }
-  .lang svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none}
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    body {
+      font-family: "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #fff;
+      background: radial-gradient(ellipse at 50% 0%, #1b3aa8 0%, #0a1250 45%, #050826 100%) fixed;
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button,
+    select {
+      font: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px
+    }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 8px 10px 0;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column
+    }
+
+    .topbar {
+      flex: none;
+      display: flex;
+      justify-content: flex-end
+    }
+
+    .stage-box {
+      flex: 1;
+      min-height: 0;
+      container-type: size;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 4px
+    }
+
+    .lang {
+      position: relative
+    }
+
+    .lang select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      background: #0d1858 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235ff2ff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;
+      color: #fff;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 36px 7px 38px;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 40px;
+    }
+
+    .lang svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      pointer-events: none
+    }
 
 
-  .stage{width:min(100%,calc((100vh - 110px) * .5556));width:min(100cqw,calc(100cqh * .5556));aspect-ratio:900/1620;border-radius:24px;overflow:hidden;box-shadow:0 0 0 3px #2b4bd6,0 14px 40px rgba(0,0,0,.6)}
-  .stage svg{display:block;width:100%;height:100%}
-  .btn{cursor:pointer;outline:none}
-  .lift{transition:transform .18s ease}
-  .btn:hover .lift{transform:translateY(-6px)}
-  .btn:active .lift{transform:translateY(2px)}
-  .btn:focus-visible .ring{stroke:#fff;stroke-width:6}
-  .ring{fill:none;stroke:transparent}
-  .float{animation:float 4s ease-in-out infinite}
-  .float.d2{animation-delay:-1.3s}.float.d3{animation-delay:-2.6s}
-  @keyframes float{50%{transform:translateY(-10px)}}
-  .beam{animation:beam 3.5s ease-in-out infinite}
-  @keyframes beam{50%{opacity:.65}}
-  .twinkle{animation:tw 2.4s ease-in-out infinite}
-  @keyframes tw{50%{opacity:.2}}
-  .dot{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-  @keyframes pulse{50%{transform:scale(1.2)}}
-  @media (prefers-reduced-motion:reduce){.float,.beam,.twinkle,.dot{animation:none}.lift{transition:none}}
+    .stage {
+      width: min(100%, calc((100vh - 110px) * .5556));
+      width: min(100cqw, calc(100cqh * .5556));
+      aspect-ratio: 900/1620;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 0 0 3px #2b4bd6, 0 14px 40px rgba(0, 0, 0, .6)
+    }
 
-  footer{flex:none;text-align:center;padding:4px 10px calc(8px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;letter-spacing:.04em}
-  footer b{color:var(--gold2)}
+    .stage svg {
+      display: block;
+      width: 100%;
+      height: 100%
+    }
 
-  /* ---------- dialogs ---------- */
-  dialog{
-    border:none;padding:0;width:min(580px,calc(100vw - 12px));max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);border-radius:22px;color:#fff;
-    background:linear-gradient(#0d1660,#070b35);
-    box-shadow:0 0 0 3px var(--line),0 0 40px rgba(95,242,255,.3),0 30px 80px rgba(0,0,0,.7);
-    overflow:hidden;
-  }
-  dialog[open]{display:flex;flex-direction:column;animation:pop .22s ease-out}
-  dialog::backdrop{background:rgba(2,4,25,.78)}
-  @keyframes pop{from{transform:scale(.94);opacity:0}}
-  @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-  .dlg-head{
-    flex:none;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;
-    background:linear-gradient(#1b2d8f,#13227a);border-bottom:2px solid var(--line);
-  }
-  .dlg-head svg{width:34px;height:34px;flex:none}
-  .dlg-head h2{margin:0;font-size:18px;font-weight:900;flex:1;min-width:0;line-height:1.25;color:var(--gold2)}
-  .dlg-head p{margin:2px 0 0;font-size:13px;font-weight:500;color:var(--muted)}
-  .close{
-    flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer;
-    background:radial-gradient(circle at 35% 30%,#ff7a6b,#d4231a 70%);color:#fff;font-size:20px;font-weight:900;line-height:1;
-    box-shadow:0 3px 0 #7a0d08;
-  }
-  .dlg-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:10px 10px 12px}
-  .panel{background:linear-gradient(#1b2d8f,#11206e);border:2px solid var(--line);border-radius:14px}
-  .note{background:rgba(255,210,58,.1);border:1px solid rgba(255,210,58,.7);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin:8px 0 0;font-size:12.5px;padding:7px 10px}
-  .note b{color:#ffe36e}
-  .ico{display:inline-block;width:22px;height:22px;vertical-align:-6px;flex:none}
+    .btn {
+      cursor: pointer;
+      outline: none
+    }
 
-  /* guide */
-  .topbar{justify-content:space-between;align-items:center;gap:8px}
-  .guide-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px 6px 8px;border-radius:999px;cursor:pointer;
-    font-weight:900;font-size:15px;color:var(--brown);background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border:2px solid var(--goldEdge);box-shadow:0 2px 0 var(--goldEdge)}
-  .guide-btn svg{width:24px;height:24px}
-  .gsec{margin:0 0 14px}
-  .gsec h3{margin:0 0 8px;font-size:16px;color:var(--gold2);display:flex;align-items:center;gap:6px}
-  .gsec h3 svg{width:24px;height:24px}
-  .flow{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .flow li{padding:8px 10px;border-radius:12px;background:var(--panel2);border:1px solid #22348f}
-  .chain{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-  .chain svg{width:34px;height:34px;flex:none}
-  .chain .ar{width:18px;height:18px;color:var(--cyan)}
-  .chain .op{font-family:var(--num);font-size:18px;color:var(--muted)}
-  .flow p{margin:4px 0 0;font-size:13px;line-height:1.4;color:#dfe8ff}
-  .dgrid{display:grid;grid-template-columns:5.4em repeat(7,minmax(0,1fr));gap:3px;align-items:center;text-align:center;font-size:12px}
-  .dgrid .h{font-weight:900;color:var(--muted);font-size:11.5px}
-  .dgrid .rl{text-align:left;font-weight:900;font-size:11.5px;display:flex;align-items:center;gap:2px;overflow-wrap:anywhere}
-  .dgrid .rl svg{width:16px;height:16px;flex:none}
-  .dgrid svg.ic{width:24px;height:24px;display:block;margin:0 auto}
-  .dgrid .val{display:block;font-family:var(--num);font-size:12px;letter-spacing:-.02em;white-space:nowrap}
-  @media (max-width:400px){.dgrid .val{font-size:10px}.dgrid svg.ic{width:20px;height:20px}}
-  .pr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-family:var(--num);font-size:13px;color:#0a1046;margin:0 auto}
-  .pr.p1{background:#3fd17a}.pr.p2{background:#ffd23a}.pr.p3{background:#ff9a3a}.pr.px{background:#4a5590;color:#c9d2ff}
-  .bar{height:14px;border-radius:7px;background:rgba(255,255,255,.08)}
-  .bar.on{background:linear-gradient(#5ff2ff,#3fa8ff)}
-  .legend2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 0;font-size:12px;color:var(--muted)}
-  .legend2 > span{display:inline-flex;align-items:center;gap:4px}
-  .legend2 .pr{width:18px;height:18px;font-size:11px;margin:0;flex:none}
-  .tl{display:grid;grid-template-columns:auto 1fr auto;gap:8px 8px;align-items:center;font-size:12px;font-weight:700}
-  .tl .track{position:relative;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(95,242,255,.35) 0 8px,transparent 8px 14px)}
-  .tl .track::after{content:"";position:absolute;right:0;top:0;bottom:0;width:22%;border-radius:8px;background:linear-gradient(90deg,#ffd23a,#ff7a1a)}
-  .tl svg{width:26px;height:26px;vertical-align:middle}
-  .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-  .case{padding:8px 4px;border-radius:12px;background:var(--panel2);border:1px solid #22348f;text-align:center;font-size:12px;line-height:1.3}
-  .case .cmp{display:block;font-family:var(--num);font-size:18px;color:#ffe36e}
-  .case svg{width:30px;height:30px;display:block;margin:4px auto}
-  .case.best{border-color:var(--gold2)}
-  .facts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
-  .facts li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.35;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.04)}
-  .facts svg{width:26px;height:26px;flex:none}
+    .lift {
+      transition: transform .18s ease
+    }
 
-  /* blitz: reward tiles */
-  .legend{margin:0 0 8px;font-size:12px;color:var(--muted)}
-  .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-  @media (max-width:540px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
-    padding:17px 3px 5px;border-radius:10px;background:var(--panel2);border:1px solid #22348f;text-align:center}
-  .tile .st{position:absolute;left:5px;top:2px;font-family:var(--num);font-size:12px;color:var(--muted)}
-  .tile .dr{position:absolute;right:5px;top:2px;font-family:var(--num);font-size:12px;color:var(--cyan)}
-  .tile .row{display:flex;align-items:center;justify-content:center;gap:3px;min-height:26px}
-  .tile svg{width:24px;height:24px;flex:none}
-  .tile b{font-family:var(--num);font-weight:400;font-size:16px;line-height:1}
-  .tile small{font-size:10.5px;color:#dfe8ff;line-height:1.15;overflow-wrap:anywhere}
-  .tile.big{border-color:var(--gold2);background:linear-gradient(rgba(255,210,58,.18),var(--panel2))}
-  .tile.big b{color:#ffe36e}
+    .btn:hover .lift {
+      transform: translateY(-6px)
+    }
 
-  /* daily: compact week */
-  .week{display:grid;gap:6px;list-style:none;margin:0;padding:0}
-  .wd{display:grid;grid-template-columns:minmax(3.8em,.75fr) 1.3fr 1fr;align-items:center;gap:6px;
-    padding:6px 8px;border-radius:12px;background:var(--panel2);border:2px solid #22348f}
-  .wd .day{font-weight:900;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
-  .wd .day small{display:block;font-size:11px;color:var(--gold2)}
-  .stat{display:flex;align-items:center;gap:6px;min-width:0}
-  .stat svg{width:30px;height:30px;flex:none}
-  .stat .v{font-family:var(--num);font-size:17px;line-height:1.05}
-  .stat .v i{font-style:normal;color:var(--pink);font-size:.85em}
-  .stat .k{font-size:11px;color:var(--muted);line-height:1.2}
-  .wd.today{border-color:var(--gold2);background:linear-gradient(90deg,rgba(255,210,58,.16),var(--panel2) 60%)}
+    .btn:active .lift {
+      transform: translateY(2px)
+    }
 
-  /* run: shared table style for both rounds */
-  .tabs{display:flex;gap:8px;justify-content:center;margin:0 0 8px}
-  .tabs button{font-weight:900;font-size:15px;padding:6px 22px;min-height:40px;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:#0b1450;color:#cfe0ff}
-  .tabs button[aria-selected="true"]{color:var(--brown);background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border-color:var(--goldEdge);box-shadow:0 2px 0 var(--goldEdge)}
-  .round[hidden]{display:none}
-  .tip{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:5px 12px;border-radius:12px;
-    background:rgba(255,210,58,.12);border:1px solid rgba(255,210,58,.7);font-weight:900;color:#ffe9a6;font-size:15px;line-height:1.3}
-  .tip svg{width:30px;height:30px;flex:none}
-  .rt-wrap{display:grid;gap:8px;align-items:start}
-  .rt-wrap.two{grid-template-columns:1fr 1fr}
-  .rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;background:var(--panel2);border:1px solid #22348f;border-radius:12px;overflow:hidden;table-layout:fixed}
-  .rt th{background:#0b1450;color:#cfe0ff;font-size:11px;font-weight:700;padding:5px 2px;line-height:1.2;overflow-wrap:anywhere}
-  .rt td{padding:2px 2px;text-align:center;border-top:1px solid rgba(61,99,255,.3);vertical-align:middle;line-height:1.15}
-  .rt .n{width:32px}
-  .rt .u{width:40px}
-  .lvn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-family:var(--num);font-size:12px;color:var(--brown);
-    background:linear-gradient(var(--gold1),var(--gold2) 50%,var(--gold3));border:2px solid var(--goldEdge)}
-  .rt td.c{font-family:var(--num);color:#ffe36e;font-size:14px}
-  .rt .dash{color:#5a6aa8}
-  .rw2{display:inline-flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.1;vertical-align:middle;overflow-wrap:anywhere;max-width:100%}
-  .rw2 svg{width:22px;height:22px}
-  .rw2 b{font-family:var(--num);font-weight:400;font-size:13px}
-  .rt tr.gold td{background:linear-gradient(rgba(255,210,58,.24),rgba(90,60,0,.12))}
-  .gnote{margin:8px 0 0;font-size:12.5px;color:#ffe9a6;line-height:1.45;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,210,58,.6);background:rgba(255,210,58,.08)}
-  .gnote b{color:var(--gold2)}
+    .btn:focus-visible .ring {
+      stroke: #fff;
+      stroke-width: 6
+    }
 
-  /* tasks */
-  .stabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 0 8px}
-  .stabs button{
-    min-height:40px;padding:4px 2px;border-radius:12px;cursor:pointer;font-weight:900;font-size:13px;line-height:1.15;
-    color:#f3e6ff;background:linear-gradient(#a64aff,#6a1fc9);border:2px solid #3a0a80;box-shadow:0 3px 0 #3a0a80;
-  }
-  .stabs button[aria-selected="true"]{color:#3a0a80;background:linear-gradient(#ffe0ff,#ff8fe8);border-color:#a01f9a;box-shadow:0 3px 0 #a01f9a}
-  .stabs .num{display:none}
-  @media (max-width:360px){
-    .guide-btn{padding:6px 10px 6px 6px;font-size:14px}
-    .lang select{padding:7px 28px 7px 32px;font-size:14px;background-position:right 9px center}
-    .lang svg{left:9px}
-    .wd{padding:4px 6px;gap:4px}
-    .stat svg{width:24px;height:24px}
-    .stat .v{font-size:15px}
-    .tabs button{padding:5px 16px;min-height:36px}
-    .tip{font-size:13.5px;padding:4px 8px}
-    .tip svg{width:24px;height:24px}
-    .rt{font-size:11px}
-    .rt .n{width:26px}.rt .u{width:32px}
-    .lvn{width:19px;height:19px;font-size:11px}
-    .rt td.c{font-size:12.5px}
-    .rw2{font-size:9.5px}
-    .rw2 svg{width:18px;height:18px}
-    .rw2 b{font-size:11.5px}
-    .gnote{font-size:12px}
-    .task{padding:5px 6px;gap:6px}
-    .task p{font-size:12.5px}
-    .tsum{padding:4px 8px}
-  }
-  @media (max-width:520px){.stabs .full{display:none}.stabs .num{display:inline;font-family:var(--num);font-weight:400;font-size:19px}}
-  .tsum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px;padding:6px 10px;border-radius:12px;background:var(--panel2);border:2px solid #22348f;font-size:13px}
-  .tsum strong{color:var(--gold2)}
-  .tsum b{font-family:var(--num);font-weight:400;font-size:17px}
-  .tsum span{display:inline-flex;align-items:center;gap:4px}
-  .tsum svg{width:24px;height:24px}
-  .tlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  .task{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 8px;border-radius:12px;background:var(--panel2);border:1px solid #22348f}
-  .task > svg{width:26px;height:26px}
-  .task p{margin:0;font-size:13.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-  .gets{display:flex;align-items:center;gap:3px;white-space:nowrap}
-  .gets span{display:inline-flex;align-items:center;gap:2px;font-family:var(--num);font-size:15px}
-  .gets svg{width:24px;height:24px}
-  .gets i{font-style:normal;color:var(--muted);font-size:13px}
-</style>
+    .ring {
+      fill: none;
+      stroke: transparent
+    }
+
+    .float {
+      animation: float 4s ease-in-out infinite
+    }
+
+    .float.d2 {
+      animation-delay: -1.3s
+    }
+
+    .float.d3 {
+      animation-delay: -2.6s
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    .beam {
+      animation: beam 3.5s ease-in-out infinite
+    }
+
+    @keyframes beam {
+      50% {
+        opacity: .65
+      }
+    }
+
+    .twinkle {
+      animation: tw 2.4s ease-in-out infinite
+    }
+
+    @keyframes tw {
+      50% {
+        opacity: .2
+      }
+    }
+
+    .dot {
+      animation: pulse 1.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.2)
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .float,
+      .beam,
+      .twinkle,
+      .dot {
+        animation: none
+      }
+
+      .lift {
+        transition: none
+      }
+    }
+
+    footer {
+      flex: none;
+      text-align: center;
+      padding: 4px 10px calc(8px + env(safe-area-inset-bottom));
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .04em
+    }
+
+    footer b {
+      color: var(--gold2)
+    }
+
+    /* ---------- dialogs ---------- */
+    dialog {
+      border: none;
+      padding: 0;
+      width: min(580px, calc(100vw - 12px));
+      max-height: calc(100vh - 12px);
+      max-height: calc(100dvh - 12px);
+      border-radius: 22px;
+      color: #fff;
+      background: linear-gradient(#0d1660, #070b35);
+      box-shadow: 0 0 0 3px var(--line), 0 0 40px rgba(95, 242, 255, .3), 0 30px 80px rgba(0, 0, 0, .7);
+      overflow: hidden;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      animation: pop .22s ease-out
+    }
+
+    dialog::backdrop {
+      background: rgba(2, 4, 25, .78)
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.94);
+        opacity: 0
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      dialog[open] {
+        animation: none
+      }
+    }
+
+    .dlg-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 6px 12px;
+      background: linear-gradient(#1b2d8f, #13227a);
+      border-bottom: 2px solid var(--line);
+    }
+
+    .dlg-head svg {
+      width: 34px;
+      height: 34px;
+      flex: none
+    }
+
+    .dlg-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      flex: 1;
+      min-width: 0;
+      line-height: 1.25;
+      color: var(--gold2)
+    }
+
+    .dlg-head p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted)
+    }
+
+    .close {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      cursor: pointer;
+      background: radial-gradient(circle at 35% 30%, #ff7a6b, #d4231a 70%);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 3px 0 #7a0d08;
+    }
+
+    .dlg-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 10px 10px 12px
+    }
+
+    .panel {
+      background: linear-gradient(#1b2d8f, #11206e);
+      border: 2px solid var(--line);
+      border-radius: 14px
+    }
+
+    .note {
+      background: rgba(255, 210, 58, .1);
+      border: 1px solid rgba(255, 210, 58, .7);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      padding: 7px 10px
+    }
+
+    .note b {
+      color: #ffe36e
+    }
+
+    .ico {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      vertical-align: -6px;
+      flex: none
+    }
+
+    /* guide */
+    .topbar {
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px
+    }
+
+    .guide-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--brown);
+      background: linear-gradient(var(--gold1), var(--gold2) 50%, var(--gold3));
+      border: 2px solid var(--goldEdge);
+      box-shadow: 0 2px 0 var(--goldEdge)
+    }
+
+    .guide-btn svg {
+      width: 24px;
+      height: 24px
+    }
+
+    .gsec {
+      margin: 0 0 14px
+    }
+
+    .gsec h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--gold2);
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .gsec h3 svg {
+      width: 24px;
+      height: 24px
+    }
+
+    .flow {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px
+    }
+
+    .flow li {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--panel2);
+      border: 1px solid #22348f
+    }
+
+    .chain {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px
+    }
+
+    .chain svg {
+      width: 34px;
+      height: 34px;
+      flex: none
+    }
+
+    .chain .ar {
+      width: 18px;
+      height: 18px;
+      color: var(--cyan)
+    }
+
+    .chain .op {
+      font-family: var(--num);
+      font-size: 18px;
+      color: var(--muted)
+    }
+
+    .flow p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #dfe8ff
+    }
+
+    .dgrid {
+      display: grid;
+      grid-template-columns: 5.4em repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      align-items: center;
+      text-align: center;
+      font-size: 12px
+    }
+
+    .dgrid .h {
+      font-weight: 900;
+      color: var(--muted);
+      font-size: 11.5px
+    }
+
+    .dgrid .rl {
+      text-align: left;
+      font-weight: 900;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-wrap: anywhere
+    }
+
+    .dgrid .rl svg {
+      width: 16px;
+      height: 16px;
+      flex: none
+    }
+
+    .dgrid svg.ic {
+      width: 24px;
+      height: 24px;
+      display: block;
+      margin: 0 auto
+    }
+
+    .dgrid .val {
+      display: block;
+      font-family: var(--num);
+      font-size: 12px;
+      letter-spacing: -.02em;
+      white-space: nowrap
+    }
+
+    @media (max-width:400px) {
+      .dgrid .val {
+        font-size: 10px
+      }
+
+      .dgrid svg.ic {
+        width: 20px;
+        height: 20px
+      }
+    }
+
+    .pr {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-family: var(--num);
+      font-size: 13px;
+      color: #0a1046;
+      margin: 0 auto
+    }
+
+    .pr.p1 {
+      background: #3fd17a
+    }
+
+    .pr.p2 {
+      background: #ffd23a
+    }
+
+    .pr.p3 {
+      background: #ff9a3a
+    }
+
+    .pr.px {
+      background: #4a5590;
+      color: #c9d2ff
+    }
+
+    .bar {
+      height: 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .08)
+    }
+
+    .bar.on {
+      background: linear-gradient(#5ff2ff, #3fa8ff)
+    }
+
+    .legend2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .legend2>span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .legend2 .pr {
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      margin: 0;
+      flex: none
+    }
+
+    .tl {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px 8px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .tl .track {
+      position: relative;
+      height: 16px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(90deg, rgba(95, 242, 255, .35) 0 8px, transparent 8px 14px)
+    }
+
+    .tl .track::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 22%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #ffd23a, #ff7a1a)
+    }
+
+    .tl svg {
+      width: 26px;
+      height: 26px;
+      vertical-align: middle
+    }
+
+    .cases {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .case {
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: var(--panel2);
+      border: 1px solid #22348f;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.3
+    }
+
+    .case .cmp {
+      display: block;
+      font-family: var(--num);
+      font-size: 18px;
+      color: #ffe36e
+    }
+
+    .case svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      margin: 4px auto
+    }
+
+    .case.best {
+      border-color: var(--gold2)
+    }
+
+    .facts {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 6px
+    }
+
+    .facts li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.35;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .04)
+    }
+
+    .facts svg {
+      width: 26px;
+      height: 26px;
+      flex: none
+    }
+
+    /* blitz: reward tiles */
+    .legend {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px
+    }
+
+    @media (max-width:540px) {
+      .tiles {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+      }
+    }
+
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      min-width: 0;
+      padding: 17px 3px 5px;
+      border-radius: 10px;
+      background: var(--panel2);
+      border: 1px solid #22348f;
+      text-align: center
+    }
+
+    .tile .st {
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      font-family: var(--num);
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .tile .dr {
+      position: absolute;
+      right: 5px;
+      top: 2px;
+      font-family: var(--num);
+      font-size: 12px;
+      color: var(--cyan)
+    }
+
+    .tile .row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 26px
+    }
+
+    .tile svg {
+      width: 24px;
+      height: 24px;
+      flex: none
+    }
+
+    .tile b {
+      font-family: var(--num);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1
+    }
+
+    .tile small {
+      font-size: 10.5px;
+      color: #dfe8ff;
+      line-height: 1.15;
+      overflow-wrap: anywhere
+    }
+
+    .tile.big {
+      border-color: var(--gold2);
+      background: linear-gradient(rgba(255, 210, 58, .18), var(--panel2))
+    }
+
+    .tile.big b {
+      color: #ffe36e
+    }
+
+    /* daily: compact week */
+    .week {
+      display: grid;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .wd {
+      display: grid;
+      grid-template-columns: minmax(3.8em, .75fr) 1.3fr 1fr;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: var(--panel2);
+      border: 2px solid #22348f
+    }
+
+    .wd .day {
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1.2;
+      overflow-wrap: anywhere
+    }
+
+    .wd .day small {
+      display: block;
+      font-size: 11px;
+      color: var(--gold2)
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0
+    }
+
+    .stat svg {
+      width: 30px;
+      height: 30px;
+      flex: none
+    }
+
+    .stat .v {
+      font-family: var(--num);
+      font-size: 17px;
+      line-height: 1.05
+    }
+
+    .stat .v i {
+      font-style: normal;
+      color: var(--pink);
+      font-size: .85em
+    }
+
+    .stat .k {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.2
+    }
+
+    .wd.today {
+      border-color: var(--gold2);
+      background: linear-gradient(90deg, rgba(255, 210, 58, .16), var(--panel2) 60%)
+    }
+
+    /* run: shared table style for both rounds */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 0 0 8px
+    }
+
+    .tabs button {
+      font-weight: 900;
+      font-size: 15px;
+      padding: 6px 22px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 2px solid var(--line);
+      background: #0b1450;
+      color: #cfe0ff
+    }
+
+    .tabs button[aria-selected="true"] {
+      color: var(--brown);
+      background: linear-gradient(var(--gold1), var(--gold2) 50%, var(--gold3));
+      border-color: var(--goldEdge);
+      box-shadow: 0 2px 0 var(--goldEdge)
+    }
+
+    .round[hidden] {
+      display: none
+    }
+
+    .tip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+      padding: 5px 12px;
+      border-radius: 12px;
+      background: rgba(255, 210, 58, .12);
+      border: 1px solid rgba(255, 210, 58, .7);
+      font-weight: 900;
+      color: #ffe9a6;
+      font-size: 15px;
+      line-height: 1.3
+    }
+
+    .tip svg {
+      width: 30px;
+      height: 30px;
+      flex: none
+    }
+
+    .rt-wrap {
+      display: grid;
+      gap: 8px;
+      align-items: start
+    }
+
+    .rt-wrap.two {
+      grid-template-columns: 1fr 1fr
+    }
+
+    .rt {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+      background: var(--panel2);
+      border: 1px solid #22348f;
+      border-radius: 12px;
+      overflow: hidden;
+      table-layout: fixed
+    }
+
+    .rt th {
+      background: #0b1450;
+      color: #cfe0ff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 2px;
+      line-height: 1.2;
+      overflow-wrap: anywhere
+    }
+
+    .rt td {
+      padding: 2px 2px;
+      text-align: center;
+      border-top: 1px solid rgba(61, 99, 255, .3);
+      vertical-align: middle;
+      line-height: 1.15
+    }
+
+    .rt .n {
+      width: 32px
+    }
+
+    .rt .u {
+      width: 40px
+    }
+
+    .lvn {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-family: var(--num);
+      font-size: 12px;
+      color: var(--brown);
+      background: linear-gradient(var(--gold1), var(--gold2) 50%, var(--gold3));
+      border: 2px solid var(--goldEdge)
+    }
+
+    .rt td.c {
+      font-family: var(--num);
+      color: #ffe36e;
+      font-size: 14px
+    }
+
+    .rt .dash {
+      color: #5a6aa8
+    }
+
+    .rw2 {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 10.5px;
+      line-height: 1.1;
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+      max-width: 100%
+    }
+
+    .rw2 svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .rw2 b {
+      font-family: var(--num);
+      font-weight: 400;
+      font-size: 13px
+    }
+
+    .rt tr.gold td {
+      background: linear-gradient(rgba(255, 210, 58, .24), rgba(90, 60, 0, .12))
+    }
+
+    .gnote {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: #ffe9a6;
+      line-height: 1.45;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 210, 58, .6);
+      background: rgba(255, 210, 58, .08)
+    }
+
+    .gnote b {
+      color: var(--gold2)
+    }
+
+    /* tasks */
+    .stabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+      margin: 0 0 8px
+    }
+
+    .stabs button {
+      min-height: 40px;
+      padding: 4px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.15;
+      color: #f3e6ff;
+      background: linear-gradient(#a64aff, #6a1fc9);
+      border: 2px solid #3a0a80;
+      box-shadow: 0 3px 0 #3a0a80;
+    }
+
+    .stabs button[aria-selected="true"] {
+      color: #3a0a80;
+      background: linear-gradient(#ffe0ff, #ff8fe8);
+      border-color: #a01f9a;
+      box-shadow: 0 3px 0 #a01f9a
+    }
+
+    .stabs .num {
+      display: none
+    }
+
+    @media (max-width:360px) {
+      .guide-btn {
+        padding: 6px 10px 6px 6px;
+        font-size: 14px
+      }
+
+      .lang select {
+        padding: 7px 28px 7px 32px;
+        font-size: 14px;
+        background-position: right 9px center
+      }
+
+      .lang svg {
+        left: 9px
+      }
+
+      .wd {
+        padding: 4px 6px;
+        gap: 4px
+      }
+
+      .stat svg {
+        width: 24px;
+        height: 24px
+      }
+
+      .stat .v {
+        font-size: 15px
+      }
+
+      .tabs button {
+        padding: 5px 16px;
+        min-height: 36px
+      }
+
+      .tip {
+        font-size: 13.5px;
+        padding: 4px 8px
+      }
+
+      .tip svg {
+        width: 24px;
+        height: 24px
+      }
+
+      .rt {
+        font-size: 11px
+      }
+
+      .rt .n {
+        width: 26px
+      }
+
+      .rt .u {
+        width: 32px
+      }
+
+      .lvn {
+        width: 19px;
+        height: 19px;
+        font-size: 11px
+      }
+
+      .rt td.c {
+        font-size: 12.5px
+      }
+
+      .rw2 {
+        font-size: 9.5px
+      }
+
+      .rw2 svg {
+        width: 18px;
+        height: 18px
+      }
+
+      .rw2 b {
+        font-size: 11.5px
+      }
+
+      .gnote {
+        font-size: 12px
+      }
+
+      .task {
+        padding: 5px 6px;
+        gap: 6px
+      }
+
+      .task p {
+        font-size: 12.5px
+      }
+
+      .tsum {
+        padding: 4px 8px
+      }
+    }
+
+    @media (max-width:520px) {
+      .stabs .full {
+        display: none
+      }
+
+      .stabs .num {
+        display: inline;
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 19px
+      }
+    }
+
+    .tsum {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 12px;
+      margin: 0 0 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--panel2);
+      border: 2px solid #22348f;
+      font-size: 13px
+    }
+
+    .tsum strong {
+      color: var(--gold2)
+    }
+
+    .tsum b {
+      font-family: var(--num);
+      font-weight: 400;
+      font-size: 17px
+    }
+
+    .tsum span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .tsum svg {
+      width: 24px;
+      height: 24px
+    }
+
+    .tlist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 12px;
+      background: var(--panel2);
+      border: 1px solid #22348f
+    }
+
+    .task>svg {
+      width: 26px;
+      height: 26px
+    }
+
+    .task p {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere
+    }
+
+    .gets {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap
+    }
+
+    .gets span {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--num);
+      font-size: 15px
+    }
+
+    .gets svg {
+      width: 24px;
+      height: 24px
+    }
+
+    .gets i {
+      font-style: normal;
+      color: var(--muted);
+      font-size: 13px
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ================= shared SVG symbols ================= -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffd23a"/><stop offset="1" stop-color="#f08f00"/></linearGradient>
-    <linearGradient id="gCan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fb6e8"/><stop offset=".5" stop-color="#bff4ff"/><stop offset="1" stop-color="#2a8fcf"/></linearGradient>
-    <linearGradient id="gGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3ec"/><stop offset=".5" stop-color="#ff4fc4"/><stop offset="1" stop-color="#b0127f"/></linearGradient>
-    <linearGradient id="gChest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6bff"/><stop offset="1" stop-color="#3a1d9e"/></linearGradient>
-    <linearGradient id="gPotion" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff6ff"/><stop offset="1" stop-color="#1f8fd6"/></linearGradient>
-    <linearGradient id="gFrame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe0d0"/><stop offset=".55" stop-color="#5a8cff"/><stop offset="1" stop-color="#b04ae8"/></linearGradient>
-    <linearGradient id="gCell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e9a4a"/><stop offset=".45" stop-color="#8dffb0"/><stop offset="1" stop-color="#22a854"/></linearGradient>
-    <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fb"/><stop offset="1" stop-color="#8a97b2"/></linearGradient>
-    <radialGradient id="gPig" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd0e2"/><stop offset="1" stop-color="#f27aa6"/></radialGradient>
-  </defs>
-  <symbol id="i-spin" viewBox="0 0 64 64">
-    <rect x="10" y="14" width="44" height="36" rx="6" fill="url(#gCan)" stroke="#0e4c7a" stroke-width="3"/>
-    <rect x="6" y="8" width="52" height="10" rx="5" fill="#8a4a1f" stroke="#4b2208" stroke-width="3"/>
-    <rect x="6" y="46" width="52" height="10" rx="5" fill="#8a4a1f" stroke="#4b2208" stroke-width="3"/>
-    <path d="M36 19 24 34h8l-4 12 13-16h-8z" fill="#fff" stroke="#0e4c7a" stroke-width="2" stroke-linejoin="round"/>
-  </symbol>
-  <symbol id="i-gem" viewBox="0 0 64 64">
-    <path d="M32 4 56 18v28L32 60 8 46V18z" fill="url(#gGem)" stroke="#7a0a55" stroke-width="3"/>
-    <path d="M32 4v20M8 18l24 6 24-6M32 24v36M8 46l24-22 24 22" fill="none" stroke="#ffd6f4" stroke-width="2" opacity=".7"/>
-    <circle cx="22" cy="16" r="3" fill="#fff"/>
-  </symbol>
-  <symbol id="i-chest" viewBox="0 0 64 64">
-    <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="url(#gChest)" stroke="#1d0a5c" stroke-width="3"/>
-    <rect x="8" y="28" width="48" height="28" rx="4" fill="url(#gChest)" stroke="#1d0a5c" stroke-width="3"/>
-    <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4"/>
-    <rect x="27" y="24" width="10" height="13" rx="2" fill="#ffd23a" stroke="#8a4a00" stroke-width="2"/>
-  </symbol>
-  <symbol id="i-chest2" viewBox="0 0 64 64">
-    <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="#e3462e" stroke="#6b1005" stroke-width="3"/>
-    <rect x="8" y="28" width="48" height="28" rx="4" fill="#c7301d" stroke="#6b1005" stroke-width="3"/>
-    <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4"/>
-    <circle cx="32" cy="34" r="7" fill="#3fd17a" stroke="#ffd23a" stroke-width="3"/>
-  </symbol>
-  <symbol id="i-chest3" viewBox="0 0 64 64">
-    <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="#2fb6a6" stroke="#0b4a43" stroke-width="3"/>
-    <rect x="8" y="28" width="48" height="28" rx="4" fill="#1f8f84" stroke="#0b4a43" stroke-width="3"/>
-    <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4"/>
-    <rect x="27" y="24" width="10" height="13" rx="2" fill="#ffd23a" stroke="#8a4a00" stroke-width="2"/>
-  </symbol>
-  <symbol id="i-potion" viewBox="0 0 64 64">
-    <rect x="24" y="4" width="16" height="10" rx="2" fill="#a0582a" stroke="#4b2208" stroke-width="3"/>
-    <path d="M26 14h12v8c10 4 16 12 16 21 0 11-10 17-22 17S10 54 10 43c0-9 6-17 16-21z" fill="url(#gPotion)" stroke="#0b3e78" stroke-width="3"/>
-    <path d="M14 44c6 4 30 4 36 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
-  </symbol>
-  <symbol id="i-ufo" viewBox="0 0 60 40">
-    <ellipse cx="30" cy="16" rx="12" ry="11" fill="#9ff6ff" stroke="#1a3d8a" stroke-width="2.5"/>
-    <ellipse cx="30" cy="24" rx="28" ry="9" fill="#b8c3d9" stroke="#1a3d8a" stroke-width="2.5"/>
-    <circle cx="15" cy="24" r="2.5" fill="#5ff2ff"/><circle cx="30" cy="27" r="2.5" fill="#5ff2ff"/><circle cx="45" cy="24" r="2.5" fill="#5ff2ff"/>
-  </symbol>
-  <!-- attack: hammer -->
-  <symbol id="i-hammer" viewBox="0 0 64 64">
-    <path d="M30 30 10 54" stroke="#5a2c0c" stroke-width="11" stroke-linecap="round"/>
-    <path d="M30 30 10 54" stroke="#b9702e" stroke-width="6" stroke-linecap="round"/>
-    <g transform="rotate(40 38 22)">
-      <rect x="18" y="12" width="40" height="20" rx="4" fill="url(#gSteel)" stroke="#2a2f55" stroke-width="3"/>
-      <rect x="14" y="10" width="8" height="24" rx="2" fill="#c3cde0" stroke="#2a2f55" stroke-width="3"/>
-      <rect x="54" y="10" width="8" height="24" rx="2" fill="#c3cde0" stroke="#2a2f55" stroke-width="3"/>
-      <rect x="24" y="15" width="26" height="4" rx="2" fill="#fff" opacity=".8"/>
-    </g>
-  </symbol>
-  <!-- raid: pig -->
-  <symbol id="i-pig" viewBox="0 0 64 64">
-    <path d="M12 22 8 6l16 9zM52 22l4-16-16 9z" fill="#f27aa6" stroke="#8a2a50" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="32" cy="36" rx="25" ry="22" fill="url(#gPig)" stroke="#8a2a50" stroke-width="3"/>
-    <circle cx="22" cy="30" r="3.5" fill="#2a0a1a"/><circle cx="42" cy="30" r="3.5" fill="#2a0a1a"/>
-    <circle cx="23" cy="29" r="1.2" fill="#fff"/><circle cx="43" cy="29" r="1.2" fill="#fff"/>
-    <ellipse cx="32" cy="43" rx="11" ry="8" fill="#ff9cc2" stroke="#8a2a50" stroke-width="3"/>
-    <ellipse cx="28" cy="43" rx="2" ry="3" fill="#8a2a50"/><ellipse cx="36" cy="43" rx="2" ry="3" fill="#8a2a50"/>
-    <ellipse cx="14" cy="42" rx="4" ry="2.5" fill="#ff6f9f" opacity=".6"/><ellipse cx="50" cy="42" rx="4" ry="2.5" fill="#ff6f9f" opacity=".6"/>
-  </symbol>
-  <!-- cosmic bits: green energy cell -->
-  <symbol id="i-cell" viewBox="0 0 64 64">
-    <rect x="6" y="6" width="52" height="52" rx="14" fill="url(#gFrame)" stroke="#2a1580" stroke-width="3" transform="rotate(-8 32 32)"/>
-    <rect x="14" y="14" width="36" height="36" rx="9" fill="#10204f" transform="rotate(-8 32 32)"/>
-    <g transform="rotate(-8 32 32)">
-      <rect x="25" y="14" width="14" height="5" rx="2" fill="#c7f5d6" stroke="#0e4c2a" stroke-width="2"/>
-      <rect x="21" y="18" width="22" height="30" rx="6" fill="url(#gCell)" stroke="#0e4c2a" stroke-width="3"/>
-      <rect x="24" y="22" width="16" height="4" rx="2" fill="#e8fff0" opacity=".9"/>
-      <path d="M33 27 27 36h5l-2 8 7-10h-5z" fill="#fff" stroke="#0e4c2a" stroke-width="1.5" stroke-linejoin="round"/>
-    </g>
-  </symbol>
-  <symbol id="i-trophy" viewBox="0 0 64 64">
-    <path d="M18 8h28v16c0 10-6 16-14 16s-14-6-14-16z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="3"/>
-    <path d="M18 14H8c0 10 4 14 10 14M46 14h10c0 10-4 14-10 14" fill="none" stroke="#8a4a00" stroke-width="3"/>
-    <path d="M28 40h8v8h-8z" fill="#ffd23a" stroke="#8a4a00" stroke-width="3"/>
-    <rect x="18" y="48" width="28" height="9" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="3"/>
-    <path d="M24 20l4 4 4-7 4 7 4-4-2 10H26z" fill="#3fd17a"/>
-  </symbol>
-  <!-- detector: handheld scanner -->
-  <symbol id="i-detector" viewBox="0 0 64 64">
-    <path d="M44 8c2-4 8-4 9 0" fill="none" stroke="#2a2f55" stroke-width="3"/><circle cx="53" cy="7" r="4" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="2"/>
-    <rect x="12" y="10" width="40" height="48" rx="12" fill="#4a8cff" stroke="#1a2a6a" stroke-width="3" transform="rotate(-10 32 34)"/>
-    <g transform="rotate(-10 32 34)">
-      <rect x="18" y="16" width="28" height="22" rx="6" fill="#0e2a4a" stroke="#9fe6ff" stroke-width="2"/>
-      <path d="M24 27l5 5 10-10" fill="none" stroke="#3fd17a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="24" cy="47" r="4" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="2"/>
-      <rect x="33" y="44" width="12" height="6" rx="3" fill="#bff4ff" stroke="#1a2a6a" stroke-width="2"/>
-    </g>
-  </symbol>
-  <!-- UFO token: gold hexagon coin -->
-  <symbol id="i-ufocoin" viewBox="0 0 64 64">
-    <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="3"/>
-    <path d="M32 10 51 21v22L32 54 13 43V21z" fill="#7a3ad9" stroke="#3a1080" stroke-width="2.5"/>
-    <ellipse cx="32" cy="29" rx="8" ry="7" fill="#9ff6ff" stroke="#1a3d8a" stroke-width="2"/>
-    <ellipse cx="32" cy="35" rx="15" ry="5.5" fill="url(#gGold)" stroke="#8a4a00" stroke-width="2"/>
-    <circle cx="24" cy="35" r="1.6" fill="#5ff2ff"/><circle cx="32" cy="37" r="1.6" fill="#5ff2ff"/><circle cx="40" cy="35" r="1.6" fill="#5ff2ff"/>
-  </symbol>
-  <symbol id="i-card" viewBox="0 0 64 64">
-    <rect x="10" y="12" width="30" height="42" rx="5" fill="#8f6bff" stroke="#2a1580" stroke-width="3" transform="rotate(-12 25 33)"/>
-    <rect x="24" y="10" width="30" height="42" rx="5" fill="#fff" stroke="#2a1580" stroke-width="3" transform="rotate(8 39 31)"/>
-    <path d="M39 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd23a" stroke="#8a4a00" stroke-width="1.5" transform="rotate(8 39 31)"/>
-  </symbol>
-  <symbol id="i-paw" viewBox="0 0 64 64">
-    <g fill="#ffb52a" stroke="#8a4a00" stroke-width="3">
-      <ellipse cx="32" cy="42" rx="14" ry="12"/>
-      <ellipse cx="14" cy="28" rx="6" ry="8"/><ellipse cx="25" cy="17" rx="6" ry="8"/><ellipse cx="39" cy="17" rx="6" ry="8"/><ellipse cx="50" cy="28" rx="6" ry="8"/>
-    </g>
-  </symbol>
-  <symbol id="i-shop" viewBox="0 0 64 64">
-    <path d="M8 24 14 10h36l6 14z" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="3"/>
-    <path d="M18 10v14M32 10v14M46 10v14" stroke="#fff" stroke-width="4"/>
-    <rect x="12" y="24" width="40" height="30" rx="4" fill="#c7841f" stroke="#5a3006" stroke-width="3"/>
-    <circle cx="24" cy="38" r="6" fill="#ffd23a" stroke="#8a4a00" stroke-width="2"/><rect x="32" y="32" width="14" height="12" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="2"/>
-  </symbol>
-  <path id="pmArc" d="M19 60a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/>
-  <symbol id="postmark" viewBox="0 0 120 120">
-    <circle cx="60" cy="60" r="57" fill="#0a1450" opacity=".82"/>
-    <g fill="none" stroke="#ff9a1f" stroke-width="3">
-      <circle cx="60" cy="60" r="55" stroke-dasharray="4 3"/><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="31"/>
-    </g>
-    <text font-size="12" font-weight="900" fill="#ff9a1f" letter-spacing="2"><textPath href="#pmArc">★ 大佬群CSL 製作 ★ 宇宙之旅 ★</textPath></text>
-    <text x="60" y="58" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22" fill="#ff9a1f">CSL</text>
-    <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#ff9a1f" letter-spacing="1">大佬群</text>
-    <path d="M44 82q4-3 8 0t8 0 8 0 8 0" stroke="#ff9a1f" stroke-width="2.5" fill="none"/>
-  </symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="#fff6d0" stroke="#4a2300" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 9h3M6 12h3M15 9h3M15 12h3" stroke="#4a2300" stroke-width="1.5"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-payback" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="8" fill="url(#gFrame)" stroke="#2a1580" stroke-width="3" transform="rotate(-8 32 32)"/><rect x="25" y="20" width="14" height="24" rx="4" fill="#3fd17a" stroke="#0e4c2a" stroke-width="2.5" transform="rotate(-8 32 32)"/><path d="M16 10c10-8 26-6 32 4l4-4v12H40l4-4c-6-8-16-10-28-8z" fill="#ffb52a" stroke="#8a4a00" stroke-width="2"/><path d="M48 54c-10 8-26 6-32-4l-4 4V42h12l-4 4c6 8 16 10 28 8z" fill="#ffb52a" stroke="#8a4a00" stroke-width="2"/></symbol>
-  <symbol id="i-alien" viewBox="0 0 64 64"><path d="M6 46c0-8 10-14 26-14s26 6 26 14c-2 6-12 10-26 10S8 52 6 46z" fill="#f2f6ff" stroke="#3a4a8a" stroke-width="3"/><circle cx="32" cy="28" r="18" fill="#9fe6ff" opacity=".45" stroke="#e8fbff" stroke-width="2.5"/><ellipse cx="32" cy="32" rx="13" ry="12" fill="#3fd13a" stroke="#145a10" stroke-width="2.5"/><ellipse cx="26" cy="30" rx="5" ry="4" fill="#5a2a9a"/><ellipse cx="38" cy="30" rx="5" ry="4" fill="#5a2a9a"/></symbol>
-  <symbol id="i-hold" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#4a5590" stroke="#c9d2ff" stroke-width="3"/><rect x="22" y="19" width="7" height="26" rx="2" fill="#fff"/><rect x="35" y="19" width="7" height="26" rx="2" fill="#fff"/></symbol>
-  <symbol id="i-ok" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#3fd17a" stroke="#145a36" stroke-width="3"/><path d="M19 33l9 9 18-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18l-1-11 6 5 4-7 4 7 6-5-1 11z" fill="#ffd23a" stroke="#8a4a00" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="#9fc4ff"/><path d="M3 21c1-5 5-7 9-7s8 2 9 7z" fill="#9fc4ff"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10" fill="none" stroke="#5ff2ff" stroke-width="2"/>
-    <path d="M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z" fill="none" stroke="#5ff2ff" stroke-width="2"/>
-  </symbol>
-</svg>
+  <!-- ================= shared SVG symbols ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff6b8" />
+        <stop offset=".45" stop-color="#ffd23a" />
+        <stop offset="1" stop-color="#f08f00" />
+      </linearGradient>
+      <linearGradient id="gCan" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#3fb6e8" />
+        <stop offset=".5" stop-color="#bff4ff" />
+        <stop offset="1" stop-color="#2a8fcf" />
+      </linearGradient>
+      <linearGradient id="gGem" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffb3ec" />
+        <stop offset=".5" stop-color="#ff4fc4" />
+        <stop offset="1" stop-color="#b0127f" />
+      </linearGradient>
+      <linearGradient id="gChest" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8f6bff" />
+        <stop offset="1" stop-color="#3a1d9e" />
+      </linearGradient>
+      <linearGradient id="gPotion" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9ff6ff" />
+        <stop offset="1" stop-color="#1f8fd6" />
+      </linearGradient>
+      <linearGradient id="gFrame" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4fe0d0" />
+        <stop offset=".55" stop-color="#5a8cff" />
+        <stop offset="1" stop-color="#b04ae8" />
+      </linearGradient>
+      <linearGradient id="gCell" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#1e9a4a" />
+        <stop offset=".45" stop-color="#8dffb0" />
+        <stop offset="1" stop-color="#22a854" />
+      </linearGradient>
+      <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eef3fb" />
+        <stop offset="1" stop-color="#8a97b2" />
+      </linearGradient>
+      <radialGradient id="gPig" cx=".4" cy=".35" r=".7">
+        <stop offset="0" stop-color="#ffd0e2" />
+        <stop offset="1" stop-color="#f27aa6" />
+      </radialGradient>
+    </defs>
+    <symbol id="i-spin" viewBox="0 0 64 64">
+      <rect x="10" y="14" width="44" height="36" rx="6" fill="url(#gCan)" stroke="#0e4c7a" stroke-width="3" />
+      <rect x="6" y="8" width="52" height="10" rx="5" fill="#8a4a1f" stroke="#4b2208" stroke-width="3" />
+      <rect x="6" y="46" width="52" height="10" rx="5" fill="#8a4a1f" stroke="#4b2208" stroke-width="3" />
+      <path d="M36 19 24 34h8l-4 12 13-16h-8z" fill="#fff" stroke="#0e4c7a" stroke-width="2" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-gem" viewBox="0 0 64 64">
+      <path d="M32 4 56 18v28L32 60 8 46V18z" fill="url(#gGem)" stroke="#7a0a55" stroke-width="3" />
+      <path d="M32 4v20M8 18l24 6 24-6M32 24v36M8 46l24-22 24 22" fill="none" stroke="#ffd6f4" stroke-width="2"
+        opacity=".7" />
+      <circle cx="22" cy="16" r="3" fill="#fff" />
+    </symbol>
+    <symbol id="i-chest" viewBox="0 0 64 64">
+      <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="url(#gChest)" stroke="#1d0a5c" stroke-width="3" />
+      <rect x="8" y="28" width="48" height="28" rx="4" fill="url(#gChest)" stroke="#1d0a5c" stroke-width="3" />
+      <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4" />
+      <rect x="27" y="24" width="10" height="13" rx="2" fill="#ffd23a" stroke="#8a4a00" stroke-width="2" />
+    </symbol>
+    <symbol id="i-chest2" viewBox="0 0 64 64">
+      <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="#e3462e" stroke="#6b1005" stroke-width="3" />
+      <rect x="8" y="28" width="48" height="28" rx="4" fill="#c7301d" stroke="#6b1005" stroke-width="3" />
+      <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4" />
+      <circle cx="32" cy="34" r="7" fill="#3fd17a" stroke="#ffd23a" stroke-width="3" />
+    </symbol>
+    <symbol id="i-chest3" viewBox="0 0 64 64">
+      <path d="M8 28c0-14 10-20 24-20s24 6 24 20z" fill="#2fb6a6" stroke="#0b4a43" stroke-width="3" />
+      <rect x="8" y="28" width="48" height="28" rx="4" fill="#1f8f84" stroke="#0b4a43" stroke-width="3" />
+      <path d="M8 28h48M20 9v47M44 9v47" stroke="#ffd23a" stroke-width="4" />
+      <rect x="27" y="24" width="10" height="13" rx="2" fill="#ffd23a" stroke="#8a4a00" stroke-width="2" />
+    </symbol>
+    <symbol id="i-potion" viewBox="0 0 64 64">
+      <rect x="24" y="4" width="16" height="10" rx="2" fill="#a0582a" stroke="#4b2208" stroke-width="3" />
+      <path d="M26 14h12v8c10 4 16 12 16 21 0 11-10 17-22 17S10 54 10 43c0-9 6-17 16-21z" fill="url(#gPotion)"
+        stroke="#0b3e78" stroke-width="3" />
+      <path d="M14 44c6 4 30 4 36 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7" />
+    </symbol>
+    <symbol id="i-ufo" viewBox="0 0 60 40">
+      <ellipse cx="30" cy="16" rx="12" ry="11" fill="#9ff6ff" stroke="#1a3d8a" stroke-width="2.5" />
+      <ellipse cx="30" cy="24" rx="28" ry="9" fill="#b8c3d9" stroke="#1a3d8a" stroke-width="2.5" />
+      <circle cx="15" cy="24" r="2.5" fill="#5ff2ff" />
+      <circle cx="30" cy="27" r="2.5" fill="#5ff2ff" />
+      <circle cx="45" cy="24" r="2.5" fill="#5ff2ff" />
+    </symbol>
+    <!-- attack: hammer -->
+    <symbol id="i-hammer" viewBox="0 0 64 64">
+      <path d="M30 30 10 54" stroke="#5a2c0c" stroke-width="11" stroke-linecap="round" />
+      <path d="M30 30 10 54" stroke="#b9702e" stroke-width="6" stroke-linecap="round" />
+      <g transform="rotate(40 38 22)">
+        <rect x="18" y="12" width="40" height="20" rx="4" fill="url(#gSteel)" stroke="#2a2f55" stroke-width="3" />
+        <rect x="14" y="10" width="8" height="24" rx="2" fill="#c3cde0" stroke="#2a2f55" stroke-width="3" />
+        <rect x="54" y="10" width="8" height="24" rx="2" fill="#c3cde0" stroke="#2a2f55" stroke-width="3" />
+        <rect x="24" y="15" width="26" height="4" rx="2" fill="#fff" opacity=".8" />
+      </g>
+    </symbol>
+    <!-- raid: pig -->
+    <symbol id="i-pig" viewBox="0 0 64 64">
+      <path d="M12 22 8 6l16 9zM52 22l4-16-16 9z" fill="#f27aa6" stroke="#8a2a50" stroke-width="3"
+        stroke-linejoin="round" />
+      <ellipse cx="32" cy="36" rx="25" ry="22" fill="url(#gPig)" stroke="#8a2a50" stroke-width="3" />
+      <circle cx="22" cy="30" r="3.5" fill="#2a0a1a" />
+      <circle cx="42" cy="30" r="3.5" fill="#2a0a1a" />
+      <circle cx="23" cy="29" r="1.2" fill="#fff" />
+      <circle cx="43" cy="29" r="1.2" fill="#fff" />
+      <ellipse cx="32" cy="43" rx="11" ry="8" fill="#ff9cc2" stroke="#8a2a50" stroke-width="3" />
+      <ellipse cx="28" cy="43" rx="2" ry="3" fill="#8a2a50" />
+      <ellipse cx="36" cy="43" rx="2" ry="3" fill="#8a2a50" />
+      <ellipse cx="14" cy="42" rx="4" ry="2.5" fill="#ff6f9f" opacity=".6" />
+      <ellipse cx="50" cy="42" rx="4" ry="2.5" fill="#ff6f9f" opacity=".6" />
+    </symbol>
+    <!-- cosmic bits: green energy cell -->
+    <symbol id="i-cell" viewBox="0 0 64 64">
+      <rect x="6" y="6" width="52" height="52" rx="14" fill="url(#gFrame)" stroke="#2a1580" stroke-width="3"
+        transform="rotate(-8 32 32)" />
+      <rect x="14" y="14" width="36" height="36" rx="9" fill="#10204f" transform="rotate(-8 32 32)" />
+      <g transform="rotate(-8 32 32)">
+        <rect x="25" y="14" width="14" height="5" rx="2" fill="#c7f5d6" stroke="#0e4c2a" stroke-width="2" />
+        <rect x="21" y="18" width="22" height="30" rx="6" fill="url(#gCell)" stroke="#0e4c2a" stroke-width="3" />
+        <rect x="24" y="22" width="16" height="4" rx="2" fill="#e8fff0" opacity=".9" />
+        <path d="M33 27 27 36h5l-2 8 7-10h-5z" fill="#fff" stroke="#0e4c2a" stroke-width="1.5"
+          stroke-linejoin="round" />
+      </g>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 64 64">
+      <path d="M18 8h28v16c0 10-6 16-14 16s-14-6-14-16z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="3" />
+      <path d="M18 14H8c0 10 4 14 10 14M46 14h10c0 10-4 14-10 14" fill="none" stroke="#8a4a00" stroke-width="3" />
+      <path d="M28 40h8v8h-8z" fill="#ffd23a" stroke="#8a4a00" stroke-width="3" />
+      <rect x="18" y="48" width="28" height="9" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="3" />
+      <path d="M24 20l4 4 4-7 4 7 4-4-2 10H26z" fill="#3fd17a" />
+    </symbol>
+    <!-- detector: handheld scanner -->
+    <symbol id="i-detector" viewBox="0 0 64 64">
+      <path d="M44 8c2-4 8-4 9 0" fill="none" stroke="#2a2f55" stroke-width="3" />
+      <circle cx="53" cy="7" r="4" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="2" />
+      <rect x="12" y="10" width="40" height="48" rx="12" fill="#4a8cff" stroke="#1a2a6a" stroke-width="3"
+        transform="rotate(-10 32 34)" />
+      <g transform="rotate(-10 32 34)">
+        <rect x="18" y="16" width="28" height="22" rx="6" fill="#0e2a4a" stroke="#9fe6ff" stroke-width="2" />
+        <path d="M24 27l5 5 10-10" fill="none" stroke="#3fd17a" stroke-width="5" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <circle cx="24" cy="47" r="4" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="2" />
+        <rect x="33" y="44" width="12" height="6" rx="3" fill="#bff4ff" stroke="#1a2a6a" stroke-width="2" />
+      </g>
+    </symbol>
+    <!-- UFO token: gold hexagon coin -->
+    <symbol id="i-ufocoin" viewBox="0 0 64 64">
+      <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="3" />
+      <path d="M32 10 51 21v22L32 54 13 43V21z" fill="#7a3ad9" stroke="#3a1080" stroke-width="2.5" />
+      <ellipse cx="32" cy="29" rx="8" ry="7" fill="#9ff6ff" stroke="#1a3d8a" stroke-width="2" />
+      <ellipse cx="32" cy="35" rx="15" ry="5.5" fill="url(#gGold)" stroke="#8a4a00" stroke-width="2" />
+      <circle cx="24" cy="35" r="1.6" fill="#5ff2ff" />
+      <circle cx="32" cy="37" r="1.6" fill="#5ff2ff" />
+      <circle cx="40" cy="35" r="1.6" fill="#5ff2ff" />
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 64 64">
+      <rect x="10" y="12" width="30" height="42" rx="5" fill="#8f6bff" stroke="#2a1580" stroke-width="3"
+        transform="rotate(-12 25 33)" />
+      <rect x="24" y="10" width="30" height="42" rx="5" fill="#fff" stroke="#2a1580" stroke-width="3"
+        transform="rotate(8 39 31)" />
+      <path d="M39 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd23a" stroke="#8a4a00" stroke-width="1.5"
+        transform="rotate(8 39 31)" />
+    </symbol>
+    <symbol id="i-paw" viewBox="0 0 64 64">
+      <g fill="#ffb52a" stroke="#8a4a00" stroke-width="3">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="14" cy="28" rx="6" ry="8" />
+        <ellipse cx="25" cy="17" rx="6" ry="8" />
+        <ellipse cx="39" cy="17" rx="6" ry="8" />
+        <ellipse cx="50" cy="28" rx="6" ry="8" />
+      </g>
+    </symbol>
+    <symbol id="i-shop" viewBox="0 0 64 64">
+      <path d="M8 24 14 10h36l6 14z" fill="#ff5a7a" stroke="#7a0d2a" stroke-width="3" />
+      <path d="M18 10v14M32 10v14M46 10v14" stroke="#fff" stroke-width="4" />
+      <rect x="12" y="24" width="40" height="30" rx="4" fill="#c7841f" stroke="#5a3006" stroke-width="3" />
+      <circle cx="24" cy="38" r="6" fill="#ffd23a" stroke="#8a4a00" stroke-width="2" />
+      <rect x="32" y="32" width="14" height="12" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="2" />
+    </symbol>
+    <path id="pmArc" d="M19 60a41 41 0 1 1 82 0a41 41 0 1 1-82 0" />
+    <symbol id="postmark" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="57" fill="#0a1450" opacity=".82" />
+      <g fill="none" stroke="#ff9a1f" stroke-width="3">
+        <circle cx="60" cy="60" r="55" stroke-dasharray="4 3" />
+        <circle cx="60" cy="60" r="50" />
+        <circle cx="60" cy="60" r="31" />
+      </g>
+      <text font-size="12" font-weight="900" fill="#ff9a1f" letter-spacing="2">
+        <textPath href="#pmArc">★ 大佬群CSL 製作 ★ 宇宙之旅 ★</textPath>
+      </text>
+      <text x="60" y="58" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22"
+        fill="#ff9a1f">CSL</text>
+      <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#ff9a1f"
+        letter-spacing="1">大佬群</text>
+      <path d="M44 82q4-3 8 0t8 0 8 0 8 0" stroke="#ff9a1f" stroke-width="2.5" fill="none" />
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="#fff6d0"
+        stroke="#4a2300" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M6 9h3M6 12h3M15 9h3M15 12h3" stroke="#4a2300" stroke-width="1.5" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M3 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-payback" viewBox="0 0 64 64">
+      <rect x="12" y="12" width="40" height="40" rx="8" fill="url(#gFrame)" stroke="#2a1580" stroke-width="3"
+        transform="rotate(-8 32 32)" />
+      <rect x="25" y="20" width="14" height="24" rx="4" fill="#3fd17a" stroke="#0e4c2a" stroke-width="2.5"
+        transform="rotate(-8 32 32)" />
+      <path d="M16 10c10-8 26-6 32 4l4-4v12H40l4-4c-6-8-16-10-28-8z" fill="#ffb52a" stroke="#8a4a00" stroke-width="2" />
+      <path d="M48 54c-10 8-26 6-32-4l-4 4V42h12l-4 4c6 8 16 10 28 8z" fill="#ffb52a" stroke="#8a4a00"
+        stroke-width="2" />
+    </symbol>
+    <symbol id="i-alien" viewBox="0 0 64 64">
+      <path d="M6 46c0-8 10-14 26-14s26 6 26 14c-2 6-12 10-26 10S8 52 6 46z" fill="#f2f6ff" stroke="#3a4a8a"
+        stroke-width="3" />
+      <circle cx="32" cy="28" r="18" fill="#9fe6ff" opacity=".45" stroke="#e8fbff" stroke-width="2.5" />
+      <ellipse cx="32" cy="32" rx="13" ry="12" fill="#3fd13a" stroke="#145a10" stroke-width="2.5" />
+      <ellipse cx="26" cy="30" rx="5" ry="4" fill="#5a2a9a" />
+      <ellipse cx="38" cy="30" rx="5" ry="4" fill="#5a2a9a" />
+    </symbol>
+    <symbol id="i-hold" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="#4a5590" stroke="#c9d2ff" stroke-width="3" />
+      <rect x="22" y="19" width="7" height="26" rx="2" fill="#fff" />
+      <rect x="35" y="19" width="7" height="26" rx="2" fill="#fff" />
+    </symbol>
+    <symbol id="i-ok" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="#3fd17a" stroke="#145a36" stroke-width="3" />
+      <path d="M19 33l9 9 18-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24">
+      <path d="M3 18l-1-11 6 5 4-7 4 7 6-5-1 11z" fill="#ffd23a" stroke="#8a4a00" stroke-width="1.6"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4.5" fill="#9fc4ff" />
+      <path d="M3 21c1-5 5-7 9-7s8 2 9 7z" fill="#9fc4ff" />
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="#5ff2ff" stroke-width="2" />
+      <path d="M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z" fill="none" stroke="#5ff2ff"
+        stroke-width="2" />
+    </symbol>
+  </svg>
 
-<div class="wrap">
-  <div class="topbar">
-    <button class="guide-btn" id="btnGuide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg><span data-i18n="guide">攻略</span></button>
-    <label class="lang">
-      <svg aria-hidden="true"><use href="#i-globe"/></svg>
-      <select id="langSel" aria-label="Language">
-        <option value="zh">中文</option>
-        <option value="en">English</option>
-        <option value="vi">Tiếng Việt</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-        <option value="th">ไทย</option>
-        <option value="id">Bahasa Indonesia</option>
-        <option value="es">Español</option>
-        <option value="pt">Português</option>
-      </select>
-    </label>
-  </div>
+  <div class="wrap">
+    <div class="topbar">
+      <button class="guide-btn" id="btnGuide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24">
+          <use href="#i-book" />
+        </svg><span data-i18n="guide">攻略</span></button>
+      <label class="lang">
+        <svg aria-hidden="true">
+          <use href="#i-globe" />
+        </svg>
+        <select id="langSel" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="th">ไทย</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+        </select>
+      </label>
+    </div>
 
 
-  <!-- ================= 主畫面 ================= -->
-  <div class="stage-box"><div class="stage">
-    <svg id="scene" viewBox="0 0 900 1620" role="group" aria-label="宇宙之旅">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0a1a63"/><stop offset=".4" stop-color="#0f2f8f"/>
-          <stop offset=".7" stop-color="#0d3c7a"/><stop offset="1" stop-color="#0a4a5a"/>
-        </linearGradient>
-        <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#bff8ff" stop-opacity=".85"/><stop offset=".5" stop-color="#3fc7ff" stop-opacity=".35"/><stop offset="1" stop-color="#3fc7ff" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="saucer" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#5fb6ff"/><stop offset="1" stop-color="#14328f"/></radialGradient>
-        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0d6a6a" stop-opacity="0"/><stop offset=".35" stop-color="#0b5c63"/><stop offset="1" stop-color="#06303f"/>
-        </linearGradient>
-        <linearGradient id="titleG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffd23a"/><stop offset="1" stop-color="#f29300"/></linearGradient>
-        <linearGradient id="dev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad9"/><stop offset=".5" stop-color="#8f6bff"/><stop offset="1" stop-color="#3fc7ff"/></linearGradient>
-        <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
-        <symbol id="pill" viewBox="0 0 250 64">
-          <rect x="3" y="8" width="244" height="54" rx="27" fill="#a65200"/>
-          <rect x="3" y="3" width="244" height="52" rx="26" fill="url(#gGold)" stroke="#b55a00" stroke-width="5"/>
-          <rect x="22" y="9" width="206" height="12" rx="6" fill="#fff" opacity=".45"/>
-          <circle cx="16" cy="29" r="5" fill="#ffe680" stroke="#a65200" stroke-width="2"/>
-          <circle cx="234" cy="29" r="5" fill="#ffe680" stroke="#a65200" stroke-width="2"/>
-        </symbol>
-        <symbol id="corn" viewBox="0 0 120 600">
-          <path d="M60 600V40" stroke="#1e7a4a" stroke-width="8"/>
-          <g fill="#2a9a5a" stroke="#145a36" stroke-width="3">
-            <path d="M60 520C20 480 0 430 4 380c20 40 40 70 56 90z"/>
-            <path d="M60 440c40-40 60-90 56-140-20 40-40 70-56 90z"/>
-            <path d="M60 340C20 300 2 250 6 200c20 40 38 70 54 90z"/>
-            <path d="M60 250c40-40 58-90 54-140-20 40-38 70-54 90z"/>
-            <path d="M60 160C30 130 16 90 20 50c16 30 30 56 40 74z"/>
+    <!-- ================= 主畫面 ================= -->
+    <div class="stage-box">
+      <div class="stage">
+        <svg id="scene" viewBox="0 0 900 1620" role="group" aria-label="宇宙之旅">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0a1a63" />
+              <stop offset=".4" stop-color="#0f2f8f" />
+              <stop offset=".7" stop-color="#0d3c7a" />
+              <stop offset="1" stop-color="#0a4a5a" />
+            </linearGradient>
+            <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bff8ff" stop-opacity=".85" />
+              <stop offset=".5" stop-color="#3fc7ff" stop-opacity=".35" />
+              <stop offset="1" stop-color="#3fc7ff" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="saucer" cx=".5" cy=".3" r=".7">
+              <stop offset="0" stop-color="#5fb6ff" />
+              <stop offset="1" stop-color="#14328f" />
+            </radialGradient>
+            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0d6a6a" stop-opacity="0" />
+              <stop offset=".35" stop-color="#0b5c63" />
+              <stop offset="1" stop-color="#06303f" />
+            </linearGradient>
+            <linearGradient id="titleG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffbd0" />
+              <stop offset=".5" stop-color="#ffd23a" />
+              <stop offset="1" stop-color="#f29300" />
+            </linearGradient>
+            <linearGradient id="dev" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff7ad9" />
+              <stop offset=".5" stop-color="#8f6bff" />
+              <stop offset="1" stop-color="#3fc7ff" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="8" />
+            </filter>
+            <symbol id="pill" viewBox="0 0 250 64">
+              <rect x="3" y="8" width="244" height="54" rx="27" fill="#a65200" />
+              <rect x="3" y="3" width="244" height="52" rx="26" fill="url(#gGold)" stroke="#b55a00" stroke-width="5" />
+              <rect x="22" y="9" width="206" height="12" rx="6" fill="#fff" opacity=".45" />
+              <circle cx="16" cy="29" r="5" fill="#ffe680" stroke="#a65200" stroke-width="2" />
+              <circle cx="234" cy="29" r="5" fill="#ffe680" stroke="#a65200" stroke-width="2" />
+            </symbol>
+            <symbol id="corn" viewBox="0 0 120 600">
+              <path d="M60 600V40" stroke="#1e7a4a" stroke-width="8" />
+              <g fill="#2a9a5a" stroke="#145a36" stroke-width="3">
+                <path d="M60 520C20 480 0 430 4 380c20 40 40 70 56 90z" />
+                <path d="M60 440c40-40 60-90 56-140-20 40-40 70-56 90z" />
+                <path d="M60 340C20 300 2 250 6 200c20 40 38 70 54 90z" />
+                <path d="M60 250c40-40 58-90 54-140-20 40-38 70-54 90z" />
+                <path d="M60 160C30 130 16 90 20 50c16 30 30 56 40 74z" />
+              </g>
+              <ellipse cx="72" cy="300" rx="10" ry="34" fill="#f2c74a" stroke="#8a6a00" stroke-width="3"
+                transform="rotate(18 72 300)" />
+            </symbol>
+            <symbol id="coin" viewBox="0 0 80 80">
+              <ellipse cx="40" cy="40" rx="36" ry="24" fill="#4a7f86" stroke="#2c4f55" stroke-width="4" />
+              <ellipse cx="40" cy="36" rx="34" ry="22" fill="#7fb0a8" opacity=".8" />
+              <path d="M44 24 32 40h8l-4 10 12-14h-8z" fill="#cfe9e0" />
+            </symbol>
+          </defs>
+
+          <rect width="900" height="1620" fill="url(#sky)" />
+          <g id="stars"></g>
+          <g opacity=".55">
+            <ellipse cx="820" cy="480" rx="70" ry="18" fill="#2d58b8" />
+            <ellipse cx="820" cy="468" rx="30" ry="20" fill="#3f78d8" />
+            <ellipse cx="70" cy="560" rx="55" ry="14" fill="#2d58b8" />
           </g>
-          <ellipse cx="72" cy="300" rx="10" ry="34" fill="#f2c74a" stroke="#8a6a00" stroke-width="3" transform="rotate(18 72 300)"/>
-        </symbol>
-        <symbol id="coin" viewBox="0 0 80 80">
-          <ellipse cx="40" cy="40" rx="36" ry="24" fill="#4a7f86" stroke="#2c4f55" stroke-width="4"/>
-          <ellipse cx="40" cy="36" rx="34" ry="22" fill="#7fb0a8" opacity=".8"/>
-          <path d="M44 24 32 40h8l-4 10 12-14h-8z" fill="#cfe9e0"/>
-        </symbol>
-      </defs>
-
-      <rect width="900" height="1620" fill="url(#sky)"/>
-      <g id="stars"></g>
-      <g opacity=".55">
-        <ellipse cx="820" cy="480" rx="70" ry="18" fill="#2d58b8"/><ellipse cx="820" cy="468" rx="30" ry="20" fill="#3f78d8"/>
-        <ellipse cx="70" cy="560" rx="55" ry="14" fill="#2d58b8"/>
-      </g>
-      <path class="beam" d="M300 330h300l250 1250H50z" fill="url(#beamG)"/>
-      <ellipse cx="450" cy="1540" rx="380" ry="60" fill="#5ff2ff" opacity=".15" filter="url(#glow)"/>
-      <g>
-        <ellipse cx="450" cy="280" rx="520" ry="150" fill="url(#saucer)" opacity=".9"/>
-        <ellipse cx="450" cy="190" rx="300" ry="110" fill="#2a64d8" opacity=".55"/>
-        <ellipse cx="450" cy="330" rx="170" ry="34" fill="#bff8ff" opacity=".85"/>
-        <g fill="#7fe8ff" class="twinkle">
-          <ellipse cx="80" cy="330" rx="26" ry="10"/><ellipse cx="200" cy="370" rx="26" ry="10"/>
-          <ellipse cx="700" cy="370" rx="26" ry="10"/><ellipse cx="820" cy="320" rx="26" ry="10"/>
-        </g>
-      </g>
-      <use href="#corn" x="-40" y="1000" width="140" height="700" opacity=".9"/>
-      <use href="#corn" x="40" y="1100" width="110" height="560" opacity=".7"/>
-      <use href="#corn" x="780" y="980" width="150" height="720" opacity=".9"/>
-      <use href="#corn" x="720" y="1120" width="110" height="560" opacity=".65"/>
-      <rect y="1440" width="900" height="180" fill="url(#ground)"/>
-      <g fill="none" stroke="#1fb3a8" stroke-width="6" opacity=".35">
-        <path d="M0 1560c150-40 300 40 450 0s300-40 450 0"/>
-      </g>
-
-      <use class="float" href="#coin" x="440" y="430" width="110" height="110"/>
-      <use class="float d2" href="#coin" x="330" y="640" width="80" height="80"/>
-      <use class="float d3" href="#coin" x="760" y="1080" width="90" height="90"/>
-      <use class="float d2" href="#coin" x="360" y="1400" width="90" height="90"/>
-      <use class="float" href="#coin" x="110" y="1060" width="70" height="70"/>
-
-      <text id="sceneTitle" x="170" text-anchor="start" y="205" font-family="Lilita One,Noto Sans TC,sans-serif" font-weight="900" font-size="96" fill="url(#titleG)" stroke="#3a1a80" stroke-width="10" paint-order="stroke" data-fit="680">宇宙之旅</text>
-      <g id="pmMark" style="filter:drop-shadow(0 0 3px #0a1240) drop-shadow(0 0 1px #0a1240)" transform="translate(640 100)"><g transform="rotate(-12 60 60)"><use href="#postmark" width="120" height="120"/></g></g>
-      <text x="450" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke" data-i18n="sub1" data-fit="640">探索所有星際活動</text>
-      <text x="450" y="332" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c" stroke-width="8" paint-order="stroke" data-i18n="sub2" data-fit="640">贏取超級大獎！</text>
-
-
-      <!-- Bits Payback -->
-      <g class="btn" data-open="dlgSoon" data-key="bits" tabindex="0" role="button">
-        <g class="lift">
-          <g class="float d3">
-            <rect x="105" y="620" width="70" height="100" rx="18" fill="#4fb8ff" stroke="#1a3d8a" stroke-width="5"/>
-            <rect x="275" y="620" width="60" height="100" rx="18" fill="#4fb8ff" stroke="#1a3d8a" stroke-width="5"/>
-            <rect x="140" y="590" width="160" height="160" rx="14" fill="url(#dev)" stroke="#2a1580" stroke-width="6" transform="rotate(-8 220 670)"/>
-            <rect x="190" y="630" width="60" height="80" rx="12" fill="#0e3a6a" stroke="#5ff2ff" stroke-width="5" transform="rotate(-8 220 670)"/>
-            <rect x="207" y="645" width="26" height="50" rx="6" fill="#3fd17a" stroke="#0e4c2a" stroke-width="3" transform="rotate(-8 220 670)"/>
-            <path d="M190 570c50-30 100-20 120 20l14-14v44h-44l14-14c-16-24-50-36-96-24z" fill="#ffb52a" stroke="#8a4a00" stroke-width="4"/>
-            <path d="M260 770c-50 30-100 20-120-20l-14 14v-44h44l-14 14c16 24 50 36 96 24z" fill="#ffb52a" stroke="#8a4a00" stroke-width="4"/>
-          </g>
-          <rect class="ring" x="84" y="780" width="252" height="74" rx="37"/>
-          <use href="#pill" x="90" y="786" width="240" height="62"/>
-          <text x="210" y="828" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300" data-i18n="bits" data-fit="200">碎片回饋</text>
-        </g>
-      </g>
-
-      <!-- Daily Quests -->
-      <g class="btn" data-open="dlgDaily" data-key="daily" tabindex="0" role="button">
-        <g class="lift">
-          <g class="float">
-            <path d="M668 600c-30 0-36 60 0 60" fill="none" stroke="#8fd8ff" stroke-width="16" stroke-linecap="round"/>
-            <rect x="660" y="540" width="170" height="210" rx="40" fill="#5fb6ff" stroke="#1a3d8a" stroke-width="6" transform="rotate(14 745 645)"/>
-            <rect x="680" y="560" width="130" height="170" rx="30" fill="#bff4ff" opacity=".7" transform="rotate(14 745 645)"/>
-            <ellipse cx="770" cy="552" rx="34" ry="22" fill="#3fd17a" stroke="#145a36" stroke-width="4"/>
-            <path d="M700 640l36 34 64-72" fill="none" stroke="#3fd17a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M700 640l36 34 64-72" fill="none" stroke="#bfffbf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-            <g fill="#e05ad8" stroke="#6a1a6a" stroke-width="3">
-              <rect x="652" y="584" width="30" height="26" rx="6"/><rect x="800" y="606" width="30" height="26" rx="6"/>
-              <rect x="682" y="726" width="30" height="26" rx="6"/><rect x="780" y="736" width="30" height="26" rx="6"/>
+          <path class="beam" d="M300 330h300l250 1250H50z" fill="url(#beamG)" />
+          <ellipse cx="450" cy="1540" rx="380" ry="60" fill="#5ff2ff" opacity=".15" filter="url(#glow)" />
+          <g>
+            <ellipse cx="450" cy="280" rx="520" ry="150" fill="url(#saucer)" opacity=".9" />
+            <ellipse cx="450" cy="190" rx="300" ry="110" fill="#2a64d8" opacity=".55" />
+            <ellipse cx="450" cy="330" rx="170" ry="34" fill="#bff8ff" opacity=".85" />
+            <g fill="#7fe8ff" class="twinkle">
+              <ellipse cx="80" cy="330" rx="26" ry="10" />
+              <ellipse cx="200" cy="370" rx="26" ry="10" />
+              <ellipse cx="700" cy="370" rx="26" ry="10" />
+              <ellipse cx="820" cy="320" rx="26" ry="10" />
             </g>
           </g>
-          <rect class="ring" x="619" y="776" width="252" height="74" rx="37"/>
-          <use href="#pill" x="625" y="782" width="240" height="62"/>
-          <text x="745" y="824" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300" data-i18n="daily" data-fit="178">每日任務</text>
-        </g>
-      </g>
-
-      <!-- Galactic Blitz -->
-      <g class="btn" data-open="dlgBlitz" data-key="blitz" tabindex="0" role="button">
-        <g class="lift">
-          <g fill="none" stroke-width="5" opacity=".85">
-            <ellipse cx="350" cy="960" rx="90" ry="40" stroke="#5ff2ff" transform="rotate(-20 350 960)"/>
-            <ellipse cx="420" cy="900" rx="80" ry="36" stroke="#ff7ad9" transform="rotate(-20 420 900)"/>
-            <ellipse cx="470" cy="860" rx="70" ry="30" stroke="#5ff2ff" transform="rotate(-20 470 860)"/>
+          <use href="#corn" x="-40" y="1000" width="140" height="700" opacity=".9" />
+          <use href="#corn" x="40" y="1100" width="110" height="560" opacity=".7" />
+          <use href="#corn" x="780" y="980" width="150" height="720" opacity=".9" />
+          <use href="#corn" x="720" y="1120" width="110" height="560" opacity=".65" />
+          <rect y="1440" width="900" height="180" fill="url(#ground)" />
+          <g fill="none" stroke="#1fb3a8" stroke-width="6" opacity=".35">
+            <path d="M0 1560c150-40 300 40 450 0s300-40 450 0" />
           </g>
-          <g fill="#3fd17a" stroke="#d6ffd6" stroke-width="3" opacity=".9">
-            <rect x="268" y="950" width="44" height="20" transform="rotate(-20 290 960)"/>
-            <rect x="420" y="836" width="44" height="20" transform="rotate(-20 442 846)"/>
-            <rect x="460" y="880" width="44" height="20" transform="rotate(-20 482 890)"/>
-            <rect x="290" y="1000" width="44" height="20" transform="rotate(-20 312 1010)"/>
+
+          <use class="float" href="#coin" x="440" y="430" width="110" height="110" />
+          <use class="float d2" href="#coin" x="330" y="640" width="80" height="80" />
+          <use class="float d3" href="#coin" x="760" y="1080" width="90" height="90" />
+          <use class="float d2" href="#coin" x="360" y="1400" width="90" height="90" />
+          <use class="float" href="#coin" x="110" y="1060" width="70" height="70" />
+
+          <text id="sceneTitle" x="170" text-anchor="start" y="205" font-family="Lilita One,Noto Sans TC,sans-serif"
+            font-weight="900" font-size="96" fill="url(#titleG)" stroke="#3a1a80" stroke-width="10" paint-order="stroke"
+            data-fit="680">宇宙之旅</text>
+          <g id="pmMark" style="filter:drop-shadow(0 0 3px #0a1240) drop-shadow(0 0 1px #0a1240)"
+            transform="translate(640 100)">
+            <g transform="rotate(-12 60 60)">
+              <use href="#postmark" width="120" height="120" />
+            </g>
           </g>
-          <g class="float d2">
-            <rect x="325" y="880" width="54" height="80" rx="10" fill="#c3404a" stroke="#5a0f14" stroke-width="4" transform="rotate(-15 352 920)"/>
-            <rect x="333" y="900" width="38" height="40" fill="#bff4ff" transform="rotate(-15 352 920)"/>
+          <text x="450" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
+            stroke-width="8" paint-order="stroke" data-i18n="sub1" data-fit="640">探索所有星際活動</text>
+          <text x="450" y="332" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
+            stroke-width="8" paint-order="stroke" data-i18n="sub2" data-fit="640">贏取超級大獎！</text>
+
+
+          <!-- Bits Payback -->
+          <g class="btn" data-open="dlgSoon" data-key="bits" tabindex="0" role="button">
+            <g class="lift">
+              <g class="float d3">
+                <rect x="105" y="620" width="70" height="100" rx="18" fill="#4fb8ff" stroke="#1a3d8a"
+                  stroke-width="5" />
+                <rect x="275" y="620" width="60" height="100" rx="18" fill="#4fb8ff" stroke="#1a3d8a"
+                  stroke-width="5" />
+                <rect x="140" y="590" width="160" height="160" rx="14" fill="url(#dev)" stroke="#2a1580"
+                  stroke-width="6" transform="rotate(-8 220 670)" />
+                <rect x="190" y="630" width="60" height="80" rx="12" fill="#0e3a6a" stroke="#5ff2ff" stroke-width="5"
+                  transform="rotate(-8 220 670)" />
+                <rect x="207" y="645" width="26" height="50" rx="6" fill="#3fd17a" stroke="#0e4c2a" stroke-width="3"
+                  transform="rotate(-8 220 670)" />
+                <path d="M190 570c50-30 100-20 120 20l14-14v44h-44l14-14c-16-24-50-36-96-24z" fill="#ffb52a"
+                  stroke="#8a4a00" stroke-width="4" />
+                <path d="M260 770c-50 30-100 20-120-20l-14 14v-44h44l-14 14c16 24 50 36 96 24z" fill="#ffb52a"
+                  stroke="#8a4a00" stroke-width="4" />
+              </g>
+              <rect class="ring" x="84" y="780" width="252" height="74" rx="37" />
+              <use href="#pill" x="90" y="786" width="240" height="62" />
+              <text x="210" y="828" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300"
+                data-i18n="bits" data-fit="200">碎片回饋</text>
+            </g>
           </g>
-          <path d="M320 1110c0-60 60-100 170-100s200 40 210 100c-10 30-80 50-190 50s-190-20-190-50z" fill="#f2f6ff" stroke="#3a4a8a" stroke-width="6"/>
-          <path d="M320 1100c20-30 60-50 110-56l-10 70c-50 0-90-4-100-14z" fill="#ffb52a" stroke="#8a4a00" stroke-width="4"/>
-          <path d="M370 1080l20 14-20 14" fill="none" stroke="#fff" stroke-width="6"/>
-          <circle cx="430" cy="1112" r="14" fill="#fff8c0" stroke="#8a6a00" stroke-width="3"/>
-          <circle cx="460" cy="1114" r="12" fill="#fff8c0" stroke="#8a6a00" stroke-width="3"/>
-          <path d="M600 1010l40-60" stroke="#e9eef7" stroke-width="18" stroke-linecap="round"/>
-          <ellipse cx="640" cy="950" rx="22" ry="14" fill="#e9eef7" stroke="#3a4a8a" stroke-width="4"/>
-          <circle cx="600" cy="1070" r="40" fill="#2a3a7a" stroke="#0e1640" stroke-width="5"/>
-          <ellipse cx="490" cy="1000" rx="110" ry="100" fill="#9fe6ff" opacity=".35" stroke="#e8fbff" stroke-width="5"/>
-          <ellipse cx="490" cy="1020" rx="72" ry="66" fill="#3fd13a" stroke="#145a10" stroke-width="5"/>
-          <path d="M455 960l-14-40M525 960l14-40" stroke="#145a10" stroke-width="5"/>
-          <circle cx="441" cy="918" r="9" fill="#3fd13a" stroke="#145a10" stroke-width="3"/><circle cx="539" cy="918" r="9" fill="#3fd13a" stroke="#145a10" stroke-width="3"/>
-          <ellipse cx="462" cy="1012" rx="24" ry="17" fill="#5a2a9a" stroke="#1a0a40" stroke-width="3" transform="rotate(-15 462 1012)"/>
-          <ellipse cx="520" cy="1012" rx="24" ry="17" fill="#5a2a9a" stroke="#1a0a40" stroke-width="3" transform="rotate(15 520 1012)"/>
-          <circle cx="456" cy="1006" r="5" fill="#fff"/><circle cx="514" cy="1006" r="5" fill="#fff"/>
-          <rect class="ring" x="302" y="1129" width="284" height="80" rx="40"/>
-          <use href="#pill" x="308" y="1135" width="272" height="68"/>
-          <text x="444" y="1181" text-anchor="middle" font-size="32" font-weight="900" fill="#4a2300" data-i18n="blitz" data-fit="206">銀河閃擊</text>
-        </g>
-      </g>
 
-      <!-- Tasks -->
-      <g class="btn" data-open="dlgTasks" data-key="tasks" tabindex="0" role="button">
-        <g class="lift">
-          <g class="float d2">
-            <rect x="108" y="1245" width="152" height="120" rx="14" fill="#5fb6ff" opacity=".55" stroke="#bff4ff" stroke-width="5"/>
-            <rect x="138" y="1290" width="98" height="60" rx="8" fill="#c94adf" stroke="#4a0a6a" stroke-width="4"/>
-            <path d="M148 1310l30 28 64-66" fill="none" stroke="#3fd17a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="124" y="1262" width="40" height="8" rx="4" fill="#3fd17a"/>
+          <!-- Daily Quests -->
+          <g class="btn" data-open="dlgDaily" data-key="daily" tabindex="0" role="button">
+            <g class="lift">
+              <g class="float">
+                <path d="M668 600c-30 0-36 60 0 60" fill="none" stroke="#8fd8ff" stroke-width="16"
+                  stroke-linecap="round" />
+                <rect x="660" y="540" width="170" height="210" rx="40" fill="#5fb6ff" stroke="#1a3d8a" stroke-width="6"
+                  transform="rotate(14 745 645)" />
+                <rect x="680" y="560" width="130" height="170" rx="30" fill="#bff4ff" opacity=".7"
+                  transform="rotate(14 745 645)" />
+                <ellipse cx="770" cy="552" rx="34" ry="22" fill="#3fd17a" stroke="#145a36" stroke-width="4" />
+                <path d="M700 640l36 34 64-72" fill="none" stroke="#3fd17a" stroke-width="26" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M700 640l36 34 64-72" fill="none" stroke="#bfffbf" stroke-width="8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <g fill="#e05ad8" stroke="#6a1a6a" stroke-width="3">
+                  <rect x="652" y="584" width="30" height="26" rx="6" />
+                  <rect x="800" y="606" width="30" height="26" rx="6" />
+                  <rect x="682" y="726" width="30" height="26" rx="6" />
+                  <rect x="780" y="736" width="30" height="26" rx="6" />
+                </g>
+              </g>
+              <rect class="ring" x="619" y="776" width="252" height="74" rx="37" />
+              <use href="#pill" x="625" y="782" width="240" height="62" />
+              <text x="745" y="824" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300"
+                data-i18n="daily" data-fit="178">每日任務</text>
+            </g>
           </g>
-          <ellipse cx="205" cy="1432" rx="68" ry="34" fill="#d9e2ee" stroke="#5a6a9a" stroke-width="5"/>
-          <ellipse cx="205" cy="1426" rx="30" ry="14" fill="#ff7ad9" stroke="#8a2a8a" stroke-width="3"/>
-          <rect class="ring" x="82" y="1480" width="252" height="74" rx="37"/>
-          <use href="#pill" x="88" y="1486" width="240" height="62"/>
-          <text x="208" y="1528" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300" data-i18n="tasks" data-fit="180">任務</text>
-        </g>
-      </g>
 
-      <!-- Galactic Run -->
-      <g class="btn" data-open="dlgRun" data-key="run" tabindex="0" role="button">
-        <g class="lift">
-          <path d="M580 1290c-10-40 20-80 60-90 30-30 90-20 100 10" fill="none" stroke="#e9eef7" stroke-width="22" stroke-linecap="round" opacity=".7"/>
-          <g class="float d3">
-            <path d="M630 1210h170v90c0 60-40 100-85 100s-85-40-85-100z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="6"/>
-            <path d="M630 1240h-30c0 50 20 70 46 80M800 1240h30c0 50-20 70-46 80" fill="none" stroke="#c97a00" stroke-width="14"/>
-            <rect x="660" y="1232" width="110" height="96" rx="14" fill="#bff4ff" stroke="#8a4a00" stroke-width="4"/>
-            <path d="M685 1296l-6-38 20 16 16-26 16 26 20-16-6 38z" fill="#ffd23a" stroke="#8a4a00" stroke-width="3" stroke-linejoin="round"/>
-            <rect x="684" y="1294" width="62" height="12" rx="3" fill="#ffb52a" stroke="#8a4a00" stroke-width="3"/>
-            <circle cx="679" cy="1257" r="5" fill="#ff5fa8" stroke="#8a4a00" stroke-width="2"/><circle cx="715" cy="1246" r="6" fill="#5ff2ff" stroke="#8a4a00" stroke-width="2"/><circle cx="751" cy="1257" r="5" fill="#ff5fa8" stroke="#8a4a00" stroke-width="2"/>
-            <circle cx="715" cy="1281" r="5" fill="#3fd17a" stroke="#145a36" stroke-width="2"/>
-            <rect x="696" y="1398" width="38" height="26" fill="#5fb6ff" stroke="#1a3d8a" stroke-width="4"/>
-            <path d="M670 1424h90l10 22h-110z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="5"/>
-            <circle cx="770" cy="1385" r="38" fill="url(#gGold)" stroke="#8a4a00" stroke-width="5"/>
-            <text x="770" y="1401" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="44" fill="#c97a00">1</text>
+          <!-- Galactic Blitz -->
+          <g class="btn" data-open="dlgBlitz" data-key="blitz" tabindex="0" role="button">
+            <g class="lift">
+              <g fill="none" stroke-width="5" opacity=".85">
+                <ellipse cx="350" cy="960" rx="90" ry="40" stroke="#5ff2ff" transform="rotate(-20 350 960)" />
+                <ellipse cx="420" cy="900" rx="80" ry="36" stroke="#ff7ad9" transform="rotate(-20 420 900)" />
+                <ellipse cx="470" cy="860" rx="70" ry="30" stroke="#5ff2ff" transform="rotate(-20 470 860)" />
+              </g>
+              <g fill="#3fd17a" stroke="#d6ffd6" stroke-width="3" opacity=".9">
+                <rect x="268" y="950" width="44" height="20" transform="rotate(-20 290 960)" />
+                <rect x="420" y="836" width="44" height="20" transform="rotate(-20 442 846)" />
+                <rect x="460" y="880" width="44" height="20" transform="rotate(-20 482 890)" />
+                <rect x="290" y="1000" width="44" height="20" transform="rotate(-20 312 1010)" />
+              </g>
+              <g class="float d2">
+                <rect x="325" y="880" width="54" height="80" rx="10" fill="#c3404a" stroke="#5a0f14" stroke-width="4"
+                  transform="rotate(-15 352 920)" />
+                <rect x="333" y="900" width="38" height="40" fill="#bff4ff" transform="rotate(-15 352 920)" />
+              </g>
+              <path d="M320 1110c0-60 60-100 170-100s200 40 210 100c-10 30-80 50-190 50s-190-20-190-50z" fill="#f2f6ff"
+                stroke="#3a4a8a" stroke-width="6" />
+              <path d="M320 1100c20-30 60-50 110-56l-10 70c-50 0-90-4-100-14z" fill="#ffb52a" stroke="#8a4a00"
+                stroke-width="4" />
+              <path d="M370 1080l20 14-20 14" fill="none" stroke="#fff" stroke-width="6" />
+              <circle cx="430" cy="1112" r="14" fill="#fff8c0" stroke="#8a6a00" stroke-width="3" />
+              <circle cx="460" cy="1114" r="12" fill="#fff8c0" stroke="#8a6a00" stroke-width="3" />
+              <path d="M600 1010l40-60" stroke="#e9eef7" stroke-width="18" stroke-linecap="round" />
+              <ellipse cx="640" cy="950" rx="22" ry="14" fill="#e9eef7" stroke="#3a4a8a" stroke-width="4" />
+              <circle cx="600" cy="1070" r="40" fill="#2a3a7a" stroke="#0e1640" stroke-width="5" />
+              <ellipse cx="490" cy="1000" rx="110" ry="100" fill="#9fe6ff" opacity=".35" stroke="#e8fbff"
+                stroke-width="5" />
+              <ellipse cx="490" cy="1020" rx="72" ry="66" fill="#3fd13a" stroke="#145a10" stroke-width="5" />
+              <path d="M455 960l-14-40M525 960l14-40" stroke="#145a10" stroke-width="5" />
+              <circle cx="441" cy="918" r="9" fill="#3fd13a" stroke="#145a10" stroke-width="3" />
+              <circle cx="539" cy="918" r="9" fill="#3fd13a" stroke="#145a10" stroke-width="3" />
+              <ellipse cx="462" cy="1012" rx="24" ry="17" fill="#5a2a9a" stroke="#1a0a40" stroke-width="3"
+                transform="rotate(-15 462 1012)" />
+              <ellipse cx="520" cy="1012" rx="24" ry="17" fill="#5a2a9a" stroke="#1a0a40" stroke-width="3"
+                transform="rotate(15 520 1012)" />
+              <circle cx="456" cy="1006" r="5" fill="#fff" />
+              <circle cx="514" cy="1006" r="5" fill="#fff" />
+              <rect class="ring" x="302" y="1129" width="284" height="80" rx="40" />
+              <use href="#pill" x="308" y="1135" width="272" height="68" />
+              <text x="444" y="1181" text-anchor="middle" font-size="32" font-weight="900" fill="#4a2300"
+                data-i18n="blitz" data-fit="206">銀河閃擊</text>
+            </g>
           </g>
-          <rect class="ring" x="574" y="1470" width="252" height="74" rx="37"/>
-          <use href="#pill" x="580" y="1476" width="240" height="62"/>
-          <text x="700" y="1518" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300" data-i18n="run" data-fit="196">銀河競速</text>
-        </g>
-      </g>
-    </svg>
-  </div></div>
-  <footer>Copyright © <span id="year">2026</span> <b>大佬群CSL</b> 製作</footer>
-</div>
 
-<!-- ================= dialogs ================= -->
-<dialog id="dlgBlitz" aria-labelledby="hBlitz">
-  <div class="dlg-head">
-    <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-spin"/></svg>
-    <h2 id="hBlitz"><span data-i18n="blitz"></span><p data-i18n="blitzSub"></p></h2>
-    <button class="close" data-i18n-aria="close">✕</button>
-  </div>
-  <div class="dlg-body"><p class="legend" id="blitzLegend"></p><div class="tiles" id="blitzTables"></div></div>
-</dialog>
+          <!-- Tasks -->
+          <g class="btn" data-open="dlgTasks" data-key="tasks" tabindex="0" role="button">
+            <g class="lift">
+              <g class="float d2">
+                <rect x="108" y="1245" width="152" height="120" rx="14" fill="#5fb6ff" opacity=".55" stroke="#bff4ff"
+                  stroke-width="5" />
+                <rect x="138" y="1290" width="98" height="60" rx="8" fill="#c94adf" stroke="#4a0a6a" stroke-width="4" />
+                <path d="M148 1310l30 28 64-66" fill="none" stroke="#3fd17a" stroke-width="20" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <rect x="124" y="1262" width="40" height="8" rx="4" fill="#3fd17a" />
+              </g>
+              <ellipse cx="205" cy="1432" rx="68" ry="34" fill="#d9e2ee" stroke="#5a6a9a" stroke-width="5" />
+              <ellipse cx="205" cy="1426" rx="30" ry="14" fill="#ff7ad9" stroke="#8a2a8a" stroke-width="3" />
+              <rect class="ring" x="82" y="1480" width="252" height="74" rx="37" />
+              <use href="#pill" x="88" y="1486" width="240" height="62" />
+              <text x="208" y="1528" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300"
+                data-i18n="tasks" data-fit="180">任務</text>
+            </g>
+          </g>
 
-<dialog id="dlgDaily" aria-labelledby="hDaily">
-  <div class="dlg-head">
-    <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-cell"/></svg>
-    <h2 id="hDaily"><span data-i18n="daily"></span><p data-i18n="dailySub"></p></h2>
-    <button class="close" data-i18n-aria="close">✕</button>
-  </div>
-  <div class="dlg-body">
-    <ul class="week" id="week"></ul>
-    <p class="note" data-i18n="dailyNote"></p>
-  </div>
-</dialog>
-
-<dialog id="dlgRun" aria-labelledby="hRun">
-  <div class="dlg-head">
-    <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-trophy"/></svg>
-    <h2 id="hRun"><span data-i18n="run"></span><p data-i18n="runSub"></p></h2>
-    <button class="close" data-i18n-aria="close">✕</button>
-  </div>
-  <div class="dlg-body">
-    <div class="tabs" role="tablist">
-      <button role="tab" id="tab-r1" aria-controls="r1" aria-selected="true" data-round="r1" data-i18n="round1"></button>
-      <button role="tab" id="tab-r2" aria-controls="r2" aria-selected="false" data-round="r2" data-i18n="round2" tabindex="-1"></button>
+          <!-- Galactic Run -->
+          <g class="btn" data-open="dlgRun" data-key="run" tabindex="0" role="button">
+            <g class="lift">
+              <path d="M580 1290c-10-40 20-80 60-90 30-30 90-20 100 10" fill="none" stroke="#e9eef7" stroke-width="22"
+                stroke-linecap="round" opacity=".7" />
+              <g class="float d3">
+                <path d="M630 1210h170v90c0 60-40 100-85 100s-85-40-85-100z" fill="url(#gGold)" stroke="#8a4a00"
+                  stroke-width="6" />
+                <path d="M630 1240h-30c0 50 20 70 46 80M800 1240h30c0 50-20 70-46 80" fill="none" stroke="#c97a00"
+                  stroke-width="14" />
+                <rect x="660" y="1232" width="110" height="96" rx="14" fill="#bff4ff" stroke="#8a4a00"
+                  stroke-width="4" />
+                <path d="M685 1296l-6-38 20 16 16-26 16 26 20-16-6 38z" fill="#ffd23a" stroke="#8a4a00" stroke-width="3"
+                  stroke-linejoin="round" />
+                <rect x="684" y="1294" width="62" height="12" rx="3" fill="#ffb52a" stroke="#8a4a00" stroke-width="3" />
+                <circle cx="679" cy="1257" r="5" fill="#ff5fa8" stroke="#8a4a00" stroke-width="2" />
+                <circle cx="715" cy="1246" r="6" fill="#5ff2ff" stroke="#8a4a00" stroke-width="2" />
+                <circle cx="751" cy="1257" r="5" fill="#ff5fa8" stroke="#8a4a00" stroke-width="2" />
+                <circle cx="715" cy="1281" r="5" fill="#3fd17a" stroke="#145a36" stroke-width="2" />
+                <rect x="696" y="1398" width="38" height="26" fill="#5fb6ff" stroke="#1a3d8a" stroke-width="4" />
+                <path d="M670 1424h90l10 22h-110z" fill="url(#gGold)" stroke="#8a4a00" stroke-width="5" />
+                <circle cx="770" cy="1385" r="38" fill="url(#gGold)" stroke="#8a4a00" stroke-width="5" />
+                <text x="770" y="1401" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="44"
+                  fill="#c97a00">1</text>
+              </g>
+              <rect class="ring" x="574" y="1470" width="252" height="74" rx="37" />
+              <use href="#pill" x="580" y="1476" width="240" height="62" />
+              <text x="700" y="1518" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2300"
+                data-i18n="run" data-fit="196">銀河競速</text>
+            </g>
+          </g>
+        </svg>
+      </div>
     </div>
-    <section class="round" id="r1" role="tabpanel" aria-labelledby="tab-r1"></section>
-    <section class="round" id="r2" role="tabpanel" aria-labelledby="tab-r2" hidden></section>
+    <footer>Copyright © <span id="year">2026</span> <b>大佬群CSL</b> 製作</footer>
   </div>
-</dialog>
 
-<dialog id="dlgTasks" aria-labelledby="hTasks">
-  <div class="dlg-head">
-    <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-detector"/></svg>
-    <h2 id="hTasks"><span data-i18n="tasks"></span><p data-i18n="tasksSub"></p></h2>
-    <button class="close" data-i18n-aria="close">✕</button>
-  </div>
-  <div class="dlg-body">
-    <div class="stabs" role="tablist" id="stabs"></div>
-    <div id="stagePanel" role="tabpanel"></div>
-    <p class="note" data-i18n="tasksNote"></p>
-  </div>
-</dialog>
+  <!-- ================= dialogs ================= -->
+  <dialog id="dlgBlitz" aria-labelledby="hBlitz">
+    <div class="dlg-head">
+      <svg aria-hidden="true" viewBox="0 0 64 64">
+        <use href="#i-spin" />
+      </svg>
+      <h2 id="hBlitz"><span data-i18n="blitz"></span>
+        <p data-i18n="blitzSub"></p>
+      </h2>
+      <button class="close" data-i18n-aria="close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <p class="legend" id="blitzLegend"></p>
+      <div class="tiles" id="blitzTables"></div>
+    </div>
+  </dialog>
 
-<dialog id="dlgGuide" aria-labelledby="hGuide">
-  <div class="dlg-head">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>
-    <h2 id="hGuide" data-i18n="guide"></h2>
-    <button class="close" data-i18n-aria="close">✕</button>
-  </div>
-  <div class="dlg-body" id="guideBody"></div>
-</dialog>
+  <dialog id="dlgDaily" aria-labelledby="hDaily">
+    <div class="dlg-head">
+      <svg aria-hidden="true" viewBox="0 0 64 64">
+        <use href="#i-cell" />
+      </svg>
+      <h2 id="hDaily"><span data-i18n="daily"></span>
+        <p data-i18n="dailySub"></p>
+      </h2>
+      <button class="close" data-i18n-aria="close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <ul class="week" id="week"></ul>
+      <p class="note" data-i18n="dailyNote"></p>
+    </div>
+  </dialog>
 
-<dialog id="dlgSoon" aria-labelledby="hSoon">
-  <div class="dlg-head">
-    <svg aria-hidden="true" viewBox="0 0 60 40"><use href="#i-ufo"/></svg>
-    <h2 id="hSoon"></h2>
-    <button class="close" data-i18n-aria="close">✕</button>
-  </div>
-  <div class="dlg-body"><p style="margin:6px 0;color:var(--muted);line-height:1.6" data-i18n="soon"></p></div>
-</dialog>
+  <dialog id="dlgRun" aria-labelledby="hRun">
+    <div class="dlg-head">
+      <svg aria-hidden="true" viewBox="0 0 64 64">
+        <use href="#i-trophy" />
+      </svg>
+      <h2 id="hRun"><span data-i18n="run"></span>
+        <p data-i18n="runSub"></p>
+      </h2>
+      <button class="close" data-i18n-aria="close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-r1" aria-controls="r1" aria-selected="true" data-round="r1"
+          data-i18n="round1"></button>
+        <button role="tab" id="tab-r2" aria-controls="r2" aria-selected="false" data-round="r2" data-i18n="round2"
+          tabindex="-1"></button>
+      </div>
+      <section class="round" id="r1" role="tabpanel" aria-labelledby="tab-r1"></section>
+      <section class="round" id="r2" role="tabpanel" aria-labelledby="tab-r2" hidden></section>
+    </div>
+  </dialog>
+
+  <dialog id="dlgTasks" aria-labelledby="hTasks">
+    <div class="dlg-head">
+      <svg aria-hidden="true" viewBox="0 0 64 64">
+        <use href="#i-detector" />
+      </svg>
+      <h2 id="hTasks"><span data-i18n="tasks"></span>
+        <p data-i18n="tasksSub"></p>
+      </h2>
+      <button class="close" data-i18n-aria="close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <div class="stabs" role="tablist" id="stabs"></div>
+      <div id="stagePanel" role="tabpanel"></div>
+      <p class="note" data-i18n="tasksNote"></p>
+    </div>
+  </dialog>
+
+  <dialog id="dlgGuide" aria-labelledby="hGuide">
+    <div class="dlg-head">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <use href="#i-book" />
+      </svg>
+      <h2 id="hGuide" data-i18n="guide"></h2>
+      <button class="close" data-i18n-aria="close">✕</button>
+    </div>
+    <div class="dlg-body" id="guideBody"></div>
+  </dialog>
+
+  <dialog id="dlgSoon" aria-labelledby="hSoon">
+    <div class="dlg-head">
+      <svg aria-hidden="true" viewBox="0 0 60 40">
+        <use href="#i-ufo" />
+      </svg>
+      <h2 id="hSoon"></h2>
+      <button class="close" data-i18n-aria="close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <p style="margin:6px 0;color:var(--muted);line-height:1.6" data-i18n="soon"></p>
+    </div>
+  </dialog>
 
 
 
-<script>
-(() => {
-  const $ = s => document.querySelector(s);
-  const $$ = s => document.querySelectorAll(s);
-  $('#year').textContent = new Date().getFullYear();
+  <script>
+    (() => {
+      const $ = s => document.querySelector(s);
+      const $$ = s => document.querySelectorAll(s);
+      $('#year').textContent = new Date().getFullYear();
 
-  /* ================= i18n ================= */
-  const I18N = {
-    zh:{ locale:'zh-Hant', event:'宇宙之旅', sub1:'探索所有星際活動', sub2:'贏取超級大獎！',
-      bits:'碎片回饋', daily:'每日任務', blitz:'銀河閃擊', tasks:'任務', run:'銀河競速',
-      soon:'這一區的資訊還在整理中，稍後再回來看看。', close:'關閉', info:'活動說明',
-      blitzSub:'累計抽數達標即可領取', colLv:'階段', colReach:'累計抽數', colReward:'獎勵',
-      u:{spin:'旋轉',gem:'寶石',potion:'藥水'}, seasonChest:'季節寶箱', chest:'寶箱',
-      dailySub:'完成當天目標，收集宇宙碎片', attack:'攻擊', raid:'突襲', bitsName:'宇宙碎片', adv:'進階',
-      today:'今天', days:['星期一','星期二','星期三','星期四','星期五','星期六','星期日'],
-      dailyNote:'粉紅色數字為進階門檻；碎片數是當天任務全部完成可得的總量。',
-      runSub:'花費 UFO 推進關卡，爭奪排名獎勵', round1:'第一輪', round2:'第二輪',
-      lv:'第 {n} 關', clear:'過關獎勵', rank:'排名獎勵', places:['第 1 名','第 2 名','第 3 名'],
-      grand:'總冠軍大獎', totalCost:'總花費', bet1:'1 倍下注打完全部關卡', tipKey:'衝排名建議',
-      r1Tip:'存好 290 UFO，開 10 倍一次用完', r1Grand:'比賽結束前花費最多 UFO 的玩家獲得。',
-      r2Tip:'以第一名完成最後一關即可贏得大獎', r2Grand:'時間結束時，花費最多 UFO 的第一名獲得。', allLv:'全部關卡' },
-    en:{ locale:'en', event:'Cosmic Voyage', sub1:'Explore every intergalactic event', sub2:'and win BIG!',
-      bits:'Bits Payback', daily:'Daily Quests', blitz:'Galactic Blitz', tasks:'Tasks', run:'Galactic Run',
-      soon:'Details for this section are still being collected. Check back later.', close:'Close', info:'About the event',
-      blitzSub:'Claim each reward when your total draws reach it', colLv:'Stage', colReach:'Draws', colReward:'Reward',
-      u:{spin:'Spins',gem:'Gems',potion:'Potions'}, seasonChest:'Seasonal Chest', chest:'Chest',
-      dailySub:'Hit the daily goal to collect Cosmic Bits', attack:'Attacks', raid:'Raids', bitsName:'Cosmic Bits', adv:'Advanced',
-      today:'Today', days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
-      dailyNote:'Pink numbers are the advanced goal. Bits shown are the total for finishing all of that day’s quests.',
-      runSub:'Spend UFOs to climb levels and win ranking prizes', round1:'Round 1', round2:'Round 2',
-      lv:'Level {n}', clear:'Level reward', rank:'Ranking prizes', places:['1st','2nd','3rd'],
-      grand:'Grand prize', totalCost:'Total cost', bet1:'All levels at 1x bet', tipKey:'To rank high',
-      r1Tip:'Save 290 UFOs and spend them all at 10x', r1Grand:'Goes to the player who spends the most UFOs before the race ends.',
-      r2Tip:'Finish the last level in 1st place to win the grand prize', r2Grand:'Goes to 1st place with the most UFOs when time runs out.', allLv:'All levels' },
-    vi:{ locale:'vi', event:'Du Hành Vũ Trụ', sub1:'Khám phá mọi sự kiện liên ngân hà', sub2:'và thắng lớn!',
-      bits:'Hoàn Mảnh', daily:'Nhiệm Vụ Ngày', blitz:'Chớp Nhoáng', tasks:'Nhiệm Vụ', run:'Đua Ngân Hà',
-      soon:'Thông tin mục này đang được cập nhật. Hãy quay lại sau.', close:'Đóng', info:'Giới thiệu sự kiện',
-      blitzSub:'Nhận thưởng khi tổng lượt rút đạt mốc', colLv:'Mốc', colReach:'Lượt rút', colReward:'Phần thưởng',
-      u:{spin:'lượt quay',gem:'đá quý',potion:'bình thuốc'}, seasonChest:'Rương mùa', chest:'Rương',
-      dailySub:'Hoàn thành mục tiêu ngày để nhận Mảnh Vũ Trụ', attack:'Tấn công', raid:'Đột kích', bitsName:'Mảnh Vũ Trụ', adv:'Nâng cao',
-      today:'Hôm nay', days:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ Nhật'],
-      dailyNote:'Số màu hồng là mục tiêu nâng cao. Số Mảnh là tổng nhận được khi hoàn thành mọi nhiệm vụ trong ngày.',
-      runSub:'Dùng UFO để vượt màn và giành giải xếp hạng', round1:'Vòng 1', round2:'Vòng 2',
-      lv:'Màn {n}', clear:'Thưởng qua màn', rank:'Thưởng xếp hạng', places:['Hạng 1','Hạng 2','Hạng 3'],
-      grand:'Giải thưởng lớn', totalCost:'Tổng chi phí', bet1:'Mọi màn với cược 1x', tipKey:'Để lên top',
-      r1Tip:'Để dành 290 UFO và dùng hết ở cược 10x', r1Grand:'Dành cho người dùng nhiều UFO nhất trước khi cuộc đua kết thúc.',
-      r2Tip:'Về nhất ở màn cuối để nhận giải lớn', r2Grand:'Dành cho hạng 1 dùng nhiều UFO nhất khi hết giờ.', allLv:'Tất cả các màn' },
-    ja:{ locale:'ja', event:'宇宙の旅', sub1:'銀河のイベントを探検して', sub2:'大当たりを狙おう！',
-      bits:'ビッツ還元', daily:'デイリー', blitz:'銀河ブリッツ', tasks:'タスク', run:'銀河ラン',
-      soon:'このコーナーの情報は準備中です。後でまた確認してください。', close:'閉じる', info:'イベント説明',
-      blitzSub:'累計ドロー数が到達すると受け取れます', colLv:'段階', colReach:'累計ドロー', colReward:'報酬',
-      u:{spin:'スピン',gem:'ジェム',potion:'ポーション'}, seasonChest:'シーズンチェスト', chest:'チェスト',
-      dailySub:'その日の目標を達成してコズミックビッツを集めよう', attack:'攻撃', raid:'襲撃', bitsName:'コズミックビッツ', adv:'上級',
-      today:'今日', days:['月曜日','火曜日','水曜日','木曜日','金曜日','土曜日','日曜日'],
-      dailyNote:'ピンクの数字は上級目標です。ビッツ数はその日のクエストをすべて達成したときの合計です。',
-      runSub:'UFOでレベルを進めてランキング報酬を獲得', round1:'第1ラウンド', round2:'第2ラウンド',
-      lv:'レベル{n}', clear:'クリア報酬', rank:'ランキング報酬', places:['1位','2位','3位'],
-      grand:'グランプリ', totalCost:'合計コスト', bet1:'全レベル・ベット1倍', tipKey:'上位を狙うなら',
-      r1Tip:'UFOを290個貯めて10倍で一気に使う', r1Grand:'レース終了までに最も多くUFOを使ったプレイヤーに贈られます。',
-      r2Tip:'最終レベルを1位でクリアすればグランプリ獲得', r2Grand:'時間終了時にUFO使用数1位のプレイヤーに贈られます。', allLv:'全レベル' },
-    ko:{ locale:'ko', event:'우주 여행', sub1:'모든 은하 이벤트를 탐험하고', sub2:'대박을 터뜨리세요!',
-      bits:'비츠 페이백', daily:'일일 퀘스트', blitz:'갤럭틱 블리츠', tasks:'과제', run:'갤럭틱 런',
-      soon:'이 항목의 정보는 준비 중입니다. 나중에 다시 확인해 주세요.', close:'닫기', info:'이벤트 안내',
-      blitzSub:'누적 뽑기 수가 도달하면 받을 수 있어요', colLv:'단계', colReach:'누적 뽑기', colReward:'보상',
-      u:{spin:'스핀',gem:'보석',potion:'포션'}, seasonChest:'시즌 상자', chest:'상자',
-      dailySub:'그날의 목표를 달성하고 코스믹 비츠를 모으세요', attack:'공격', raid:'습격', bitsName:'코스믹 비츠', adv:'고급',
-      today:'오늘', days:['월요일','화요일','수요일','목요일','금요일','토요일','일요일'],
-      dailyNote:'분홍색 숫자는 고급 목표입니다. 비츠 수는 그날 퀘스트를 모두 완료했을 때의 합계입니다.',
-      runSub:'UFO로 단계를 올리고 순위 보상을 받으세요', round1:'1라운드', round2:'2라운드',
-      lv:'{n}단계', clear:'클리어 보상', rank:'순위 보상', places:['1위','2위','3위'],
-      grand:'최종 대상', totalCost:'총 비용', bet1:'전 단계 1배 베팅', tipKey:'상위권 팁',
-      r1Tip:'UFO 290개를 모아 10배로 한 번에 사용', r1Grand:'레이스 종료 전 UFO를 가장 많이 사용한 플레이어에게 지급됩니다.',
-      r2Tip:'마지막 단계를 1위로 완료하면 대상 획득', r2Grand:'시간 종료 시 UFO를 가장 많이 사용한 1위에게 지급됩니다.', allLv:'전체 단계' },
-    th:{ locale:'th', event:'ท่องจักรวาล', sub1:'สำรวจทุกกิจกรรมข้ามกาแล็กซี', sub2:'แล้วรับรางวัลใหญ่!',
-      bits:'คืนบิตส์', daily:'ภารกิจรายวัน', blitz:'กาแล็กติกบลิตซ์', tasks:'งาน', run:'กาแล็กติกรัน',
-      soon:'ข้อมูลส่วนนี้กำลังรวบรวม กลับมาดูใหม่ภายหลัง', close:'ปิด', info:'รายละเอียดกิจกรรม',
-      blitzSub:'รับรางวัลเมื่อจำนวนการสุ่มสะสมถึงเป้า', colLv:'ขั้น', colReach:'การสุ่มสะสม', colReward:'รางวัล',
-      u:{spin:'สปิน',gem:'อัญมณี',potion:'โพชั่น'}, seasonChest:'หีบประจำฤดูกาล', chest:'หีบ',
-      dailySub:'ทำเป้าหมายของวันให้ครบเพื่อเก็บคอสมิกบิตส์', attack:'โจมตี', raid:'บุกปล้น', bitsName:'คอสมิกบิตส์', adv:'ขั้นสูง',
-      today:'วันนี้', days:['วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์','วันเสาร์','วันอาทิตย์'],
-      dailyNote:'ตัวเลขสีชมพูคือเป้าหมายขั้นสูง จำนวนบิตส์คือยอดรวมเมื่อทำภารกิจของวันนั้นครบทั้งหมด',
-      runSub:'ใช้ UFO ผ่านด่านและชิงรางวัลอันดับ', round1:'รอบที่ 1', round2:'รอบที่ 2',
-      lv:'ด่าน {n}', clear:'รางวัลผ่านด่าน', rank:'รางวัลอันดับ', places:['อันดับ 1','อันดับ 2','อันดับ 3'],
-      grand:'รางวัลใหญ่', totalCost:'ค่าใช้จ่ายรวม', bet1:'ทุกด่านที่เดิมพัน 1 เท่า', tipKey:'เคล็ดลับติดอันดับ',
-      r1Tip:'เก็บ UFO 290 ลำ แล้วใช้หมดที่เดิมพัน 10 เท่า', r1Grand:'มอบให้ผู้เล่นที่ใช้ UFO มากที่สุดก่อนการแข่งขันจบ',
-      r2Tip:'จบด่านสุดท้ายเป็นอันดับ 1 เพื่อรับรางวัลใหญ่', r2Grand:'มอบให้อันดับ 1 ที่ใช้ UFO มากที่สุดเมื่อหมดเวลา', allLv:'ทุกด่าน' },
-    id:{ locale:'id', event:'Jelajah Kosmik', sub1:'Jelajahi semua event antargalaksi', sub2:'dan menangkan hadiah BESAR!',
-      bits:'Bits Kembali', daily:'Misi Harian', blitz:'Kilat Galaksi', tasks:'Tugas', run:'Lari Galaksi',
-      soon:'Info bagian ini masih dikumpulkan. Cek lagi nanti.', close:'Tutup', info:'Tentang event',
-      blitzSub:'Ambil hadiah saat total tarikan mencapai target', colLv:'Tahap', colReach:'Tarikan', colReward:'Hadiah',
-      u:{spin:'Putaran',gem:'Permata',potion:'Ramuan'}, seasonChest:'Peti Musiman', chest:'Peti',
-      dailySub:'Capai target harian untuk mengumpulkan Bits Kosmik', attack:'Serangan', raid:'Serbuan', bitsName:'Bits Kosmik', adv:'Lanjutan',
-      today:'Hari ini', days:['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'],
-      dailyNote:'Angka merah muda adalah target lanjutan. Jumlah Bits adalah total jika semua misi hari itu selesai.',
-      runSub:'Gunakan UFO untuk naik level dan rebut hadiah peringkat', round1:'Ronde 1', round2:'Ronde 2',
-      lv:'Level {n}', clear:'Hadiah level', rank:'Hadiah peringkat', places:['Juara 1','Juara 2','Juara 3'],
-      grand:'Hadiah utama', totalCost:'Total biaya', bet1:'Semua level dengan taruhan 1x', tipKey:'Agar masuk peringkat',
-      r1Tip:'Simpan 290 UFO lalu habiskan dengan taruhan 10x', r1Grand:'Untuk pemain yang memakai UFO terbanyak sebelum balapan berakhir.',
-      r2Tip:'Selesaikan level terakhir di posisi 1 untuk menang hadiah utama', r2Grand:'Untuk peringkat 1 dengan UFO terbanyak saat waktu habis.', allLv:'Semua level' },
-    es:{ locale:'es', event:'Viaje Cósmico', sub1:'Explora los eventos galácticos', sub2:'¡y gana a lo GRANDE!',
-      bits:'Canje de Bits', daily:'Diarias', blitz:'Blitz Galáctico', tasks:'Tareas', run:'Carrera Galáctica',
-      soon:'La información de esta sección aún se está reuniendo. Vuelve más tarde.', close:'Cerrar', info:'Sobre el evento',
-      blitzSub:'Reclama cada premio al alcanzar el total de tiradas', colLv:'Etapa', colReach:'Tiradas', colReward:'Premio',
-      u:{spin:'tiradas',gem:'gemas',potion:'pociones'}, seasonChest:'Cofre de temporada', chest:'Cofre',
-      dailySub:'Cumple el objetivo del día para reunir Bits Cósmicos', attack:'Ataques', raid:'Asaltos', bitsName:'Bits Cósmicos', adv:'Avanzado',
-      today:'Hoy', days:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],
-      dailyNote:'Los números rosas son el objetivo avanzado. Los Bits indicados son el total al completar todas las misiones del día.',
-      runSub:'Gasta OVNIs para subir de nivel y ganar premios de clasificación', round1:'Ronda 1', round2:'Ronda 2',
-      lv:'Nivel {n}', clear:'Premio del nivel', rank:'Premios por puesto', places:['1.º','2.º','3.º'],
-      grand:'Gran premio', totalCost:'Coste total', bet1:'Todos los niveles con apuesta x1', tipKey:'Para quedar arriba',
-      r1Tip:'Guarda 290 OVNIs y gástalos todos con apuesta x10', r1Grand:'Para quien gaste más OVNIs antes de que termine la carrera.',
-      r2Tip:'Termina el último nivel en 1.er lugar para ganar el gran premio', r2Grand:'Para el 1.er puesto con más OVNIs al acabar el tiempo.', allLv:'Todos los niveles' },
-    pt:{ locale:'pt-BR', event:'Viagem Cósmica', sub1:'Explore os eventos galácticos', sub2:'e ganhe MUITO!',
-      bits:'Troca de Bits', daily:'Diárias', blitz:'Blitz Galáctico', tasks:'Tarefas', run:'Corrida Galáctica',
-      soon:'As informações desta seção ainda estão sendo reunidas. Volte mais tarde.', close:'Fechar', info:'Sobre o evento',
-      blitzSub:'Resgate cada prêmio quando o total de sorteios chegar lá', colLv:'Etapa', colReach:'Sorteios', colReward:'Prêmio',
-      u:{spin:'giros',gem:'gemas',potion:'poções'}, seasonChest:'Baú sazonal', chest:'Baú',
-      dailySub:'Cumpra a meta do dia para juntar Bits Cósmicos', attack:'Ataques', raid:'Saques', bitsName:'Bits Cósmicos', adv:'Avançado',
-      today:'Hoje', days:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],
-      dailyNote:'Números rosa são a meta avançada. Os Bits mostrados são o total ao concluir todas as missões do dia.',
-      runSub:'Gaste OVNIs para subir de nível e ganhar prêmios de ranking', round1:'Rodada 1', round2:'Rodada 2',
-      lv:'Nível {n}', clear:'Prêmio do nível', rank:'Prêmios de ranking', places:['1º','2º','3º'],
-      grand:'Grande prêmio', totalCost:'Custo total', bet1:'Todos os níveis com aposta 1x', tipKey:'Para ficar no topo',
-      r1Tip:'Guarde 290 OVNIs e gaste tudo com aposta 10x', r1Grand:'Vai para quem gastar mais OVNIs antes do fim da corrida.',
-      r2Tip:'Termine o último nível em 1º lugar para ganhar o grande prêmio', r2Grand:'Vai para o 1º lugar com mais OVNIs quando o tempo acabar.', allLv:'Todos os níveis' }
-  };
-  /* ---- Tasks (左下任務) translations ---- */
-  const TASK_I18N = {
-    zh:{ stageN:'階段 {n}', tasksSub:'完成每個階段以解鎖下一個', detector:'探測器', ufoToken:'幽浮代幣', stageTotal:'本階段合計',
-      tasksNote:'使用遊戲內貨幣購買的項目不會計入進度。', tasksInfo:'任務：6 個階段，每階段 5 項任務，獎勵探測器與幽浮代幣。',
-      tk:{reqSpins:'在團隊聊天室請求旋轉 {n} 次', collectBits:'收集 {n} 個宇宙碎片', openChests:'打開 {n} 個賽季寶箱', attack:'攻擊 {n} 次', useSpins:'使用 {n} 次旋轉',
-        collectCards:'領取 {n} 張卡牌', spendGems:'花費 {n} 顆寶石', raid:'突襲 {n} 次', feedPet:'餵食寵物 {n} 次', attackTiger:'與老虎一起攻擊 {n} 次',
-        raidFox:'與狐狸一起突襲 {n} 次', buy:'購買商品 {n} 次', spendTokens:'花費 {n} 枚代幣'} },
-    en:{ stageN:'Stage {n}', tasksSub:'Complete each stage to unlock the next', detector:'Detectors', ufoToken:'UFO Tokens', stageTotal:'Stage total',
-      tasksNote:'Items bought with in-game currency don’t count toward progress.', tasksInfo:'Tasks: 6 stages of 5 tasks each, rewarding Detectors and UFO Tokens.',
-      tk:{reqSpins:'Request spins in team chat ×{n}', collectBits:'Collect {n} Cosmic Bits', openChests:'Open {n} seasonal chests', attack:'Attack {n} times', useSpins:'Use {n} spins',
-        collectCards:'Collect {n} cards', spendGems:'Spend {n} gems', raid:'Raid {n} times', feedPet:'Feed your pet {n} times', attackTiger:'Attack {n} times with the Tiger',
-        raidFox:'Raid {n} times with the Fox', buy:'Buy {n} store items', spendTokens:'Spend {n} tokens'} },
-    vi:{ stageN:'Giai đoạn {n}', tasksSub:'Hoàn thành mỗi giai đoạn để mở khóa giai đoạn tiếp theo', detector:'Máy dò', ufoToken:'Xu UFO', stageTotal:'Tổng giai đoạn',
-      tasksNote:'Vật phẩm mua bằng tiền trong game không được tính vào tiến độ.', tasksInfo:'Nhiệm Vụ: 6 giai đoạn, mỗi giai đoạn 5 nhiệm vụ, thưởng Máy dò và Xu UFO.',
-      tk:{reqSpins:'Xin lượt quay trong chat đội ×{n}', collectBits:'Thu thập {n} Mảnh Vũ Trụ', openChests:'Mở {n} rương mùa', attack:'Tấn công {n} lần', useSpins:'Dùng {n} lượt quay',
-        collectCards:'Nhận {n} thẻ bài', spendGems:'Tiêu {n} đá quý', raid:'Đột kích {n} lần', feedPet:'Cho thú cưng ăn {n} lần', attackTiger:'Tấn công {n} lần cùng Hổ',
-        raidFox:'Đột kích {n} lần cùng Cáo', buy:'Mua {n} vật phẩm trong cửa hàng', spendTokens:'Tiêu {n} xu'} },
-    ja:{ stageN:'ステージ{n}', tasksSub:'各ステージをクリアすると次が解放されます', detector:'探知機', ufoToken:'UFOトークン', stageTotal:'ステージ合計',
-      tasksNote:'ゲーム内通貨で購入したアイテムは進行度に含まれません。', tasksInfo:'タスク：全6ステージ・各5タスク。報酬は探知機とUFOトークン。',
-      tk:{reqSpins:'チームチャットでスピンをリクエスト ×{n}', collectBits:'コズミックビッツを{n}個集める', openChests:'シーズンチェストを{n}個開ける', attack:'{n}回攻撃する', useSpins:'スピンを{n}回使う',
-        collectCards:'カードを{n}枚獲得する', spendGems:'ジェムを{n}個使う', raid:'{n}回襲撃する', feedPet:'ペットに{n}回エサをあげる', attackTiger:'トラと一緒に{n}回攻撃する',
-        raidFox:'キツネと一緒に{n}回襲撃する', buy:'ショップで{n}回購入する', spendTokens:'トークンを{n}枚使う'} },
-    ko:{ stageN:'스테이지 {n}', tasksSub:'각 스테이지를 완료하면 다음 스테이지가 열립니다', detector:'탐지기', ufoToken:'UFO 토큰', stageTotal:'스테이지 합계',
-      tasksNote:'게임 내 재화로 구매한 항목은 진행도에 포함되지 않습니다.', tasksInfo:'과제: 6개 스테이지, 스테이지마다 과제 5개. 보상은 탐지기와 UFO 토큰입니다.',
-      tk:{reqSpins:'팀 채팅에서 스핀 요청 ×{n}', collectBits:'코스믹 비츠 {n}개 모으기', openChests:'시즌 상자 {n}개 열기', attack:'{n}회 공격하기', useSpins:'스핀 {n}회 사용하기',
-        collectCards:'카드 {n}장 받기', spendGems:'보석 {n}개 사용하기', raid:'{n}회 습격하기', feedPet:'펫에게 먹이 {n}회 주기', attackTiger:'호랑이와 함께 {n}회 공격하기',
-        raidFox:'여우와 함께 {n}회 습격하기', buy:'상점 상품 {n}회 구매하기', spendTokens:'토큰 {n}개 사용하기'} },
-    th:{ stageN:'ขั้นที่ {n}', tasksSub:'ทำแต่ละขั้นให้ครบเพื่อปลดล็อกขั้นถัดไป', detector:'เครื่องตรวจจับ', ufoToken:'โทเค็น UFO', stageTotal:'รวมขั้นนี้',
-      tasksNote:'ไอเทมที่ซื้อด้วยสกุลเงินในเกมจะไม่นับรวมในความคืบหน้า', tasksInfo:'งาน: มี 6 ขั้น ขั้นละ 5 งาน รับเครื่องตรวจจับและโทเค็น UFO',
-      tk:{reqSpins:'ขอสปินในแชททีม ×{n}', collectBits:'สะสมคอสมิกบิตส์ {n} ชิ้น', openChests:'เปิดหีบประจำฤดูกาล {n} ใบ', attack:'โจมตี {n} ครั้ง', useSpins:'ใช้สปิน {n} ครั้ง',
-        collectCards:'รับการ์ด {n} ใบ', spendGems:'ใช้อัญมณี {n} เม็ด', raid:'บุกปล้น {n} ครั้ง', feedPet:'ให้อาหารสัตว์เลี้ยง {n} ครั้ง', attackTiger:'โจมตีร่วมกับเสือ {n} ครั้ง',
-        raidFox:'บุกปล้นร่วมกับจิ้งจอก {n} ครั้ง', buy:'ซื้อสินค้าในร้าน {n} ครั้ง', spendTokens:'ใช้โทเค็น {n} เหรียญ'} },
-    id:{ stageN:'Tahap {n}', tasksSub:'Selesaikan tiap tahap untuk membuka tahap berikutnya', detector:'Detektor', ufoToken:'Token UFO', stageTotal:'Total',
-      tasksNote:'Item yang dibeli dengan mata uang dalam game tidak dihitung dalam progres.', tasksInfo:'Tugas: 6 tahap, masing-masing 5 tugas, berhadiah Detektor dan Token UFO.',
-      tk:{reqSpins:'Minta putaran di chat tim ×{n}', collectBits:'Kumpulkan {n} Bits Kosmik', openChests:'Buka {n} peti musiman', attack:'Serang {n} kali', useSpins:'Gunakan {n} putaran',
-        collectCards:'Dapatkan {n} kartu', spendGems:'Habiskan {n} permata', raid:'Serbu {n} kali', feedPet:'Beri makan peliharaan {n} kali', attackTiger:'Serang {n} kali bersama Harimau',
-        raidFox:'Serbu {n} kali bersama Rubah', buy:'Beli {n} item toko', spendTokens:'Habiskan {n} token'} },
-    es:{ stageN:'Etapa {n}', tasksSub:'Completa cada etapa para desbloquear la siguiente', detector:'Detectores', ufoToken:'Fichas OVNI', stageTotal:'Total de la etapa',
-      tasksNote:'Los artículos comprados con moneda del juego no cuentan para el progreso.', tasksInfo:'Tareas: 6 etapas de 5 tareas cada una, con Detectores y Fichas OVNI de premio.',
-      tk:{reqSpins:'Pide tiradas en el chat del equipo ×{n}', collectBits:'Reúne {n} Bits Cósmicos', openChests:'Abre {n} cofres de temporada', attack:'Ataca {n} veces', useSpins:'Usa {n} tiradas',
-        collectCards:'Consigue {n} cartas', spendGems:'Gasta {n} gemas', raid:'Asalta {n} veces', feedPet:'Alimenta a tu mascota {n} veces', attackTiger:'Ataca {n} veces con el Tigre',
-        raidFox:'Asalta {n} veces con el Zorro', buy:'Compra {n} artículos de la tienda', spendTokens:'Gasta {n} fichas'} },
-    pt:{ stageN:'Etapa {n}', tasksSub:'Conclua cada etapa para desbloquear a próxima', detector:'Detectores', ufoToken:'Fichas de OVNI', stageTotal:'Total da etapa',
-      tasksNote:'Itens comprados com moeda do jogo não contam para o progresso.', tasksInfo:'Tarefas: 6 etapas com 5 tarefas cada, com Detectores e Fichas de OVNI de prêmio.',
-      tk:{reqSpins:'Peça giros no chat da equipe ×{n}', collectBits:'Junte {n} Bits Cósmicos', openChests:'Abra {n} baús sazonais', attack:'Ataque {n} vezes', useSpins:'Use {n} giros',
-        collectCards:'Ganhe {n} cartas', spendGems:'Gaste {n} gemas', raid:'Saqueie {n} vezes', feedPet:'Alimente seu pet {n} vezes', attackTiger:'Ataque {n} vezes com o Tigre',
-        raidFox:'Saqueie {n} vezes com a Raposa', buy:'Compre {n} itens da loja', spendTokens:'Gaste {n} fichas'} }
-  };
-  for(const k in TASK_I18N) Object.assign(I18N[k], TASK_I18N[k]);
+      /* ================= i18n ================= */
+      const I18N = {
+        zh: {
+          locale: 'zh-Hant', event: '宇宙之旅', sub1: '探索所有星際活動', sub2: '贏取超級大獎！',
+          bits: '碎片回饋', daily: '每日任務', blitz: '銀河閃擊', tasks: '任務', run: '銀河競速',
+          soon: '這一區的資訊還在整理中，稍後再回來看看。', close: '關閉', info: '活動說明',
+          blitzSub: '累計抽數達標即可領取', colLv: '階段', colReach: '累計抽數', colReward: '獎勵',
+          u: { spin: '旋轉', gem: '寶石', potion: '藥水' }, seasonChest: '季節寶箱', chest: '寶箱',
+          dailySub: '完成當天目標，收集宇宙碎片', attack: '攻擊', raid: '突襲', bitsName: '宇宙碎片', adv: '進階',
+          today: '今天', days: ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'],
+          dailyNote: '粉紅色數字為進階門檻；碎片數是當天任務全部完成可得的總量。',
+          runSub: '花費 UFO 推進關卡，爭奪排名獎勵', round1: '第一輪', round2: '第二輪',
+          lv: '第 {n} 關', clear: '過關獎勵', rank: '排名獎勵', places: ['第 1 名', '第 2 名', '第 3 名'],
+          grand: '總冠軍大獎', totalCost: '總花費', bet1: '1 倍下注打完全部關卡', tipKey: '衝排名建議',
+          r1Tip: '存好 290 UFO，開 10 倍一次用完', r1Grand: '比賽結束前花費最多 UFO 的玩家獲得。',
+          r2Tip: '以第一名完成最後一關即可贏得大獎', r2Grand: '時間結束時，花費最多 UFO 的第一名獲得。', allLv: '全部關卡'
+        },
+        en: {
+          locale: 'en', event: 'Cosmic Voyage', sub1: 'Explore every intergalactic event', sub2: 'and win BIG!',
+          bits: 'Bits Payback', daily: 'Daily Quests', blitz: 'Galactic Blitz', tasks: 'Tasks', run: 'Galactic Run',
+          soon: 'Details for this section are still being collected. Check back later.', close: 'Close', info: 'About the event',
+          blitzSub: 'Claim each reward when your total draws reach it', colLv: 'Stage', colReach: 'Draws', colReward: 'Reward',
+          u: { spin: 'Spins', gem: 'Gems', potion: 'Potions' }, seasonChest: 'Seasonal Chest', chest: 'Chest',
+          dailySub: 'Hit the daily goal to collect Cosmic Bits', attack: 'Attacks', raid: 'Raids', bitsName: 'Cosmic Bits', adv: 'Advanced',
+          today: 'Today', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          dailyNote: 'Pink numbers are the advanced goal. Bits shown are the total for finishing all of that day’s quests.',
+          runSub: 'Spend UFOs to climb levels and win ranking prizes', round1: 'Round 1', round2: 'Round 2',
+          lv: 'Level {n}', clear: 'Level reward', rank: 'Ranking prizes', places: ['1st', '2nd', '3rd'],
+          grand: 'Grand prize', totalCost: 'Total cost', bet1: 'All levels at 1x bet', tipKey: 'To rank high',
+          r1Tip: 'Save 290 UFOs and spend them all at 10x', r1Grand: 'Goes to the player who spends the most UFOs before the race ends.',
+          r2Tip: 'Finish the last level in 1st place to win the grand prize', r2Grand: 'Goes to 1st place with the most UFOs when time runs out.', allLv: 'All levels'
+        },
+        vi: {
+          locale: 'vi', event: 'Du Hành Vũ Trụ', sub1: 'Khám phá mọi sự kiện liên ngân hà', sub2: 'và thắng lớn!',
+          bits: 'Hoàn Mảnh', daily: 'Nhiệm Vụ Ngày', blitz: 'Chớp Nhoáng', tasks: 'Nhiệm Vụ', run: 'Đua Ngân Hà',
+          soon: 'Thông tin mục này đang được cập nhật. Hãy quay lại sau.', close: 'Đóng', info: 'Giới thiệu sự kiện',
+          blitzSub: 'Nhận thưởng khi tổng lượt rút đạt mốc', colLv: 'Mốc', colReach: 'Lượt rút', colReward: 'Phần thưởng',
+          u: { spin: 'lượt quay', gem: 'đá quý', potion: 'bình thuốc' }, seasonChest: 'Rương mùa', chest: 'Rương',
+          dailySub: 'Hoàn thành mục tiêu ngày để nhận Mảnh Vũ Trụ', attack: 'Tấn công', raid: 'Đột kích', bitsName: 'Mảnh Vũ Trụ', adv: 'Nâng cao',
+          today: 'Hôm nay', days: ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'],
+          dailyNote: 'Số màu hồng là mục tiêu nâng cao. Số Mảnh là tổng nhận được khi hoàn thành mọi nhiệm vụ trong ngày.',
+          runSub: 'Dùng UFO để vượt màn và giành giải xếp hạng', round1: 'Vòng 1', round2: 'Vòng 2',
+          lv: 'Màn {n}', clear: 'Thưởng qua màn', rank: 'Thưởng xếp hạng', places: ['Hạng 1', 'Hạng 2', 'Hạng 3'],
+          grand: 'Giải thưởng lớn', totalCost: 'Tổng chi phí', bet1: 'Mọi màn với cược 1x', tipKey: 'Để lên top',
+          r1Tip: 'Để dành 290 UFO và dùng hết ở cược 10x', r1Grand: 'Dành cho người dùng nhiều UFO nhất trước khi cuộc đua kết thúc.',
+          r2Tip: 'Về nhất ở màn cuối để nhận giải lớn', r2Grand: 'Dành cho hạng 1 dùng nhiều UFO nhất khi hết giờ.', allLv: 'Tất cả các màn'
+        },
+        ja: {
+          locale: 'ja', event: '宇宙の旅', sub1: '銀河のイベントを探検して', sub2: '大当たりを狙おう！',
+          bits: 'ビッツ還元', daily: 'デイリー', blitz: '銀河ブリッツ', tasks: 'タスク', run: '銀河ラン',
+          soon: 'このコーナーの情報は準備中です。後でまた確認してください。', close: '閉じる', info: 'イベント説明',
+          blitzSub: '累計ドロー数が到達すると受け取れます', colLv: '段階', colReach: '累計ドロー', colReward: '報酬',
+          u: { spin: 'スピン', gem: 'ジェム', potion: 'ポーション' }, seasonChest: 'シーズンチェスト', chest: 'チェスト',
+          dailySub: 'その日の目標を達成してコズミックビッツを集めよう', attack: '攻撃', raid: '襲撃', bitsName: 'コズミックビッツ', adv: '上級',
+          today: '今日', days: ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日'],
+          dailyNote: 'ピンクの数字は上級目標です。ビッツ数はその日のクエストをすべて達成したときの合計です。',
+          runSub: 'UFOでレベルを進めてランキング報酬を獲得', round1: '第1ラウンド', round2: '第2ラウンド',
+          lv: 'レベル{n}', clear: 'クリア報酬', rank: 'ランキング報酬', places: ['1位', '2位', '3位'],
+          grand: 'グランプリ', totalCost: '合計コスト', bet1: '全レベル・ベット1倍', tipKey: '上位を狙うなら',
+          r1Tip: 'UFOを290個貯めて10倍で一気に使う', r1Grand: 'レース終了までに最も多くUFOを使ったプレイヤーに贈られます。',
+          r2Tip: '最終レベルを1位でクリアすればグランプリ獲得', r2Grand: '時間終了時にUFO使用数1位のプレイヤーに贈られます。', allLv: '全レベル'
+        },
+        ko: {
+          locale: 'ko', event: '우주 여행', sub1: '모든 은하 이벤트를 탐험하고', sub2: '대박을 터뜨리세요!',
+          bits: '비츠 페이백', daily: '일일 퀘스트', blitz: '갤럭틱 블리츠', tasks: '과제', run: '갤럭틱 런',
+          soon: '이 항목의 정보는 준비 중입니다. 나중에 다시 확인해 주세요.', close: '닫기', info: '이벤트 안내',
+          blitzSub: '누적 뽑기 수가 도달하면 받을 수 있어요', colLv: '단계', colReach: '누적 뽑기', colReward: '보상',
+          u: { spin: '스핀', gem: '보석', potion: '포션' }, seasonChest: '시즌 상자', chest: '상자',
+          dailySub: '그날의 목표를 달성하고 코스믹 비츠를 모으세요', attack: '공격', raid: '습격', bitsName: '코스믹 비츠', adv: '고급',
+          today: '오늘', days: ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'],
+          dailyNote: '분홍색 숫자는 고급 목표입니다. 비츠 수는 그날 퀘스트를 모두 완료했을 때의 합계입니다.',
+          runSub: 'UFO로 단계를 올리고 순위 보상을 받으세요', round1: '1라운드', round2: '2라운드',
+          lv: '{n}단계', clear: '클리어 보상', rank: '순위 보상', places: ['1위', '2위', '3위'],
+          grand: '최종 대상', totalCost: '총 비용', bet1: '전 단계 1배 베팅', tipKey: '상위권 팁',
+          r1Tip: 'UFO 290개를 모아 10배로 한 번에 사용', r1Grand: '레이스 종료 전 UFO를 가장 많이 사용한 플레이어에게 지급됩니다.',
+          r2Tip: '마지막 단계를 1위로 완료하면 대상 획득', r2Grand: '시간 종료 시 UFO를 가장 많이 사용한 1위에게 지급됩니다.', allLv: '전체 단계'
+        },
+        th: {
+          locale: 'th', event: 'ท่องจักรวาล', sub1: 'สำรวจทุกกิจกรรมข้ามกาแล็กซี', sub2: 'แล้วรับรางวัลใหญ่!',
+          bits: 'คืนบิตส์', daily: 'ภารกิจรายวัน', blitz: 'กาแล็กติกบลิตซ์', tasks: 'งาน', run: 'กาแล็กติกรัน',
+          soon: 'ข้อมูลส่วนนี้กำลังรวบรวม กลับมาดูใหม่ภายหลัง', close: 'ปิด', info: 'รายละเอียดกิจกรรม',
+          blitzSub: 'รับรางวัลเมื่อจำนวนการสุ่มสะสมถึงเป้า', colLv: 'ขั้น', colReach: 'การสุ่มสะสม', colReward: 'รางวัล',
+          u: { spin: 'สปิน', gem: 'อัญมณี', potion: 'โพชั่น' }, seasonChest: 'หีบประจำฤดูกาล', chest: 'หีบ',
+          dailySub: 'ทำเป้าหมายของวันให้ครบเพื่อเก็บคอสมิกบิตส์', attack: 'โจมตี', raid: 'บุกปล้น', bitsName: 'คอสมิกบิตส์', adv: 'ขั้นสูง',
+          today: 'วันนี้', days: ['วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์', 'วันอาทิตย์'],
+          dailyNote: 'ตัวเลขสีชมพูคือเป้าหมายขั้นสูง จำนวนบิตส์คือยอดรวมเมื่อทำภารกิจของวันนั้นครบทั้งหมด',
+          runSub: 'ใช้ UFO ผ่านด่านและชิงรางวัลอันดับ', round1: 'รอบที่ 1', round2: 'รอบที่ 2',
+          lv: 'ด่าน {n}', clear: 'รางวัลผ่านด่าน', rank: 'รางวัลอันดับ', places: ['อันดับ 1', 'อันดับ 2', 'อันดับ 3'],
+          grand: 'รางวัลใหญ่', totalCost: 'ค่าใช้จ่ายรวม', bet1: 'ทุกด่านที่เดิมพัน 1 เท่า', tipKey: 'เคล็ดลับติดอันดับ',
+          r1Tip: 'เก็บ UFO 290 ลำ แล้วใช้หมดที่เดิมพัน 10 เท่า', r1Grand: 'มอบให้ผู้เล่นที่ใช้ UFO มากที่สุดก่อนการแข่งขันจบ',
+          r2Tip: 'จบด่านสุดท้ายเป็นอันดับ 1 เพื่อรับรางวัลใหญ่', r2Grand: 'มอบให้อันดับ 1 ที่ใช้ UFO มากที่สุดเมื่อหมดเวลา', allLv: 'ทุกด่าน'
+        },
+        id: {
+          locale: 'id', event: 'Jelajah Kosmik', sub1: 'Jelajahi semua event antargalaksi', sub2: 'dan menangkan hadiah BESAR!',
+          bits: 'Bits Kembali', daily: 'Misi Harian', blitz: 'Kilat Galaksi', tasks: 'Tugas', run: 'Lari Galaksi',
+          soon: 'Info bagian ini masih dikumpulkan. Cek lagi nanti.', close: 'Tutup', info: 'Tentang event',
+          blitzSub: 'Ambil hadiah saat total tarikan mencapai target', colLv: 'Tahap', colReach: 'Tarikan', colReward: 'Hadiah',
+          u: { spin: 'Putaran', gem: 'Permata', potion: 'Ramuan' }, seasonChest: 'Peti Musiman', chest: 'Peti',
+          dailySub: 'Capai target harian untuk mengumpulkan Bits Kosmik', attack: 'Serangan', raid: 'Serbuan', bitsName: 'Bits Kosmik', adv: 'Lanjutan',
+          today: 'Hari ini', days: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
+          dailyNote: 'Angka merah muda adalah target lanjutan. Jumlah Bits adalah total jika semua misi hari itu selesai.',
+          runSub: 'Gunakan UFO untuk naik level dan rebut hadiah peringkat', round1: 'Ronde 1', round2: 'Ronde 2',
+          lv: 'Level {n}', clear: 'Hadiah level', rank: 'Hadiah peringkat', places: ['Juara 1', 'Juara 2', 'Juara 3'],
+          grand: 'Hadiah utama', totalCost: 'Total biaya', bet1: 'Semua level dengan taruhan 1x', tipKey: 'Agar masuk peringkat',
+          r1Tip: 'Simpan 290 UFO lalu habiskan dengan taruhan 10x', r1Grand: 'Untuk pemain yang memakai UFO terbanyak sebelum balapan berakhir.',
+          r2Tip: 'Selesaikan level terakhir di posisi 1 untuk menang hadiah utama', r2Grand: 'Untuk peringkat 1 dengan UFO terbanyak saat waktu habis.', allLv: 'Semua level'
+        },
+        es: {
+          locale: 'es', event: 'Viaje Cósmico', sub1: 'Explora los eventos galácticos', sub2: '¡y gana a lo GRANDE!',
+          bits: 'Canje de Bits', daily: 'Diarias', blitz: 'Blitz Galáctico', tasks: 'Tareas', run: 'Carrera Galáctica',
+          soon: 'La información de esta sección aún se está reuniendo. Vuelve más tarde.', close: 'Cerrar', info: 'Sobre el evento',
+          blitzSub: 'Reclama cada premio al alcanzar el total de tiradas', colLv: 'Etapa', colReach: 'Tiradas', colReward: 'Premio',
+          u: { spin: 'tiradas', gem: 'gemas', potion: 'pociones' }, seasonChest: 'Cofre de temporada', chest: 'Cofre',
+          dailySub: 'Cumple el objetivo del día para reunir Bits Cósmicos', attack: 'Ataques', raid: 'Asaltos', bitsName: 'Bits Cósmicos', adv: 'Avanzado',
+          today: 'Hoy', days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+          dailyNote: 'Los números rosas son el objetivo avanzado. Los Bits indicados son el total al completar todas las misiones del día.',
+          runSub: 'Gasta OVNIs para subir de nivel y ganar premios de clasificación', round1: 'Ronda 1', round2: 'Ronda 2',
+          lv: 'Nivel {n}', clear: 'Premio del nivel', rank: 'Premios por puesto', places: ['1.º', '2.º', '3.º'],
+          grand: 'Gran premio', totalCost: 'Coste total', bet1: 'Todos los niveles con apuesta x1', tipKey: 'Para quedar arriba',
+          r1Tip: 'Guarda 290 OVNIs y gástalos todos con apuesta x10', r1Grand: 'Para quien gaste más OVNIs antes de que termine la carrera.',
+          r2Tip: 'Termina el último nivel en 1.er lugar para ganar el gran premio', r2Grand: 'Para el 1.er puesto con más OVNIs al acabar el tiempo.', allLv: 'Todos los niveles'
+        },
+        pt: {
+          locale: 'pt-BR', event: 'Viagem Cósmica', sub1: 'Explore os eventos galácticos', sub2: 'e ganhe MUITO!',
+          bits: 'Troca de Bits', daily: 'Diárias', blitz: 'Blitz Galáctico', tasks: 'Tarefas', run: 'Corrida Galáctica',
+          soon: 'As informações desta seção ainda estão sendo reunidas. Volte mais tarde.', close: 'Fechar', info: 'Sobre o evento',
+          blitzSub: 'Resgate cada prêmio quando o total de sorteios chegar lá', colLv: 'Etapa', colReach: 'Sorteios', colReward: 'Prêmio',
+          u: { spin: 'giros', gem: 'gemas', potion: 'poções' }, seasonChest: 'Baú sazonal', chest: 'Baú',
+          dailySub: 'Cumpra a meta do dia para juntar Bits Cósmicos', attack: 'Ataques', raid: 'Saques', bitsName: 'Bits Cósmicos', adv: 'Avançado',
+          today: 'Hoje', days: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+          dailyNote: 'Números rosa são a meta avançada. Os Bits mostrados são o total ao concluir todas as missões do dia.',
+          runSub: 'Gaste OVNIs para subir de nível e ganhar prêmios de ranking', round1: 'Rodada 1', round2: 'Rodada 2',
+          lv: 'Nível {n}', clear: 'Prêmio do nível', rank: 'Prêmios de ranking', places: ['1º', '2º', '3º'],
+          grand: 'Grande prêmio', totalCost: 'Custo total', bet1: 'Todos os níveis com aposta 1x', tipKey: 'Para ficar no topo',
+          r1Tip: 'Guarde 290 OVNIs e gaste tudo com aposta 10x', r1Grand: 'Vai para quem gastar mais OVNIs antes do fim da corrida.',
+          r2Tip: 'Termine o último nível em 1º lugar para ganhar o grande prêmio', r2Grand: 'Vai para o 1º lugar com mais OVNIs quando o tempo acabar.', allLv: 'Todos os níveis'
+        }
+      };
+      /* ---- Tasks (左下任務) translations ---- */
+      const TASK_I18N = {
+        zh: {
+          stageN: '階段 {n}', tasksSub: '完成每個階段以解鎖下一個', detector: '探測器', ufoToken: '幽浮代幣', stageTotal: '本階段合計',
+          tasksNote: '使用遊戲內貨幣購買的項目不會計入進度。', tasksInfo: '任務：6 個階段，每階段 5 項任務，獎勵探測器與幽浮代幣。',
+          tk: {
+            reqSpins: '在團隊聊天室請求旋轉 {n} 次', collectBits: '收集 {n} 個宇宙碎片', openChests: '打開 {n} 個賽季寶箱', attack: '攻擊 {n} 次', useSpins: '使用 {n} 次旋轉',
+            collectCards: '領取 {n} 張卡牌', spendGems: '花費 {n} 顆寶石', raid: '突襲 {n} 次', feedPet: '餵食寵物 {n} 次', attackTiger: '與老虎一起攻擊 {n} 次',
+            raidFox: '與狐狸一起突襲 {n} 次', buy: '購買商品 {n} 次', spendTokens: '花費 {n} 枚代幣'
+          }
+        },
+        en: {
+          stageN: 'Stage {n}', tasksSub: 'Complete each stage to unlock the next', detector: 'Detectors', ufoToken: 'UFO Tokens', stageTotal: 'Stage total',
+          tasksNote: 'Items bought with in-game currency don’t count toward progress.', tasksInfo: 'Tasks: 6 stages of 5 tasks each, rewarding Detectors and UFO Tokens.',
+          tk: {
+            reqSpins: 'Request spins in team chat ×{n}', collectBits: 'Collect {n} Cosmic Bits', openChests: 'Open {n} seasonal chests', attack: 'Attack {n} times', useSpins: 'Use {n} spins',
+            collectCards: 'Collect {n} cards', spendGems: 'Spend {n} gems', raid: 'Raid {n} times', feedPet: 'Feed your pet {n} times', attackTiger: 'Attack {n} times with the Tiger',
+            raidFox: 'Raid {n} times with the Fox', buy: 'Buy {n} store items', spendTokens: 'Spend {n} tokens'
+          }
+        },
+        vi: {
+          stageN: 'Giai đoạn {n}', tasksSub: 'Hoàn thành mỗi giai đoạn để mở khóa giai đoạn tiếp theo', detector: 'Máy dò', ufoToken: 'Xu UFO', stageTotal: 'Tổng giai đoạn',
+          tasksNote: 'Vật phẩm mua bằng tiền trong game không được tính vào tiến độ.', tasksInfo: 'Nhiệm Vụ: 6 giai đoạn, mỗi giai đoạn 5 nhiệm vụ, thưởng Máy dò và Xu UFO.',
+          tk: {
+            reqSpins: 'Xin lượt quay trong chat đội ×{n}', collectBits: 'Thu thập {n} Mảnh Vũ Trụ', openChests: 'Mở {n} rương mùa', attack: 'Tấn công {n} lần', useSpins: 'Dùng {n} lượt quay',
+            collectCards: 'Nhận {n} thẻ bài', spendGems: 'Tiêu {n} đá quý', raid: 'Đột kích {n} lần', feedPet: 'Cho thú cưng ăn {n} lần', attackTiger: 'Tấn công {n} lần cùng Hổ',
+            raidFox: 'Đột kích {n} lần cùng Cáo', buy: 'Mua {n} vật phẩm trong cửa hàng', spendTokens: 'Tiêu {n} xu'
+          }
+        },
+        ja: {
+          stageN: 'ステージ{n}', tasksSub: '各ステージをクリアすると次が解放されます', detector: '探知機', ufoToken: 'UFOトークン', stageTotal: 'ステージ合計',
+          tasksNote: 'ゲーム内通貨で購入したアイテムは進行度に含まれません。', tasksInfo: 'タスク：全6ステージ・各5タスク。報酬は探知機とUFOトークン。',
+          tk: {
+            reqSpins: 'チームチャットでスピンをリクエスト ×{n}', collectBits: 'コズミックビッツを{n}個集める', openChests: 'シーズンチェストを{n}個開ける', attack: '{n}回攻撃する', useSpins: 'スピンを{n}回使う',
+            collectCards: 'カードを{n}枚獲得する', spendGems: 'ジェムを{n}個使う', raid: '{n}回襲撃する', feedPet: 'ペットに{n}回エサをあげる', attackTiger: 'トラと一緒に{n}回攻撃する',
+            raidFox: 'キツネと一緒に{n}回襲撃する', buy: 'ショップで{n}回購入する', spendTokens: 'トークンを{n}枚使う'
+          }
+        },
+        ko: {
+          stageN: '스테이지 {n}', tasksSub: '각 스테이지를 완료하면 다음 스테이지가 열립니다', detector: '탐지기', ufoToken: 'UFO 토큰', stageTotal: '스테이지 합계',
+          tasksNote: '게임 내 재화로 구매한 항목은 진행도에 포함되지 않습니다.', tasksInfo: '과제: 6개 스테이지, 스테이지마다 과제 5개. 보상은 탐지기와 UFO 토큰입니다.',
+          tk: {
+            reqSpins: '팀 채팅에서 스핀 요청 ×{n}', collectBits: '코스믹 비츠 {n}개 모으기', openChests: '시즌 상자 {n}개 열기', attack: '{n}회 공격하기', useSpins: '스핀 {n}회 사용하기',
+            collectCards: '카드 {n}장 받기', spendGems: '보석 {n}개 사용하기', raid: '{n}회 습격하기', feedPet: '펫에게 먹이 {n}회 주기', attackTiger: '호랑이와 함께 {n}회 공격하기',
+            raidFox: '여우와 함께 {n}회 습격하기', buy: '상점 상품 {n}회 구매하기', spendTokens: '토큰 {n}개 사용하기'
+          }
+        },
+        th: {
+          stageN: 'ขั้นที่ {n}', tasksSub: 'ทำแต่ละขั้นให้ครบเพื่อปลดล็อกขั้นถัดไป', detector: 'เครื่องตรวจจับ', ufoToken: 'โทเค็น UFO', stageTotal: 'รวมขั้นนี้',
+          tasksNote: 'ไอเทมที่ซื้อด้วยสกุลเงินในเกมจะไม่นับรวมในความคืบหน้า', tasksInfo: 'งาน: มี 6 ขั้น ขั้นละ 5 งาน รับเครื่องตรวจจับและโทเค็น UFO',
+          tk: {
+            reqSpins: 'ขอสปินในแชททีม ×{n}', collectBits: 'สะสมคอสมิกบิตส์ {n} ชิ้น', openChests: 'เปิดหีบประจำฤดูกาล {n} ใบ', attack: 'โจมตี {n} ครั้ง', useSpins: 'ใช้สปิน {n} ครั้ง',
+            collectCards: 'รับการ์ด {n} ใบ', spendGems: 'ใช้อัญมณี {n} เม็ด', raid: 'บุกปล้น {n} ครั้ง', feedPet: 'ให้อาหารสัตว์เลี้ยง {n} ครั้ง', attackTiger: 'โจมตีร่วมกับเสือ {n} ครั้ง',
+            raidFox: 'บุกปล้นร่วมกับจิ้งจอก {n} ครั้ง', buy: 'ซื้อสินค้าในร้าน {n} ครั้ง', spendTokens: 'ใช้โทเค็น {n} เหรียญ'
+          }
+        },
+        id: {
+          stageN: 'Tahap {n}', tasksSub: 'Selesaikan tiap tahap untuk membuka tahap berikutnya', detector: 'Detektor', ufoToken: 'Token UFO', stageTotal: 'Total',
+          tasksNote: 'Item yang dibeli dengan mata uang dalam game tidak dihitung dalam progres.', tasksInfo: 'Tugas: 6 tahap, masing-masing 5 tugas, berhadiah Detektor dan Token UFO.',
+          tk: {
+            reqSpins: 'Minta putaran di chat tim ×{n}', collectBits: 'Kumpulkan {n} Bits Kosmik', openChests: 'Buka {n} peti musiman', attack: 'Serang {n} kali', useSpins: 'Gunakan {n} putaran',
+            collectCards: 'Dapatkan {n} kartu', spendGems: 'Habiskan {n} permata', raid: 'Serbu {n} kali', feedPet: 'Beri makan peliharaan {n} kali', attackTiger: 'Serang {n} kali bersama Harimau',
+            raidFox: 'Serbu {n} kali bersama Rubah', buy: 'Beli {n} item toko', spendTokens: 'Habiskan {n} token'
+          }
+        },
+        es: {
+          stageN: 'Etapa {n}', tasksSub: 'Completa cada etapa para desbloquear la siguiente', detector: 'Detectores', ufoToken: 'Fichas OVNI', stageTotal: 'Total de la etapa',
+          tasksNote: 'Los artículos comprados con moneda del juego no cuentan para el progreso.', tasksInfo: 'Tareas: 6 etapas de 5 tareas cada una, con Detectores y Fichas OVNI de premio.',
+          tk: {
+            reqSpins: 'Pide tiradas en el chat del equipo ×{n}', collectBits: 'Reúne {n} Bits Cósmicos', openChests: 'Abre {n} cofres de temporada', attack: 'Ataca {n} veces', useSpins: 'Usa {n} tiradas',
+            collectCards: 'Consigue {n} cartas', spendGems: 'Gasta {n} gemas', raid: 'Asalta {n} veces', feedPet: 'Alimenta a tu mascota {n} veces', attackTiger: 'Ataca {n} veces con el Tigre',
+            raidFox: 'Asalta {n} veces con el Zorro', buy: 'Compra {n} artículos de la tienda', spendTokens: 'Gasta {n} fichas'
+          }
+        },
+        pt: {
+          stageN: 'Etapa {n}', tasksSub: 'Conclua cada etapa para desbloquear a próxima', detector: 'Detectores', ufoToken: 'Fichas de OVNI', stageTotal: 'Total da etapa',
+          tasksNote: 'Itens comprados com moeda do jogo não contam para o progresso.', tasksInfo: 'Tarefas: 6 etapas com 5 tarefas cada, com Detectores e Fichas de OVNI de prêmio.',
+          tk: {
+            reqSpins: 'Peça giros no chat da equipe ×{n}', collectBits: 'Junte {n} Bits Cósmicos', openChests: 'Abra {n} baús sazonais', attack: 'Ataque {n} vezes', useSpins: 'Use {n} giros',
+            collectCards: 'Ganhe {n} cartas', spendGems: 'Gaste {n} gemas', raid: 'Saqueie {n} vezes', feedPet: 'Alimente seu pet {n} vezes', attackTiger: 'Ataque {n} vezes com o Tigre',
+            raidFox: 'Saqueie {n} vezes com a Raposa', buy: 'Compre {n} itens da loja', spendTokens: 'Gaste {n} fichas'
+          }
+        }
+      };
+      for (const k in TASK_I18N) Object.assign(I18N[k], TASK_I18N[k]);
 
-  const EXTRA = {
-    zh:{saveTip:'存到 290 幽浮代幣再開', blitzLegend:'右上角數字為所需累計抽數', colLevel:'關卡'},
-    en:{saveTip:'Save up 290 UFO Tokens before you start', blitzLegend:'Top-right number = total draws needed', colLevel:'Lv'},
-    vi:{saveTip:'Tích đủ 290 Xu UFO rồi mới bắt đầu', blitzLegend:'Số góc trên bên phải = tổng lượt rút cần đạt', colLevel:'Màn'},
-    ja:{saveTip:'UFOトークンを290個貯めてから始めよう', blitzLegend:'右上の数字は必要な累計ドロー数です', colLevel:'Lv'},
-    ko:{saveTip:'UFO 토큰을 290개 모은 뒤 시작하세요', blitzLegend:'오른쪽 위 숫자는 필요한 누적 뽑기 수입니다', colLevel:'단계'},
-    th:{saveTip:'สะสมโทเค็น UFO ให้ครบ 290 ก่อนค่อยเริ่ม', blitzLegend:'ตัวเลขมุมขวาบนคือจำนวนการสุ่มสะสมที่ต้องการ', colLevel:'ด่าน'},
-    id:{saveTip:'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend:'Angka kanan atas = total tarikan yang dibutuhkan', colLevel:'Lv'},
-    es:{saveTip:'Junta 290 Fichas OVNI antes de empezar', blitzLegend:'El número de arriba a la derecha = tiradas totales necesarias', colLevel:'Lv'},
-    pt:{saveTip:'Junte 290 Fichas de OVNI antes de começar', blitzLegend:'Número no canto superior direito = total de sorteios necessários', colLevel:'Lv'}
-  };
-  for(const k in EXTRA) Object.assign(I18N[k], EXTRA[k]);
+      const EXTRA = {
+        zh: { saveTip: '存到 290 幽浮代幣再開', blitzLegend: '右上角數字為所需累計抽數', colLevel: '關卡' },
+        en: { saveTip: 'Save up 290 UFO Tokens before you start', blitzLegend: 'Top-right number = total draws needed', colLevel: 'Lv' },
+        vi: { saveTip: 'Tích đủ 290 Xu UFO rồi mới bắt đầu', blitzLegend: 'Số góc trên bên phải = tổng lượt rút cần đạt', colLevel: 'Màn' },
+        ja: { saveTip: 'UFOトークンを290個貯めてから始めよう', blitzLegend: '右上の数字は必要な累計ドロー数です', colLevel: 'Lv' },
+        ko: { saveTip: 'UFO 토큰을 290개 모은 뒤 시작하세요', blitzLegend: '오른쪽 위 숫자는 필요한 누적 뽑기 수입니다', colLevel: '단계' },
+        th: { saveTip: 'สะสมโทเค็น UFO ให้ครบ 290 ก่อนค่อยเริ่ม', blitzLegend: 'ตัวเลขมุมขวาบนคือจำนวนการสุ่มสะสมที่ต้องการ', colLevel: 'ด่าน' },
+        id: { saveTip: 'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend: 'Angka kanan atas = total tarikan yang dibutuhkan', colLevel: 'Lv' },
+        es: { saveTip: 'Junta 290 Fichas OVNI antes de empezar', blitzLegend: 'El número de arriba a la derecha = tiradas totales necesarias', colLevel: 'Lv' },
+        pt: { saveTip: 'Junte 290 Fichas de OVNI antes de começar', blitzLegend: 'Número no canto superior direito = total de sorteios necessários', colLevel: 'Lv' }
+      };
+      for (const k in EXTRA) Object.assign(I18N[k], EXTRA[k]);
 
-  const GUIDE = {
-    zh:{guide:'攻略', gLoop:'遊玩流程', gSpin:'轉到錘子或豬，收集碎片', gExchange:'碎片回饋：換 UFO、寶石、旋轉', gTasks:'任務送碎片＋UFO，6 階段全清拿更多', gUse:'UFO 用來抽獎，花越多競速排名越高',
-      gDaily:'每日任務難易度', gPrio:'優先', gSkip:'可略過', gVip:'VIP', gNormal:'一般', gTeam:'以團隊活動門檻為準',
-      gRun:'銀河競速怎麼跑', gTime:'週四 17:00 前', gEnd:'活動結束前', gSave:'先存代幣，結束前再一次投入', gHold:'先別投入', gRival:'看對手再衝第一', gFirst:'第一約需 20 萬+ 旋轉', gLv14:'1–13 關人人有，大獎只給第一', gDrop:'代幣不夠就放棄大獎，保住 1–13',
-      daysShort:['一','二','三','四','五','六','日']},
-    en:{guide:'Guide', gLoop:'How it works', gSpin:'Land hammers or pigs to collect Bits', gExchange:'Bits Payback: trade for UFOs, gems, spins', gTasks:'Tasks give Bits + UFOs; clear all 6 for more', gUse:'Draw with UFOs; spend more to rank higher',
-      gDaily:'Daily difficulty', gPrio:'Order', gSkip:'Skip', gVip:'VIP', gNormal:'Free', gTeam:'Team goals come first',
-      gRun:'Galactic Run plan', gTime:'By Thu 17:00', gEnd:'By event end', gSave:'Save tokens, spend all near the end', gHold:'Hold', gRival:'Check rivals first', gFirst:'1st ≈ 200K+ spins', gLv14:'1–13 for all; grand prize to 1st only', gDrop:'Short on tokens? Keep 1–13, skip the grand prize',
-      daysShort:['M','T','W','T','F','S','S']},
-    vi:{guide:'Mẹo', gLoop:'Cách chơi', gSpin:'Quay trúng búa hoặc heo để nhận Mảnh', gExchange:'Hoàn Mảnh: đổi UFO, đá quý, lượt quay', gTasks:'Nhiệm vụ tặng Mảnh + UFO; xong 6 giai đoạn được thêm', gUse:'Dùng UFO để rút; dùng nhiều, hạng cao',
-      gDaily:'Độ khó mỗi ngày', gPrio:'Ưu tiên', gSkip:'Bỏ qua', gVip:'VIP', gNormal:'Thường', gTeam:'Ưu tiên mục tiêu của đội',
-      gRun:'Cách đua', gTime:'Trước 17:00 T5', gEnd:'Trước kết thúc', gSave:'Để dành xu, dùng hết lúc gần kết thúc', gHold:'Chờ', gRival:'Xem đối thủ trước', gFirst:'Hạng 1 ≈ 200K+ lượt quay', gLv14:'1–13 ai cũng có; giải lớn cho hạng 1', gDrop:'Thiếu xu thì giữ 1–13, bỏ giải lớn',
-      daysShort:['T2','T3','T4','T5','T6','T7','CN']},
-    ja:{guide:'攻略', gLoop:'遊び方', gSpin:'ハンマーかブタを当ててビッツ獲得', gExchange:'ビッツ還元：UFO・ジェム・スピンと交換', gTasks:'タスクでビッツ＋UFO、全6ステージでさらに', gUse:'UFOでドロー、多く使うほど上位に',
-      gDaily:'デイリー難易度', gPrio:'優先', gSkip:'見送り', gVip:'VIP', gNormal:'一般', gTeam:'チーム目標を優先',
-      gRun:'ランの進め方', gTime:'木 17:00 まで', gEnd:'イベント終了まで', gSave:'トークンを貯めて終了間際に使う', gHold:'待つ', gRival:'ライバルを確認', gFirst:'1位は約20万スピン以上', gLv14:'1–13は全員、グランプリは1位のみ', gDrop:'足りなければ1–13を確保',
-      daysShort:['月','火','水','木','金','土','日']},
-    ko:{guide:'공략', gLoop:'진행 순서', gSpin:'망치나 돼지를 맞혀 비츠 모으기', gExchange:'비츠 페이백: UFO·보석·스핀 교환', gTasks:'과제로 비츠+UFO, 6스테이지 완료 시 추가', gUse:'UFO로 뽑기, 많이 쓸수록 상위권',
-      gDaily:'일일 난이도', gPrio:'우선', gSkip:'건너뛰기', gVip:'VIP', gNormal:'일반', gTeam:'팀 목표가 우선',
-      gRun:'갤럭틱 런 공략', gTime:'목 17:00 전', gEnd:'이벤트 종료 전', gSave:'토큰을 모았다가 끝날 때 사용', gHold:'대기', gRival:'상대 먼저 확인', gFirst:'1위는 약 20만+ 스핀', gLv14:'1–13단계는 모두, 대상은 1위만', gDrop:'부족하면 1–13만 확보',
-      daysShort:['월','화','수','목','금','토','일']},
-    th:{guide:'เคล็ดลับ', gLoop:'วิธีเล่น', gSpin:'หมุนให้ได้ค้อนหรือหมูเพื่อเก็บบิตส์', gExchange:'คืนบิตส์: แลก UFO อัญมณี สปิน', gTasks:'งานให้บิตส์ + UFO ครบ 6 ขั้นได้เพิ่ม', gUse:'ใช้ UFO สุ่ม ใช้มากอันดับสูง',
-      gDaily:'ความยากรายวัน', gPrio:'ลำดับ', gSkip:'ข้าม', gVip:'VIP', gNormal:'ทั่วไป', gTeam:'ยึดเป้าทีมก่อน',
-      gRun:'แผนการวิ่ง', gTime:'ก่อน พฤ. 17:00', gEnd:'ก่อนจบกิจกรรม', gSave:'เก็บโทเค็นไว้ ใช้ทีเดียวใกล้จบ', gHold:'รอ', gRival:'ดูคู่แข่งก่อน', gFirst:'ที่ 1 ≈ 200K+ สปิน', gLv14:'1–13 ได้ทุกคน รางวัลใหญ่ให้ที่ 1', gDrop:'ไม่พอก็เก็บแค่ 1–13',
-      daysShort:['จ','อ','พ','พฤ','ศ','ส','อา']},
-    id:{guide:'Tips', gLoop:'Alur main', gSpin:'Dapat palu atau babi untuk kumpulkan Bits', gExchange:'Bits Kembali: tukar UFO, permata, putaran', gTasks:'Tugas beri Bits + UFO; 6 tahap tamat dapat lebih', gUse:'Tarik dengan UFO; makin banyak, makin tinggi',
-      gDaily:'Tingkat harian', gPrio:'Urutan', gSkip:'Lewati', gVip:'VIP', gNormal:'Biasa', gTeam:'Target tim tetap utama',
-      gRun:'Strategi lari', gTime:'Hingga Kam 17:00', gEnd:'Hingga akhir event', gSave:'Simpan token, pakai jelang akhir', gHold:'Tahan', gRival:'Cek lawan dulu', gFirst:'Juara 1 ≈ 200K+ putaran', gLv14:'1–13 untuk semua; hadiah utama juara 1', gDrop:'Token kurang? Amankan 1–13 saja',
-      daysShort:['Sn','Sl','Rb','Km','Jm','Sb','Mg']},
-    es:{guide:'Guía', gLoop:'Cómo funciona', gSpin:'Saca martillos o cerdos para reunir Bits', gExchange:'Reembolso: cambia por OVNIs, gemas, tiradas', gTasks:'Tareas dan Bits + OVNIs; las 6 etapas dan más', gUse:'Sortea con OVNIs; gasta más para subir',
-      gDaily:'Dificultad diaria', gPrio:'Orden', gSkip:'Omitir', gVip:'VIP', gNormal:'Base', gTeam:'Primero la meta del equipo',
-      gRun:'Plan de carrera', gTime:'Hasta jue 17:00', gEnd:'Hasta el final', gSave:'Ahorra fichas y gástalas al final', gHold:'Espera', gRival:'Mira rivales', gFirst:'1.º ≈ 200K+ tiradas', gLv14:'1–13 para todos; gran premio al 1.º', gDrop:'¿Faltan fichas? Asegura 1–13',
-      daysShort:['L','M','X','J','V','S','D']},
-    pt:{guide:'Guia', gLoop:'Como funciona', gSpin:'Tire martelos ou porcos para juntar Bits', gExchange:'Reembolso: troque por OVNIs, gemas, giros', gTasks:'Tarefas dão Bits + OVNIs; as 6 etapas dão mais', gUse:'Sorteie com OVNIs; gaste mais para subir',
-      gDaily:'Dificuldade diária', gPrio:'Ordem', gSkip:'Pular', gVip:'VIP', gNormal:'Base', gTeam:'Meta da equipe primeiro',
-      gRun:'Plano da corrida', gTime:'Até qui 17:00', gEnd:'Até o fim', gSave:'Guarde fichas e gaste no fim', gHold:'Espere', gRival:'Veja rivais', gFirst:'1º ≈ 200K+ giros', gLv14:'1–13 para todos; grande prêmio ao 1º', gDrop:'Faltam fichas? Garanta 1–13',
-      daysShort:['S','T','Q','Q','S','S','D']}
-  };
-  for(const k in GUIDE) Object.assign(I18N[k], GUIDE[k]);
+      const GUIDE = {
+        zh: {
+          guide: '攻略', gLoop: '遊玩流程', gSpin: '轉到錘子或豬，收集碎片', gExchange: '碎片回饋：換 UFO、寶石、旋轉', gTasks: '任務送碎片＋UFO，6 階段全清拿更多', gUse: 'UFO 用來抽獎，花越多競速排名越高',
+          gDaily: '每日任務難易度', gPrio: '優先', gSkip: '可略過', gVip: 'VIP', gNormal: '一般', gTeam: '以團隊活動門檻為準',
+          gRun: '銀河競速怎麼跑', gTime: '週四 17:00 前', gEnd: '活動結束前', gSave: '先存代幣，結束前再一次投入', gHold: '先別投入', gRival: '看對手再衝第一', gFirst: '第一約需 20 萬+ 旋轉', gLv14: '1–13 關人人有，大獎只給第一', gDrop: '代幣不夠就放棄大獎，保住 1–13',
+          daysShort: ['一', '二', '三', '四', '五', '六', '日']
+        },
+        en: {
+          guide: 'Guide', gLoop: 'How it works', gSpin: 'Land hammers or pigs to collect Bits', gExchange: 'Bits Payback: trade for UFOs, gems, spins', gTasks: 'Tasks give Bits + UFOs; clear all 6 for more', gUse: 'Draw with UFOs; spend more to rank higher',
+          gDaily: 'Daily difficulty', gPrio: 'Order', gSkip: 'Skip', gVip: 'VIP', gNormal: 'Free', gTeam: 'Team goals come first',
+          gRun: 'Galactic Run plan', gTime: 'By Thu 17:00', gEnd: 'By event end', gSave: 'Save tokens, spend all near the end', gHold: 'Hold', gRival: 'Check rivals first', gFirst: '1st ≈ 200K+ spins', gLv14: '1–13 for all; grand prize to 1st only', gDrop: 'Short on tokens? Keep 1–13, skip the grand prize',
+          daysShort: ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+        },
+        vi: {
+          guide: 'Mẹo', gLoop: 'Cách chơi', gSpin: 'Quay trúng búa hoặc heo để nhận Mảnh', gExchange: 'Hoàn Mảnh: đổi UFO, đá quý, lượt quay', gTasks: 'Nhiệm vụ tặng Mảnh + UFO; xong 6 giai đoạn được thêm', gUse: 'Dùng UFO để rút; dùng nhiều, hạng cao',
+          gDaily: 'Độ khó mỗi ngày', gPrio: 'Ưu tiên', gSkip: 'Bỏ qua', gVip: 'VIP', gNormal: 'Thường', gTeam: 'Ưu tiên mục tiêu của đội',
+          gRun: 'Cách đua', gTime: 'Trước 17:00 T5', gEnd: 'Trước kết thúc', gSave: 'Để dành xu, dùng hết lúc gần kết thúc', gHold: 'Chờ', gRival: 'Xem đối thủ trước', gFirst: 'Hạng 1 ≈ 200K+ lượt quay', gLv14: '1–13 ai cũng có; giải lớn cho hạng 1', gDrop: 'Thiếu xu thì giữ 1–13, bỏ giải lớn',
+          daysShort: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
+        },
+        ja: {
+          guide: '攻略', gLoop: '遊び方', gSpin: 'ハンマーかブタを当ててビッツ獲得', gExchange: 'ビッツ還元：UFO・ジェム・スピンと交換', gTasks: 'タスクでビッツ＋UFO、全6ステージでさらに', gUse: 'UFOでドロー、多く使うほど上位に',
+          gDaily: 'デイリー難易度', gPrio: '優先', gSkip: '見送り', gVip: 'VIP', gNormal: '一般', gTeam: 'チーム目標を優先',
+          gRun: 'ランの進め方', gTime: '木 17:00 まで', gEnd: 'イベント終了まで', gSave: 'トークンを貯めて終了間際に使う', gHold: '待つ', gRival: 'ライバルを確認', gFirst: '1位は約20万スピン以上', gLv14: '1–13は全員、グランプリは1位のみ', gDrop: '足りなければ1–13を確保',
+          daysShort: ['月', '火', '水', '木', '金', '土', '日']
+        },
+        ko: {
+          guide: '공략', gLoop: '진행 순서', gSpin: '망치나 돼지를 맞혀 비츠 모으기', gExchange: '비츠 페이백: UFO·보석·스핀 교환', gTasks: '과제로 비츠+UFO, 6스테이지 완료 시 추가', gUse: 'UFO로 뽑기, 많이 쓸수록 상위권',
+          gDaily: '일일 난이도', gPrio: '우선', gSkip: '건너뛰기', gVip: 'VIP', gNormal: '일반', gTeam: '팀 목표가 우선',
+          gRun: '갤럭틱 런 공략', gTime: '목 17:00 전', gEnd: '이벤트 종료 전', gSave: '토큰을 모았다가 끝날 때 사용', gHold: '대기', gRival: '상대 먼저 확인', gFirst: '1위는 약 20만+ 스핀', gLv14: '1–13단계는 모두, 대상은 1위만', gDrop: '부족하면 1–13만 확보',
+          daysShort: ['월', '화', '수', '목', '금', '토', '일']
+        },
+        th: {
+          guide: 'เคล็ดลับ', gLoop: 'วิธีเล่น', gSpin: 'หมุนให้ได้ค้อนหรือหมูเพื่อเก็บบิตส์', gExchange: 'คืนบิตส์: แลก UFO อัญมณี สปิน', gTasks: 'งานให้บิตส์ + UFO ครบ 6 ขั้นได้เพิ่ม', gUse: 'ใช้ UFO สุ่ม ใช้มากอันดับสูง',
+          gDaily: 'ความยากรายวัน', gPrio: 'ลำดับ', gSkip: 'ข้าม', gVip: 'VIP', gNormal: 'ทั่วไป', gTeam: 'ยึดเป้าทีมก่อน',
+          gRun: 'แผนการวิ่ง', gTime: 'ก่อน พฤ. 17:00', gEnd: 'ก่อนจบกิจกรรม', gSave: 'เก็บโทเค็นไว้ ใช้ทีเดียวใกล้จบ', gHold: 'รอ', gRival: 'ดูคู่แข่งก่อน', gFirst: 'ที่ 1 ≈ 200K+ สปิน', gLv14: '1–13 ได้ทุกคน รางวัลใหญ่ให้ที่ 1', gDrop: 'ไม่พอก็เก็บแค่ 1–13',
+          daysShort: ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา']
+        },
+        id: {
+          guide: 'Tips', gLoop: 'Alur main', gSpin: 'Dapat palu atau babi untuk kumpulkan Bits', gExchange: 'Bits Kembali: tukar UFO, permata, putaran', gTasks: 'Tugas beri Bits + UFO; 6 tahap tamat dapat lebih', gUse: 'Tarik dengan UFO; makin banyak, makin tinggi',
+          gDaily: 'Tingkat harian', gPrio: 'Urutan', gSkip: 'Lewati', gVip: 'VIP', gNormal: 'Biasa', gTeam: 'Target tim tetap utama',
+          gRun: 'Strategi lari', gTime: 'Hingga Kam 17:00', gEnd: 'Hingga akhir event', gSave: 'Simpan token, pakai jelang akhir', gHold: 'Tahan', gRival: 'Cek lawan dulu', gFirst: 'Juara 1 ≈ 200K+ putaran', gLv14: '1–13 untuk semua; hadiah utama juara 1', gDrop: 'Token kurang? Amankan 1–13 saja',
+          daysShort: ['Sn', 'Sl', 'Rb', 'Km', 'Jm', 'Sb', 'Mg']
+        },
+        es: {
+          guide: 'Guía', gLoop: 'Cómo funciona', gSpin: 'Saca martillos o cerdos para reunir Bits', gExchange: 'Reembolso: cambia por OVNIs, gemas, tiradas', gTasks: 'Tareas dan Bits + OVNIs; las 6 etapas dan más', gUse: 'Sortea con OVNIs; gasta más para subir',
+          gDaily: 'Dificultad diaria', gPrio: 'Orden', gSkip: 'Omitir', gVip: 'VIP', gNormal: 'Base', gTeam: 'Primero la meta del equipo',
+          gRun: 'Plan de carrera', gTime: 'Hasta jue 17:00', gEnd: 'Hasta el final', gSave: 'Ahorra fichas y gástalas al final', gHold: 'Espera', gRival: 'Mira rivales', gFirst: '1.º ≈ 200K+ tiradas', gLv14: '1–13 para todos; gran premio al 1.º', gDrop: '¿Faltan fichas? Asegura 1–13',
+          daysShort: ['L', 'M', 'X', 'J', 'V', 'S', 'D']
+        },
+        pt: {
+          guide: 'Guia', gLoop: 'Como funciona', gSpin: 'Tire martelos ou porcos para juntar Bits', gExchange: 'Reembolso: troque por OVNIs, gemas, giros', gTasks: 'Tarefas dão Bits + OVNIs; as 6 etapas dão mais', gUse: 'Sorteie com OVNIs; gaste mais para subir',
+          gDaily: 'Dificuldade diária', gPrio: 'Ordem', gSkip: 'Pular', gVip: 'VIP', gNormal: 'Base', gTeam: 'Meta da equipe primeiro',
+          gRun: 'Plano da corrida', gTime: 'Até qui 17:00', gEnd: 'Até o fim', gSave: 'Guarde fichas e gaste no fim', gHold: 'Espere', gRival: 'Veja rivais', gFirst: '1º ≈ 200K+ giros', gLv14: '1–13 para todos; grande prêmio ao 1º', gDrop: 'Faltam fichas? Garanta 1–13',
+          daysShort: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
+        }
+      };
+      for (const k in GUIDE) Object.assign(I18N[k], GUIDE[k]);
 
-  const HTML_LANG = {zh:'zh-Hant',en:'en',vi:'vi',ja:'ja',ko:'ko',th:'th',id:'id',es:'es',pt:'pt'};
-  let T = I18N.zh;
+      const HTML_LANG = { zh: 'zh-Hant', en: 'en', vi: 'vi', ja: 'ja', ko: 'ko', th: 'th', id: 'id', es: 'es', pt: 'pt' };
+      let T = I18N.zh;
 
-  /* ================= data ================= */
-  const blitz = [
-    [10,'chest',null],[25,'gem',50],[35,'spin',500],[45,'gem',80],[60,'potion',5000],[90,'spin',800],
-    [110,'potion',12500],[130,'spin',2000],[140,'potion',37500],[155,'spin',4000],[175,'potion',200000],[215,'spin',6000],
-    [235,'potion',250000],[275,'spin',10000],[335,'potion',625000],[405,'spin',12000],[475,'potion',700000],[555,'spin',15000],
-    [625,'potion',750000],[715,'spin',20000],[825,'potion',875000],[935,'spin',30000],[1185,'spin',40000],[1645,'spin',100000]
-  ];
-  // [type, attack target, advanced target, bits]
-  const week = [
-    ['attack','225k',null,23635],['raid','21k',null,23635],['attack','81k',null,23635],
-    ['raid','225k','340k',13570],['attack','720k','935k',13570],['raid','165k',null,13570],['attack','288k','375k',13570]
-  ];
-  // reward item: [icon, amountText|null, kind]  kind: 'spin' | 'chest'
-  const S = a => ['i-spin', a, 'spin'];
-  const C = (ic='i-chest') => [ic, null, 'chest'];
-  const rounds = {
-    r1: {
-      total:255, totalKey:'bet1', tipKey:'r1Tip',
-      steps:[10,15,15,15,15,15,20,20,20,25,35,50].map((c,i)=>({cost:c, clear: i===10?[S('5K')]: i===11?[S('10K')]: []}))
-        .concat([{cost:null, clear:[S('25K')]}]),
-      grand:{ items:[S('60K'), C('i-chest2')], noteKey:'r1Grand' }
-    },
-    r2: {
-      total:290, totalKey:'allLv', tipKey:'r2Tip',
-      steps:[
-        {cost:15, clear:[C()],          rank:[S('500'),C(),C('i-chest3')]},
-        {cost:25, clear:[C('i-chest3')],rank:[C(),S('250'),S('150')]},
-        {cost:35, clear:[S('2K')],      rank:[S('5K'),S('800'),S('300')]},
-        {cost:45, clear:[S('7K')],      rank:[[...S('10K')],S('1.5K'),S('400')], rank1Extra:C()},
-        {cost:60, clear:[C('i-chest2')],rank:[C('i-chest2'),C(),S('500')]},
-        {cost:90, clear:[S('15K')],     rank:[S('20K'),S('3K'),S('1.5K')], rank1Extra:C('i-chest2')},
-        {cost:null, clear:[S('100K'),C('i-chest2')]}
-      ],
-      grand:{ podium:[S('100K'),C('i-chest2'),C()], noteKey:'r2Grand' }
-    }
-  };
+      /* ================= data ================= */
+      const blitz = [
+        [10, 'chest', null], [25, 'gem', 50], [35, 'spin', 500], [45, 'gem', 80], [60, 'potion', 5000], [90, 'spin', 800],
+        [110, 'potion', 12500], [130, 'spin', 2000], [140, 'potion', 37500], [155, 'spin', 4000], [175, 'potion', 200000], [215, 'spin', 6000],
+        [235, 'potion', 250000], [275, 'spin', 10000], [335, 'potion', 625000], [405, 'spin', 12000], [475, 'potion', 700000], [555, 'spin', 15000],
+        [625, 'potion', 750000], [715, 'spin', 20000], [825, 'potion', 875000], [935, 'spin', 30000], [1185, 'spin', 40000], [1645, 'spin', 100000]
+      ];
+      // [type, attack target, advanced target, bits]
+      const week = [
+        ['attack', '225k', null, 23635], ['raid', '21k', null, 23635], ['attack', '81k', null, 23635],
+        ['raid', '225k', '340k', 13570], ['attack', '720k', '935k', 13570], ['raid', '165k', null, 13570], ['attack', '288k', '375k', 13570]
+      ];
+      // reward item: [icon, amountText|null, kind]  kind: 'spin' | 'chest'
+      const S = a => ['i-spin', a, 'spin'];
+      const C = (ic = 'i-chest') => [ic, null, 'chest'];
+      const rounds = {
+        r1: {
+          total: 255, totalKey: 'bet1', tipKey: 'r1Tip',
+          steps: [10, 15, 15, 15, 15, 15, 20, 20, 20, 25, 35, 50].map((c, i) => ({ cost: c, clear: i === 10 ? [S('5K')] : i === 11 ? [S('10K')] : [] }))
+            .concat([{ cost: null, clear: [S('25K')] }]),
+          grand: { items: [S('60K'), C('i-chest2')], noteKey: 'r1Grand' }
+        },
+        r2: {
+          total: 290, totalKey: 'allLv', tipKey: 'r2Tip',
+          steps: [
+            { cost: 15, clear: [C()], rank: [S('500'), C(), C('i-chest3')] },
+            { cost: 25, clear: [C('i-chest3')], rank: [C(), S('250'), S('150')] },
+            { cost: 35, clear: [S('2K')], rank: [S('5K'), S('800'), S('300')] },
+            { cost: 45, clear: [S('7K')], rank: [[...S('10K')], S('1.5K'), S('400')], rank1Extra: C() },
+            { cost: 60, clear: [C('i-chest2')], rank: [C('i-chest2'), C(), S('500')] },
+            { cost: 90, clear: [S('15K')], rank: [S('20K'), S('3K'), S('1.5K')], rank1Extra: C('i-chest2') },
+            { cost: null, clear: [S('100K'), C('i-chest2')] }
+          ],
+          grand: { podium: [S('100K'), C('i-chest2'), C()], noteKey: 'r2Grand' }
+        }
+      };
 
-  // [task type, amount, detectors, UFO tokens]
-  const stages = [
-    [['reqSpins','1',10,3],['collectBits','100',10,6],['openChests','2',15,5],['attack','450',20,6],['useSpins','6.5K',20,6]],
-    [['collectCards','80',10,4],['spendGems','150',20,5],['collectBits','600',20,4],['useSpins','40K',20,5],['raid','1.2K',20,6]],
-    [['openChests','6',25,4],['feedPet','2',15,4],['spendGems','500',25,5],['attack','7K',25,7],['useSpins','100K',25,6]],
-    [['spendGems','800',30,6],['collectBits','8K',25,6],['raid','8K',25,6],['reqSpins','3',20,5],['attackTiger','28K',30,8]],
-    [['collectCards','1.5K',30,7],['useSpins','350K',30,6],['openChests','10',30,7],['raidFox','20K',35,8],['attack','65K',40,10]],
-    [['spendGems','5K',70,10],['buy','2',100,15],['collectBits','20K',80,10],['spendTokens','60',80,20],['attack','450K',450,30]]
-  ];
-  const taskIcon = {reqSpins:'i-spin',collectBits:'i-cell',openChests:'i-chest',attack:'i-hammer',useSpins:'i-spin',collectCards:'i-card',
-    spendGems:'i-gem',raid:'i-pig',feedPet:'i-paw',attackTiger:'i-hammer',raidFox:'i-pig',buy:'i-shop',spendTokens:'i-ufocoin'};
-  let curStage = 0;
+      // [task type, amount, detectors, UFO tokens]
+      const stages = [
+        [['reqSpins', '1', 10, 3], ['collectBits', '100', 10, 6], ['openChests', '2', 15, 5], ['attack', '450', 20, 6], ['useSpins', '6.5K', 20, 6]],
+        [['collectCards', '80', 10, 4], ['spendGems', '150', 20, 5], ['collectBits', '600', 20, 4], ['useSpins', '40K', 20, 5], ['raid', '1.2K', 20, 6]],
+        [['openChests', '6', 25, 4], ['feedPet', '2', 15, 4], ['spendGems', '500', 25, 5], ['attack', '7K', 25, 7], ['useSpins', '100K', 25, 6]],
+        [['spendGems', '800', 30, 6], ['collectBits', '8K', 25, 6], ['raid', '8K', 25, 6], ['reqSpins', '3', 20, 5], ['attackTiger', '28K', 30, 8]],
+        [['collectCards', '1.5K', 30, 7], ['useSpins', '350K', 30, 6], ['openChests', '10', 30, 7], ['raidFox', '20K', 35, 8], ['attack', '65K', 40, 10]],
+        [['spendGems', '5K', 70, 10], ['buy', '2', 100, 15], ['collectBits', '20K', 80, 10], ['spendTokens', '60', 80, 20], ['attack', '450K', 450, 30]]
+      ];
+      const taskIcon = {
+        reqSpins: 'i-spin', collectBits: 'i-cell', openChests: 'i-chest', attack: 'i-hammer', useSpins: 'i-spin', collectCards: 'i-card',
+        spendGems: 'i-gem', raid: 'i-pig', feedPet: 'i-paw', attackTiger: 'i-hammer', raidFox: 'i-pig', buy: 'i-shop', spendTokens: 'i-ufocoin'
+      };
+      let curStage = 0;
 
-  /* ================= helpers ================= */
-  const icon = (id, cls='') => {
-    const vb = id==='i-ufo' ? '0 0 60 40' : '0 0 64 64';
-    return `<svg class="${cls}" viewBox="${vb}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
-  };
-  const fmt = n => n.toLocaleString(T.locale);
-  const itemText = ([ic, amt, kind]) => amt ? `<b>${amt}</b> ${T.u.spin}` : T.chest;
-  const chip = it => `<span class="chip">${icon(it[0])}${itemText(it)}</span>`;
-  const lvName = n => T.lv.replace('{n}', n);
+      /* ================= helpers ================= */
+      const icon = (id, cls = '') => {
+        const vb = id === 'i-ufo' ? '0 0 60 40' : '0 0 64 64';
+        return `<svg class="${cls}" viewBox="${vb}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
+      };
+      const fmt = n => n.toLocaleString(T.locale);
+      const itemText = ([ic, amt, kind]) => amt ? `<b>${amt}</b> ${T.u.spin}` : T.chest;
+      const chip = it => `<span class="chip">${icon(it[0])}${itemText(it)}</span>`;
+      const lvName = n => T.lv.replace('{n}', n);
 
-  function fitSvgText(){
-    $$('#scene text[data-fit]').forEach(t => {
-      if(!t.dataset.fs) t.dataset.fs = t.getAttribute('font-size');
-      const base = +t.dataset.fs, max = +t.dataset.fit;
-      t.setAttribute('font-size', base);
-      try{
-        const w = t.getComputedTextLength();
-        if(w > max) t.setAttribute('font-size', (base * max / w).toFixed(1));
-      }catch(e){}
-    });
-  }
+      function fitSvgText() {
+        $$('#scene text[data-fit]').forEach(t => {
+          if (!t.dataset.fs) t.dataset.fs = t.getAttribute('font-size');
+          const base = +t.dataset.fs, max = +t.dataset.fit;
+          t.setAttribute('font-size', base);
+          try {
+            const w = t.getComputedTextLength();
+            if (w > max) t.setAttribute('font-size', (base * max / w).toFixed(1));
+          } catch (e) { }
+        });
+      }
 
-  function stars(g, w, h, n, rMax){
-    let out = '';
-    for(let i=0;i<n;i++){
-      const x = Math.random()*w, y = Math.random()*h, r = Math.random()*rMax+.6;
-      const cls = Math.random()<.3 ? ` class="twinkle" style="animation-delay:-${(Math.random()*2.4).toFixed(2)}s"` : '';
-      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(Math.random()*.6+.3).toFixed(2)}"${cls}/>`;
-    }
-    g.innerHTML = out;
-  }
-  stars($('#stars'), 900, 1250, 140, 2.6);
+      function stars(g, w, h, n, rMax) {
+        let out = '';
+        for (let i = 0; i < n; i++) {
+          const x = Math.random() * w, y = Math.random() * h, r = Math.random() * rMax + .6;
+          const cls = Math.random() < .3 ? ` class="twinkle" style="animation-delay:-${(Math.random() * 2.4).toFixed(2)}s"` : '';
+          out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(Math.random() * .6 + .3).toFixed(2)}"${cls}/>`;
+        }
+        g.innerHTML = out;
+      }
+      stars($('#stars'), 900, 1250, 140, 2.6);
 
-  /* ================= renderers ================= */
-  const compactN = n => n>=1000 ? (n%1000===0 ? n/1000 : (n/1000).toFixed(1).replace(/\.0$/,'')) + 'K' : String(n);
-  function renderBlitz(){
-    const ic = {spin:'i-spin',gem:'i-gem',potion:'i-potion',chest:'i-chest'};
-    $('#blitzLegend').textContent = T.blitzLegend;
-    $('#blitzTables').innerHTML = blitz.map(([reach,t,amt],i)=>{
-      const big = (t==='spin' && amt>=10000) || (t==='potion' && amt>=500000);
-      return `<div class="tile${big?' big':''}"><span class="st">${i+1}</span><span class="dr">${fmt(reach)}</span>
-        <div class="row">${icon(ic[t])}${amt!=null?`<b>${compactN(amt)}</b>`:''}</div><small>${t==='chest'?T.seasonChest:T.u[t]}</small></div>`;
-    }).join('');
-  }
+      /* ================= renderers ================= */
+      const compactN = n => n >= 1000 ? (n % 1000 === 0 ? n / 1000 : (n / 1000).toFixed(1).replace(/\.0$/, '')) + 'K' : String(n);
+      function renderBlitz() {
+        const ic = { spin: 'i-spin', gem: 'i-gem', potion: 'i-potion', chest: 'i-chest' };
+        $('#blitzLegend').textContent = T.blitzLegend;
+        $('#blitzTables').innerHTML = blitz.map(([reach, t, amt], i) => {
+          const big = (t === 'spin' && amt >= 10000) || (t === 'potion' && amt >= 500000);
+          return `<div class="tile${big ? ' big' : ''}"><span class="st">${i + 1}</span><span class="dr">${fmt(reach)}</span>
+        <div class="row">${icon(ic[t])}${amt != null ? `<b>${compactN(amt)}</b>` : ''}</div><small>${t === 'chest' ? T.seasonChest : T.u[t]}</small></div>`;
+        }).join('');
+      }
 
-  function renderWeek(){
-    const todayIdx = (new Date().getDay()+6)%7;
-    $('#week').innerHTML = week.map(([t,a,b,bits],i)=>`
-      <li class="wd${i===todayIdx?' today':''}">
-        <div class="day">${T.days[i]}${i===todayIdx?`<small>${T.today}</small>`:''}</div>
-        <div class="stat">${icon(t==='attack'?'i-hammer':'i-pig')}
-          <div><div class="v">${a}${b?`<i> / ${b}</i>`:''}</div><div class="k">${t==='attack'?T.attack:T.raid}</div></div></div>
+      function renderWeek() {
+        const todayIdx = (new Date().getDay() + 6) % 7;
+        $('#week').innerHTML = week.map(([t, a, b, bits], i) => `
+      <li class="wd${i === todayIdx ? ' today' : ''}">
+        <div class="day">${T.days[i]}${i === todayIdx ? `<small>${T.today}</small>` : ''}</div>
+        <div class="stat">${icon(t === 'attack' ? 'i-hammer' : 'i-pig')}
+          <div><div class="v">${a}${b ? `<i> / ${b}</i>` : ''}</div><div class="k">${t === 'attack' ? T.attack : T.raid}</div></div></div>
         <div class="stat">${icon('i-cell')}
           <div><div class="v">${fmt(bits)}</div><div class="k">${T.bitsName}</div></div></div>
       </li>`).join('');
-  }
+      }
 
-  const cell = (it, extra) => `<span class="rw2">${icon(it[0])}${it[1]?`<b>${it[1]}</b>`:`<span>${T.chest}</span>`}${extra?`<span>+ ${T.chest}</span>`:''}</span>`;
-  function rtable(r, from, to, rank){
-    let h = `<table class="rt"><thead><tr><th class="n">${T.colLevel}</th><th class="u">UFO</th><th>${T.clear}</th>${rank?T.places.map(p=>`<th>${p}</th>`).join(''):''}</tr></thead><tbody>`;
-    for(let i=from;i<to;i++){
-      const s = r.steps[i], last = rank && i===r.steps.length-1;
-      h += `<tr class="${last?'gold':''}"><td class="n"><span class="lvn">${i+1}</span></td><td class="u c">${s.cost ?? '<span class="dash">–</span>'}</td>`;
-      h += `<td>${s.clear.length ? s.clear.map(it=>cell(it)).join(' ') : '<span class="dash">–</span>'}</td>`;
-      if(rank){ const pr = s.rank || r.grand.podium; h += pr.map((it,k)=>`<td>${cell(it, k===0 && s.rank1Extra)}</td>`).join(''); }
-      h += `</tr>`;
-    }
-    return h + `</tbody></table>`;
-  }
-  function renderRound(id){
-    const r = rounds[id];
-    let h = `<div class="tip">${icon('i-ufocoin')}<span>${T.saveTip}</span></div>`;
-    if(id==='r1'){
-      h += `<div class="rt-wrap two">${rtable(r,0,7,false)}${rtable(r,7,r.steps.length,false)}</div>`;
-      h += `<p class="gnote"><b>${T.grand}:</b> ${r.grand.items.map(it=>it[1]?`${it[1]} ${T.u.spin}`:T.chest).join(' + ')}<br>${T[r.grand.noteKey]}</p>`;
-    } else {
-      h += `<div class="rt-wrap">${rtable(r,0,r.steps.length,true)}</div>`;
-      h += `<p class="gnote"><b>${T.grand} (${T.lv.replace('{n}', r.steps.length)}):</b> ${T[r.grand.noteKey]}</p>`;
-    }
-    $('#'+id).innerHTML = h;
-  }
+      const cell = (it, extra) => `<span class="rw2">${icon(it[0])}${it[1] ? `<b>${it[1]}</b>` : `<span>${T.chest}</span>`}${extra ? `<span>+ ${T.chest}</span>` : ''}</span>`;
+      function rtable(r, from, to, rank) {
+        let h = `<table class="rt"><thead><tr><th class="n">${T.colLevel}</th><th class="u">UFO</th><th>${T.clear}</th>${rank ? T.places.map(p => `<th>${p}</th>`).join('') : ''}</tr></thead><tbody>`;
+        for (let i = from; i < to; i++) {
+          const s = r.steps[i], last = rank && i === r.steps.length - 1;
+          h += `<tr class="${last ? 'gold' : ''}"><td class="n"><span class="lvn">${i + 1}</span></td><td class="u c">${s.cost ?? '<span class="dash">–</span>'}</td>`;
+          h += `<td>${s.clear.length ? s.clear.map(it => cell(it)).join(' ') : '<span class="dash">–</span>'}</td>`;
+          if (rank) { const pr = s.rank || r.grand.podium; h += pr.map((it, k) => `<td>${cell(it, k === 0 && s.rank1Extra)}</td>`).join(''); }
+          h += `</tr>`;
+        }
+        return h + `</tbody></table>`;
+      }
+      function renderRound(id) {
+        const r = rounds[id];
+        let h = `<div class="tip">${icon('i-ufocoin')}<span>${T.saveTip}</span></div>`;
+        if (id === 'r1') {
+          h += `<div class="rt-wrap two">${rtable(r, 0, 7, false)}${rtable(r, 7, r.steps.length, false)}</div>`;
+          h += `<p class="gnote"><b>${T.grand}:</b> ${r.grand.items.map(it => it[1] ? `${it[1]} ${T.u.spin}` : T.chest).join(' + ')}<br>${T[r.grand.noteKey]}</p>`;
+        } else {
+          h += `<div class="rt-wrap">${rtable(r, 0, r.steps.length, true)}</div>`;
+          h += `<p class="gnote"><b>${T.grand} (${T.lv.replace('{n}', r.steps.length)}):</b> ${T[r.grand.noteKey]}</p>`;
+        }
+        $('#' + id).innerHTML = h;
+      }
 
-  function renderTasks(){
-    $('#stabs').innerHTML = stages.map((_,i)=>{ const name = T.stageN.replace('{n}', i+1);
-      return `<button role="tab" id="st${i}" aria-controls="stagePanel" aria-label="${name}" aria-selected="${i===curStage}" tabindex="${i===curStage?0:-1}" data-stage="${i}"><span class="full">${name}</span><span class="num">${i+1}</span></button>`; }).join('');
-    $('#stagePanel').setAttribute('aria-labelledby', 'st'+curStage);
-    const list = stages[curStage];
-    const det = list.reduce((a,t)=>a+t[2],0), tok = list.reduce((a,t)=>a+t[3],0);
-    $('#stagePanel').innerHTML =
-      `<div class="tsum"><strong>${T.stageN.replace('{n}', curStage+1)}</strong>${T.stageTotal}<span>${icon('i-detector')}<b>${det}</b> ${T.detector}</span><span>${icon('i-ufocoin')}<b>${tok}</b> ${T.ufoToken}</span></div>` +
-      `<ol class="tlist">${list.map(([k,n,d,u])=>`
+      function renderTasks() {
+        $('#stabs').innerHTML = stages.map((_, i) => {
+          const name = T.stageN.replace('{n}', i + 1);
+          return `<button role="tab" id="st${i}" aria-controls="stagePanel" aria-label="${name}" aria-selected="${i === curStage}" tabindex="${i === curStage ? 0 : -1}" data-stage="${i}"><span class="full">${name}</span><span class="num">${i + 1}</span></button>`;
+        }).join('');
+        $('#stagePanel').setAttribute('aria-labelledby', 'st' + curStage);
+        const list = stages[curStage];
+        const det = list.reduce((a, t) => a + t[2], 0), tok = list.reduce((a, t) => a + t[3], 0);
+        $('#stagePanel').innerHTML =
+          `<div class="tsum"><strong>${T.stageN.replace('{n}', curStage + 1)}</strong>${T.stageTotal}<span>${icon('i-detector')}<b>${det}</b> ${T.detector}</span><span>${icon('i-ufocoin')}<b>${tok}</b> ${T.ufoToken}</span></div>` +
+          `<ol class="tlist">${list.map(([k, n, d, u]) => `
         <li class="task">${icon(taskIcon[k])}<p>${T.tk[k].replace('{n}', n)}</p>
           <div class="gets" aria-label="${T.detector} ${d}, ${T.ufoToken} ${u}"><span>${icon('i-detector')}${d}</span><i>+</i><span>${icon('i-ufocoin')}${u}</span></div></li>`).join('')}</ol>`;
-  }
-  $('#stabs').addEventListener('click', e => {
-    const b = e.target.closest('[data-stage]'); if(!b) return;
-    curStage = +b.dataset.stage; renderTasks(); $('#st'+curStage).focus();
-  });
-  $('#stabs').addEventListener('keydown', e => {
-    if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
-    curStage = (curStage + (e.key==='ArrowRight'?1:5)) % 6; renderTasks(); $('#st'+curStage).focus();
-  });
+      }
+      $('#stabs').addEventListener('click', e => {
+        const b = e.target.closest('[data-stage]'); if (!b) return;
+        curStage = +b.dataset.stage; renderTasks(); $('#st' + curStage).focus();
+      });
+      $('#stabs').addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        curStage = (curStage + (e.key === 'ArrowRight' ? 1 : 5)) % 6; renderTasks(); $('#st' + curStage).focus();
+      });
 
-  function renderGuide(){
-    const A = `<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>`;
-    const I = id => icon(id);
-    const s1 = `<section class="gsec"><h3>${I('i-ufo')}${T.gLoop}</h3><ol class="flow">
+      function renderGuide() {
+        const A = `<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>`;
+        const I = id => icon(id);
+        const s1 = `<section class="gsec"><h3>${I('i-ufo')}${T.gLoop}</h3><ol class="flow">
       <li><div class="chain">${I('i-spin')}${A}${I('i-hammer')}<span class="op">/</span>${I('i-pig')}${A}${I('i-cell')}</div><p>${T.gSpin}</p></li>
       <li><div class="chain">${I('i-cell')}${A}${I('i-payback')}${A}${I('i-ufocoin')}${I('i-gem')}${I('i-spin')}</div><p>${T.gExchange}</p></li>
       <li><div class="chain">${I('i-detector')}${A}${I('i-cell')}<span class="op">+</span>${I('i-ufocoin')}</div><p>${T.gTasks}</p></li>
       <li><div class="chain">${I('i-ufocoin')}${A}${I('i-alien')}<span class="op">+</span>${I('i-trophy')}</div><p>${T.gUse}</p></li></ol></section>`;
-    const prio = [2,1,1,0,0,3,3];
-    const vip = [1,1,1,0,0,0,0], reg = [0,1,1,0,0,0,0];
-    let g = `<div class="dgrid"><span></span>${T.daysShort.map(d=>`<span class="h">${d}</span>`).join('')}`;
-    g += `<span></span>${week.map(w=>`<span>${icon(w[0]==='attack'?'i-hammer':'i-pig','ic')}<span class="val">${w[1]}</span></span>`).join('')}`;
-    g += `<span class="rl">${T.gPrio}</span>${prio.map(p=>`<span class="pr ${p?'p'+p:'px'}">${p||'✕'}</span>`).join('')}`;
-    g += `<span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-crown"/></svg>${T.gVip}</span>${vip.map(v=>`<span class="bar${v?' on':''}"></span>`).join('')}`;
-    g += `<span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>${T.gNormal}</span>${reg.map(v=>`<span class="bar${v?' on':''}"></span>`).join('')}</div>`;
-    const s2 = `<section class="gsec"><h3>${I('i-cell')}${T.gDaily}</h3>${g}
+        const prio = [2, 1, 1, 0, 0, 3, 3];
+        const vip = [1, 1, 1, 0, 0, 0, 0], reg = [0, 1, 1, 0, 0, 0, 0];
+        let g = `<div class="dgrid"><span></span>${T.daysShort.map(d => `<span class="h">${d}</span>`).join('')}`;
+        g += `<span></span>${week.map(w => `<span>${icon(w[0] === 'attack' ? 'i-hammer' : 'i-pig', 'ic')}<span class="val">${w[1]}</span></span>`).join('')}`;
+        g += `<span class="rl">${T.gPrio}</span>${prio.map(p => `<span class="pr ${p ? 'p' + p : 'px'}">${p || '✕'}</span>`).join('')}`;
+        g += `<span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-crown"/></svg>${T.gVip}</span>${vip.map(v => `<span class="bar${v ? ' on' : ''}"></span>`).join('')}`;
+        g += `<span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>${T.gNormal}</span>${reg.map(v => `<span class="bar${v ? ' on' : ''}"></span>`).join('')}</div>`;
+        const s2 = `<section class="gsec"><h3>${I('i-cell')}${T.gDaily}</h3>${g}
       <div class="legend2"><span><span class="pr p1">1</span><span class="pr p2">2</span><span class="pr p3">3</span>${T.gPrio}</span><span><span class="pr px">✕</span>${T.gSkip}</span><span>${T.gTeam}</span></div></section>`;
-    const s3 = `<section class="gsec"><h3>${I('i-trophy')}${T.gRun}</h3>
+        const s3 = `<section class="gsec"><h3>${I('i-trophy')}${T.gRun}</h3>
       <div class="tl"><b>${T.round1}</b><div class="track"></div><span>${T.gTime}</span><b>${T.round2}</b><div class="track"></div><span>${T.gEnd}</span></div>
       <ul class="facts"><li>${I('i-ufocoin')}<span>${T.gSave}</span></li></ul>
       <div class="cases">
@@ -1097,65 +2360,66 @@
         <li>${I('i-trophy')}<span>${T.gRival} · ${T.gFirst}</span></li>
         <li>${I('i-hold')}<span>${T.gDrop}</span></li>
       </ul></section>`;
-    $('#guideBody').innerHTML = s1 + s2 + s3;
-  }
+        $('#guideBody').innerHTML = s1 + s2 + s3;
+      }
 
-  // title + postmark centred together on the scene
-  function layoutTitle(){
-    const t = $('#sceneTitle'), pm = $('#pmMark'), size = 120, gap = 16;
-    let w = 0; try{ w = t.getComputedTextLength(); }catch(e){}
-    const x0 = 450 - (w + gap + size) / 2;
-    t.setAttribute('x', x0.toFixed(1));
-    pm.setAttribute('transform', `translate(${(x0 + w + gap).toFixed(1)} 98)`);
-  }
+      // title + postmark centred together on the scene
+      function layoutTitle() {
+        const t = $('#sceneTitle'), pm = $('#pmMark'), size = 120, gap = 16;
+        let w = 0; try { w = t.getComputedTextLength(); } catch (e) { }
+        const x0 = 450 - (w + gap + size) / 2;
+        t.setAttribute('x', x0.toFixed(1));
+        pm.setAttribute('transform', `translate(${(x0 + w + gap).toFixed(1)} 98)`);
+      }
 
-  function applyLang(code){
-    if(!I18N[code]) code = 'zh';
-    T = I18N[code];
-    document.documentElement.lang = HTML_LANG[code];
-    $('#langSel').value = code;
-    $$('[data-i18n]').forEach(el => { el.textContent = T[el.dataset.i18n]; });
-    $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T[el.dataset.i18nAria]));
-    $$('[data-key]').forEach(el => el.setAttribute('aria-label', T[el.dataset.key]));
-    $('#sceneTitle').textContent = T.event;
-    document.title = T.event;
-    renderBlitz(); renderWeek(); renderRound('r1'); renderRound('r2'); renderTasks(); renderGuide();
-    fitSvgText(); layoutTitle();
-    try{ localStorage.setItem('cv-lang', code); }catch(e){}
-  }
+      function applyLang(code) {
+        if (!I18N[code]) code = 'zh';
+        T = I18N[code];
+        document.documentElement.lang = HTML_LANG[code];
+        $('#langSel').value = code;
+        $$('[data-i18n]').forEach(el => { el.textContent = T[el.dataset.i18n]; });
+        $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T[el.dataset.i18nAria]));
+        $$('[data-key]').forEach(el => el.setAttribute('aria-label', T[el.dataset.key]));
+        $('#sceneTitle').textContent = T.event;
+        document.title = T.event;
+        renderBlitz(); renderWeek(); renderRound('r1'); renderRound('r2'); renderTasks(); renderGuide();
+        fitSvgText(); layoutTitle();
+        try { localStorage.setItem('cv-lang', code); } catch (e) { }
+      }
 
-  /* ================= events ================= */
-  const bindOpen = (el, fn) => {
-    el.addEventListener('click', fn);
-    el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } });
-  };
-  $$('[data-open]').forEach(el => bindOpen(el, () => {
-    if(el.dataset.open === 'dlgSoon') $('#hSoon').textContent = T[el.dataset.key];
-    document.getElementById(el.dataset.open).showModal();
-  }));
-  $('#btnGuide').addEventListener('click', () => $('#dlgGuide').showModal());
-  $$('dialog').forEach(d => {
-    d.querySelector('.close').addEventListener('click', () => d.close());
-    d.addEventListener('click', e => { if(e.target === d) d.close(); });
-  });
-  const tabs = [...$$('.tabs button')];
-  const selectTab = b => {
-    tabs.forEach(x => { const on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on?0:-1; });
-    $$('.round').forEach(r => r.hidden = r.id !== b.dataset.round);
-  };
-  tabs.forEach((b,i) => {
-    b.addEventListener('click', () => selectTab(b));
-    b.addEventListener('keydown', e => {
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n = tabs[(i+1)%tabs.length]; selectTab(n); n.focus(); }
-    });
-  });
-  $('#langSel').addEventListener('change', e => applyLang(e.target.value));
+      /* ================= events ================= */
+      const bindOpen = (el, fn) => {
+        el.addEventListener('click', fn);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+      };
+      $$('[data-open]').forEach(el => bindOpen(el, () => {
+        if (el.dataset.open === 'dlgSoon') $('#hSoon').textContent = T[el.dataset.key];
+        document.getElementById(el.dataset.open).showModal();
+      }));
+      $('#btnGuide').addEventListener('click', () => $('#dlgGuide').showModal());
+      $$('dialog').forEach(d => {
+        d.querySelector('.close').addEventListener('click', () => d.close());
+        d.addEventListener('click', e => { if (e.target === d) d.close(); });
+      });
+      const tabs = [...$$('.tabs button')];
+      const selectTab = b => {
+        tabs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+        $$('.round').forEach(r => r.hidden = r.id !== b.dataset.round);
+      };
+      tabs.forEach((b, i) => {
+        b.addEventListener('click', () => selectTab(b));
+        b.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + 1) % tabs.length]; selectTab(n); n.focus(); }
+        });
+      });
+      $('#langSel').addEventListener('change', e => applyLang(e.target.value));
 
-  let saved = null;
-  try{ saved = new URLSearchParams(location.search).get('lang') || localStorage.getItem('cv-lang'); }catch(e){}
-  applyLang(saved || 'zh');
-  if(document.fonts) document.fonts.ready.then(()=>{ fitSvgText(); layoutTitle(); });
-})();
-</script>
+      let saved = null;
+      try { saved = new URLSearchParams(location.search).get('lang') || localStorage.getItem('cv-lang'); } catch (e) { }
+      applyLang(saved || 'zh');
+      if (document.fonts) document.fonts.ready.then(() => { fitSvgText(); layoutTitle(); });
+    })();
+  </script>
 </body>
+
 </html>
