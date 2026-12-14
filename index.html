@@ -228,6 +228,44 @@
       letter-spacing: .04em
     }
 
+    .brand {
+      font: inherit;
+      font-weight: 900;
+      color: var(--gold2);
+      background: none;
+      border: 0;
+      padding: 4px 2px;
+      cursor: pointer;
+      text-decoration: underline dotted;
+      text-underline-offset: 3px
+    }
+
+    .brand:hover { color: #ffe9a6 }
+
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 45%, #18257f, #050826 70%);
+      animation: splashOut .5s ease-in 1.5s forwards
+    }
+
+    .splash img {
+      width: min(78vw, 62vh, 460px);
+      height: auto;
+      animation: splashIn .45s ease-out both
+    }
+
+    @keyframes splashIn { from { opacity: 0; transform: scale(.9) } }
+    @keyframes splashOut { to { opacity: 0; visibility: hidden } }
+
+    @media (prefers-reduced-motion:reduce) {
+      .splash, .splash img { animation-duration: .01s }
+      .splash { animation-delay: 1.5s }
+    }
+
     footer b {
       color: var(--gold2)
     }
@@ -1266,6 +1304,7 @@
 </head>
 
 <body>
+  <div class="splash" id="splash" aria-hidden="true"><img src="mark.webp" alt="" width="480" height="480"></div>
 
   <!-- ================= shared SVG symbols ================= -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1623,14 +1662,13 @@
           <use class="float d2" href="#coin" x="360" y="1400" width="90" height="90" />
           <use class="float" href="#coin" x="110" y="1060" width="70" height="70" />
 
-          <text id="sceneTitle" x="315" text-anchor="middle" y="205" font-family="Lilita One,Noto Sans TC,sans-serif"
+          <text id="sceneTitle" x="450" text-anchor="middle" y="205" font-family="Lilita One,Noto Sans TC,sans-serif"
             font-weight="900" font-size="96" fill="url(#titleG)" stroke="#3a1a80" stroke-width="10" paint-order="stroke"
-            data-fit="560">宇宙之旅</text>
-          <g class="btn" data-open="dlgMark" tabindex="0" role="button" aria-label="大佬群"><g class="lift"><image id="pmMark" href="mark.webp" x="600" y="48" width="290" height="290" preserveAspectRatio="xMidYMid meet"/></g></g>
-          <text x="315" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
-            stroke-width="8" paint-order="stroke" data-i18n="sub1" data-fit="560">探索所有星際活動</text>
-          <text x="315" y="332" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
-            stroke-width="8" paint-order="stroke" data-i18n="sub2" data-fit="560">贏取超級大獎！</text>
+            data-fit="680">宇宙之旅</text>
+          <text x="450" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
+            stroke-width="8" paint-order="stroke" data-i18n="sub1" data-fit="640">探索所有星際活動</text>
+          <text x="450" y="332" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
+            stroke-width="8" paint-order="stroke" data-i18n="sub2" data-fit="640">贏取超級大獎！</text>
 
 
           <!-- Bits Payback -->
@@ -1790,7 +1828,7 @@
         </svg>
       </div>
     </div>
-    <footer>Copyright © <span id="year">2026</span> <b>大佬群</b> 製作</footer>
+    <footer>Copyright © <span id="year">2026</span> <button type="button" class="brand" data-open="dlgMark">大佬群</button> 製作</footer>
   </div>
 
   <!-- ================= dialogs ================= -->
@@ -2417,6 +2455,13 @@
         el.addEventListener('click', fn);
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
       };
+      const splash = $('#splash');
+      if (splash) {
+        const done = () => splash.remove();
+        splash.addEventListener('animationend', e => { if (e.target === splash) done(); });
+        splash.addEventListener('click', done);
+        setTimeout(done, 2600);
+      }
       $$('[data-open]').forEach(el => bindOpen(el, () => {
         if (el.dataset.open === 'dlgSoon') $('#hSoon').textContent = T[el.dataset.key];
         document.getElementById(el.dataset.open).showModal();
