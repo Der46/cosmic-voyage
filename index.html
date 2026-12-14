@@ -962,6 +962,18 @@
     }
 
     .dlg-mark { width: min(520px, calc(100vw - 12px)) }
+    .mk-stage { position: relative }
+    .mk-hot button { position: absolute; border: 0; padding: 0; background: transparent; border-radius: 14px; cursor: pointer }
+    .mk-hot button:hover, .mk-hot button:focus-visible { background: rgba(95, 242, 255, .14); outline: 2px solid var(--cyan); outline-offset: 0 }
+    .mk-stage.team .mk-hot { display: none }
+    .mk-stage.team img { max-height: calc(100dvh - 170px); border-radius: 14px }
+    .mk-hint { margin: 2px 0 8px; text-align: center; font-size: 13px; color: var(--muted) }
+    .mk-stage.team + .mk-hint { visibility: hidden; height: 0; margin: 0 0 8px }
+    .mk-tabs { display: grid; grid-template-columns: 1.15fr .8fr .85fr 1.45fr 1fr; gap: 5px }
+    .mk-tabs button { min-height: 38px; padding: 4px 2px; border-radius: 999px; border: 2px solid var(--line); background: #0b1450; color: #cfe0ff; font-weight: 900; font-size: 13px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .mk-tabs button[aria-selected="true"] { color: var(--brown); background: linear-gradient(var(--gold1), var(--gold2) 50%, var(--gold3)); border-color: var(--goldEdge) }
+    @media (max-width:360px) { .mk-tabs button { font-size: 11.5px } }
+
     .dlg-mark img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 90px); object-fit: contain }
     @media (max-width:420px) { .tabs button { padding: 6px 14px } .tabbar .yt { padding: 5px 9px 5px 6px; font-size: 12.5px } }
     @media (max-width:360px) { .tabbar .yt span { display: none } .tabbar .yt { padding: 5px 8px } }
@@ -1947,7 +1959,25 @@
 
   <dialog id="dlgMark" class="dlg-mark" aria-label="大佬群">
     <div class="dlg-head"><h2>大佬群</h2><button class="close" data-i18n-aria="close">✕</button></div>
-    <div class="dlg-body"><img src="mark.webp" alt="大佬群" width="480" height="480"></div>
+    <div class="dlg-body">
+      <div class="mk-stage" id="mkStage">
+        <img id="mkImg" src="mark.webp" alt="大佬群" width="480" height="480">
+        <div class="mk-hot" id="mkHot">
+          <button type="button" data-team="0" style="left:6%;top:12%;width:39%;height:21%" aria-label="CM大佬群"></button>
+          <button type="button" data-team="1" style="left:55%;top:12%;width:40%;height:21%" aria-label="SOF大佬群"></button>
+          <button type="button" data-team="2" style="left:2%;top:68%;width:47%;height:21%" aria-label="Gangster大佬群"></button>
+          <button type="button" data-team="3" style="left:54%;top:68%;width:43%;height:21%" aria-label="CM.B大佬群"></button>
+        </div>
+      </div>
+      <p class="mk-hint" data-i18n="tapTeam"></p>
+      <div class="mk-tabs" id="mkTabs" role="tablist">
+        <button role="tab" data-team="-1" aria-selected="true">大佬群</button>
+        <button role="tab" data-team="0" aria-selected="false">CM</button>
+        <button role="tab" data-team="1" aria-selected="false">SOF</button>
+        <button role="tab" data-team="2" aria-selected="false">Gangster</button>
+        <button role="tab" data-team="3" aria-selected="false">CM.B</button>
+      </div>
+    </div>
   </dialog>
 
   <dialog id="dlgSoon" aria-labelledby="hSoon">
@@ -2210,55 +2240,55 @@
 
       const GUIDE = {
         zh: {
-          guide: '攻略', gGoal: '目標：69,000 宇宙碎片', gPlan1: '推薦', gPlan2: '次佳', gDaysN: '{n} 天', gCostOrder: '成本低→高', gFull: '打滿', gPart: '部分', gLoop: '遊玩流程', gSpin: '轉到錘子或豬，收集碎片', gExchange: '碎片回饋：換 UFO、寶石、旋轉', gTasks: '任務送碎片＋UFO，6 階段全清拿更多', gUse: 'UFO 用來抽獎，花越多競速排名越高',
+          guide: '攻略', tapTeam: '點選隊伍查看', gGoal: '目標：69,000 宇宙碎片', gPlan1: '推薦', gPlan2: '次佳', gDaysN: '{n} 天', gCostOrder: '成本低→高', gFull: '打滿', gPart: '部分', gLoop: '遊玩流程', gSpin: '轉到錘子或豬，收集碎片', gExchange: '碎片回饋：換 UFO、寶石、旋轉', gTasks: '任務送碎片＋UFO，6 階段全清拿更多', gUse: 'UFO 用來抽獎，花越多競速排名越高',
           gDaily: '每日任務難易度', gPrio: '優先', gSkip: '可略過', gVip: 'VIP', gNormal: '一般', gTeam: '以團隊活動門檻為準',
           gRun: '銀河競速怎麼跑', gTime: '週四 17:00 前', gEnd: '活動結束前', gSave: '先存代幣，結束前再一次投入', gHold: '先別投入', gRival: '看對手再衝第一', gFirst: '第一約需 20 萬+ 旋轉', gLv14: '1–13 關人人有，大獎只給第一', gDrop: '代幣不夠就放棄大獎，保住 1–13',
           daysShort: ['一', '二', '三', '四', '五', '六', '日']
         },
         en: {
-          guide: 'Guide', gGoal: 'Goal: 69,000 Cosmic Bits', gPlan1: 'Best', gPlan2: 'Alt', gDaysN: '{n} days', gCostOrder: 'Low → high cost', gFull: 'Full', gPart: 'Partial', gLoop: 'How it works', gSpin: 'Land hammers or pigs to collect Bits', gExchange: 'Bits Payback: trade for UFOs, gems, spins', gTasks: 'Tasks give Bits + UFOs; clear all 6 for more', gUse: 'Draw with UFOs; spend more to rank higher',
+          guide: 'Guide', tapTeam: 'Tap a team to view it', gGoal: 'Goal: 69,000 Cosmic Bits', gPlan1: 'Best', gPlan2: 'Alt', gDaysN: '{n} days', gCostOrder: 'Low → high cost', gFull: 'Full', gPart: 'Partial', gLoop: 'How it works', gSpin: 'Land hammers or pigs to collect Bits', gExchange: 'Bits Payback: trade for UFOs, gems, spins', gTasks: 'Tasks give Bits + UFOs; clear all 6 for more', gUse: 'Draw with UFOs; spend more to rank higher',
           gDaily: 'Daily difficulty', gPrio: 'Order', gSkip: 'Skip', gVip: 'VIP', gNormal: 'Free', gTeam: 'Team goals come first',
           gRun: 'Galactic Run plan', gTime: 'By Thu 17:00', gEnd: 'By event end', gSave: 'Save tokens, spend all near the end', gHold: 'Hold', gRival: 'Check rivals first', gFirst: '1st ≈ 200K+ spins', gLv14: '1–13 for all; grand prize to 1st only', gDrop: 'Short on tokens? Keep 1–13, skip the grand prize',
           daysShort: ['M', 'T', 'W', 'T', 'F', 'S', 'S']
         },
         vi: {
-          guide: 'Mẹo', gGoal: 'Mục tiêu: 69.000 Mảnh', gPlan1: 'Tốt nhất', gPlan2: 'Phương án 2', gDaysN: '{n} ngày', gCostOrder: 'Chi phí thấp → cao', gFull: 'Đủ', gPart: 'Một phần', gLoop: 'Cách chơi', gSpin: 'Quay trúng búa hoặc heo để nhận Mảnh', gExchange: 'Hoàn Mảnh: đổi UFO, đá quý, lượt quay', gTasks: 'Nhiệm vụ tặng Mảnh + UFO; xong 6 giai đoạn được thêm', gUse: 'Dùng UFO để rút; dùng nhiều, hạng cao',
+          guide: 'Mẹo', tapTeam: 'Chạm vào một đội để xem', gGoal: 'Mục tiêu: 69.000 Mảnh', gPlan1: 'Tốt nhất', gPlan2: 'Phương án 2', gDaysN: '{n} ngày', gCostOrder: 'Chi phí thấp → cao', gFull: 'Đủ', gPart: 'Một phần', gLoop: 'Cách chơi', gSpin: 'Quay trúng búa hoặc heo để nhận Mảnh', gExchange: 'Hoàn Mảnh: đổi UFO, đá quý, lượt quay', gTasks: 'Nhiệm vụ tặng Mảnh + UFO; xong 6 giai đoạn được thêm', gUse: 'Dùng UFO để rút; dùng nhiều, hạng cao',
           gDaily: 'Độ khó mỗi ngày', gPrio: 'Ưu tiên', gSkip: 'Bỏ qua', gVip: 'VIP', gNormal: 'Thường', gTeam: 'Ưu tiên mục tiêu của đội',
           gRun: 'Cách đua', gTime: 'Trước 17:00 T5', gEnd: 'Trước kết thúc', gSave: 'Để dành xu, dùng hết lúc gần kết thúc', gHold: 'Chờ', gRival: 'Xem đối thủ trước', gFirst: 'Hạng 1 ≈ 200K+ lượt quay', gLv14: '1–13 ai cũng có; giải lớn cho hạng 1', gDrop: 'Thiếu xu thì giữ 1–13, bỏ giải lớn',
           daysShort: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
         },
         ja: {
-          guide: '攻略', gGoal: '目標：ビッツ 69,000', gPlan1: 'おすすめ', gPlan2: '次点', gDaysN: '{n}日', gCostOrder: '低コスト→高', gFull: '達成', gPart: '一部', gLoop: '遊び方', gSpin: 'ハンマーかブタを当ててビッツ獲得', gExchange: 'ビッツ還元：UFO・ジェム・スピンと交換', gTasks: 'タスクでビッツ＋UFO、全6ステージでさらに', gUse: 'UFOでドロー、多く使うほど上位に',
+          guide: '攻略', tapTeam: 'チームをタップして表示', gGoal: '目標：ビッツ 69,000', gPlan1: 'おすすめ', gPlan2: '次点', gDaysN: '{n}日', gCostOrder: '低コスト→高', gFull: '達成', gPart: '一部', gLoop: '遊び方', gSpin: 'ハンマーかブタを当ててビッツ獲得', gExchange: 'ビッツ還元：UFO・ジェム・スピンと交換', gTasks: 'タスクでビッツ＋UFO、全6ステージでさらに', gUse: 'UFOでドロー、多く使うほど上位に',
           gDaily: 'デイリー難易度', gPrio: '優先', gSkip: '見送り', gVip: 'VIP', gNormal: '一般', gTeam: 'チーム目標を優先',
           gRun: 'ランの進め方', gTime: '木 17:00 まで', gEnd: 'イベント終了まで', gSave: 'トークンを貯めて終了間際に使う', gHold: '待つ', gRival: 'ライバルを確認', gFirst: '1位は約20万スピン以上', gLv14: '1–13は全員、グランプリは1位のみ', gDrop: '足りなければ1–13を確保',
           daysShort: ['月', '火', '水', '木', '金', '土', '日']
         },
         ko: {
-          guide: '공략', gGoal: '목표: 비츠 69,000', gPlan1: '추천', gPlan2: '차선', gDaysN: '{n}일', gCostOrder: '비용 낮음→높음', gFull: '완료', gPart: '일부', gLoop: '진행 순서', gSpin: '망치나 돼지를 맞혀 비츠 모으기', gExchange: '비츠 페이백: UFO·보석·스핀 교환', gTasks: '과제로 비츠+UFO, 6스테이지 완료 시 추가', gUse: 'UFO로 뽑기, 많이 쓸수록 상위권',
+          guide: '공략', tapTeam: '팀을 눌러 확인하세요', gGoal: '목표: 비츠 69,000', gPlan1: '추천', gPlan2: '차선', gDaysN: '{n}일', gCostOrder: '비용 낮음→높음', gFull: '완료', gPart: '일부', gLoop: '진행 순서', gSpin: '망치나 돼지를 맞혀 비츠 모으기', gExchange: '비츠 페이백: UFO·보석·스핀 교환', gTasks: '과제로 비츠+UFO, 6스테이지 완료 시 추가', gUse: 'UFO로 뽑기, 많이 쓸수록 상위권',
           gDaily: '일일 난이도', gPrio: '우선', gSkip: '건너뛰기', gVip: 'VIP', gNormal: '일반', gTeam: '팀 목표가 우선',
           gRun: '갤럭틱 런 공략', gTime: '목 17:00 전', gEnd: '이벤트 종료 전', gSave: '토큰을 모았다가 끝날 때 사용', gHold: '대기', gRival: '상대 먼저 확인', gFirst: '1위는 약 20만+ 스핀', gLv14: '1–13단계는 모두, 대상은 1위만', gDrop: '부족하면 1–13만 확보',
           daysShort: ['월', '화', '수', '목', '금', '토', '일']
         },
         th: {
-          guide: 'เคล็ดลับ', gGoal: 'เป้าหมาย: 69,000 บิตส์', gPlan1: 'แนะนำ', gPlan2: 'ทางเลือก', gDaysN: '{n} วัน', gCostOrder: 'ต้นทุนต่ำ→สูง', gFull: 'เต็ม', gPart: 'บางส่วน', gLoop: 'วิธีเล่น', gSpin: 'หมุนให้ได้ค้อนหรือหมูเพื่อเก็บบิตส์', gExchange: 'คืนบิตส์: แลก UFO อัญมณี สปิน', gTasks: 'งานให้บิตส์ + UFO ครบ 6 ขั้นได้เพิ่ม', gUse: 'ใช้ UFO สุ่ม ใช้มากอันดับสูง',
+          guide: 'เคล็ดลับ', tapTeam: 'แตะที่ทีมเพื่อดู', gGoal: 'เป้าหมาย: 69,000 บิตส์', gPlan1: 'แนะนำ', gPlan2: 'ทางเลือก', gDaysN: '{n} วัน', gCostOrder: 'ต้นทุนต่ำ→สูง', gFull: 'เต็ม', gPart: 'บางส่วน', gLoop: 'วิธีเล่น', gSpin: 'หมุนให้ได้ค้อนหรือหมูเพื่อเก็บบิตส์', gExchange: 'คืนบิตส์: แลก UFO อัญมณี สปิน', gTasks: 'งานให้บิตส์ + UFO ครบ 6 ขั้นได้เพิ่ม', gUse: 'ใช้ UFO สุ่ม ใช้มากอันดับสูง',
           gDaily: 'ความยากรายวัน', gPrio: 'ลำดับ', gSkip: 'ข้าม', gVip: 'VIP', gNormal: 'ทั่วไป', gTeam: 'ยึดเป้าทีมก่อน',
           gRun: 'แผนการวิ่ง', gTime: 'ก่อน พฤ. 17:00', gEnd: 'ก่อนจบกิจกรรม', gSave: 'เก็บโทเค็นไว้ ใช้ทีเดียวใกล้จบ', gHold: 'รอ', gRival: 'ดูคู่แข่งก่อน', gFirst: 'ที่ 1 ≈ 200K+ สปิน', gLv14: '1–13 ได้ทุกคน รางวัลใหญ่ให้ที่ 1', gDrop: 'ไม่พอก็เก็บแค่ 1–13',
           daysShort: ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา']
         },
         id: {
-          guide: 'Tips', gGoal: 'Target: 69.000 Bits', gPlan1: 'Terbaik', gPlan2: 'Alternatif', gDaysN: '{n} hari', gCostOrder: 'Biaya rendah→tinggi', gFull: 'Penuh', gPart: 'Sebagian', gLoop: 'Alur main', gSpin: 'Dapat palu atau babi untuk kumpulkan Bits', gExchange: 'Bits Kembali: tukar UFO, permata, putaran', gTasks: 'Tugas beri Bits + UFO; 6 tahap tamat dapat lebih', gUse: 'Tarik dengan UFO; makin banyak, makin tinggi',
+          guide: 'Tips', tapTeam: 'Ketuk tim untuk melihat', gGoal: 'Target: 69.000 Bits', gPlan1: 'Terbaik', gPlan2: 'Alternatif', gDaysN: '{n} hari', gCostOrder: 'Biaya rendah→tinggi', gFull: 'Penuh', gPart: 'Sebagian', gLoop: 'Alur main', gSpin: 'Dapat palu atau babi untuk kumpulkan Bits', gExchange: 'Bits Kembali: tukar UFO, permata, putaran', gTasks: 'Tugas beri Bits + UFO; 6 tahap tamat dapat lebih', gUse: 'Tarik dengan UFO; makin banyak, makin tinggi',
           gDaily: 'Tingkat harian', gPrio: 'Urutan', gSkip: 'Lewati', gVip: 'VIP', gNormal: 'Biasa', gTeam: 'Target tim tetap utama',
           gRun: 'Strategi lari', gTime: 'Hingga Kam 17:00', gEnd: 'Hingga akhir event', gSave: 'Simpan token, pakai jelang akhir', gHold: 'Tahan', gRival: 'Cek lawan dulu', gFirst: 'Juara 1 ≈ 200K+ putaran', gLv14: '1–13 untuk semua; hadiah utama juara 1', gDrop: 'Token kurang? Amankan 1–13 saja',
           daysShort: ['Sn', 'Sl', 'Rb', 'Km', 'Jm', 'Sb', 'Mg']
         },
         es: {
-          guide: 'Guía', gGoal: 'Meta: 69.000 Bits', gPlan1: 'Mejor', gPlan2: 'Alterna', gDaysN: '{n} días', gCostOrder: 'Costo bajo→alto', gFull: 'Completo', gPart: 'Parcial', gLoop: 'Cómo funciona', gSpin: 'Saca martillos o cerdos para reunir Bits', gExchange: 'Reembolso: cambia por OVNIs, gemas, tiradas', gTasks: 'Tareas dan Bits + OVNIs; las 6 etapas dan más', gUse: 'Sortea con OVNIs; gasta más para subir',
+          guide: 'Guía', tapTeam: 'Toca un equipo para verlo', gGoal: 'Meta: 69.000 Bits', gPlan1: 'Mejor', gPlan2: 'Alterna', gDaysN: '{n} días', gCostOrder: 'Costo bajo→alto', gFull: 'Completo', gPart: 'Parcial', gLoop: 'Cómo funciona', gSpin: 'Saca martillos o cerdos para reunir Bits', gExchange: 'Reembolso: cambia por OVNIs, gemas, tiradas', gTasks: 'Tareas dan Bits + OVNIs; las 6 etapas dan más', gUse: 'Sortea con OVNIs; gasta más para subir',
           gDaily: 'Dificultad diaria', gPrio: 'Orden', gSkip: 'Omitir', gVip: 'VIP', gNormal: 'Base', gTeam: 'Primero la meta del equipo',
           gRun: 'Plan de carrera', gTime: 'Hasta jue 17:00', gEnd: 'Hasta el final', gSave: 'Ahorra fichas y gástalas al final', gHold: 'Espera', gRival: 'Mira rivales', gFirst: '1.º ≈ 200K+ tiradas', gLv14: '1–13 para todos; gran premio al 1.º', gDrop: '¿Faltan fichas? Asegura 1–13',
           daysShort: ['L', 'M', 'X', 'J', 'V', 'S', 'D']
         },
         pt: {
-          guide: 'Guia', gGoal: 'Meta: 69.000 Bits', gPlan1: 'Melhor', gPlan2: 'Alternativa', gDaysN: '{n} dias', gCostOrder: 'Custo baixo→alto', gFull: 'Completo', gPart: 'Parcial', gLoop: 'Como funciona', gSpin: 'Tire martelos ou porcos para juntar Bits', gExchange: 'Reembolso: troque por OVNIs, gemas, giros', gTasks: 'Tarefas dão Bits + OVNIs; as 6 etapas dão mais', gUse: 'Sorteie com OVNIs; gaste mais para subir',
+          guide: 'Guia', tapTeam: 'Toque num time para ver', gGoal: 'Meta: 69.000 Bits', gPlan1: 'Melhor', gPlan2: 'Alternativa', gDaysN: '{n} dias', gCostOrder: 'Custo baixo→alto', gFull: 'Completo', gPart: 'Parcial', gLoop: 'Como funciona', gSpin: 'Tire martelos ou porcos para juntar Bits', gExchange: 'Reembolso: troque por OVNIs, gemas, giros', gTasks: 'Tarefas dão Bits + OVNIs; as 6 etapas dão mais', gUse: 'Sorteie com OVNIs; gaste mais para subir',
           gDaily: 'Dificuldade diária', gPrio: 'Ordem', gSkip: 'Pular', gVip: 'VIP', gNormal: 'Base', gTeam: 'Meta da equipe primeiro',
           gRun: 'Plano da corrida', gTime: 'Até qui 17:00', gEnd: 'Até o fim', gSave: 'Guarde fichas e gaste no fim', gHold: 'Espere', gRival: 'Veja rivais', gFirst: '1º ≈ 200K+ giros', gLv14: '1–13 para todos; grande prêmio ao 1º', gDrop: 'Faltam fichas? Garanta 1–13',
           daysShort: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
@@ -2497,6 +2527,19 @@
         splash.addEventListener('click', done);
         setTimeout(done, 2600);
       }
+      // 大佬群 teams in the logo dialog
+      const TEAMS = [['team-cm.webp', 'CM大佬群'], ['team-sof.webp', 'SOF大佬群'], ['team-gangster.webp', 'Gangster大佬群'], ['team-cmb.webp', 'CM.B大佬群']];
+      function showTeam(i) {
+        const img = $('#mkImg');
+        img.src = i < 0 ? 'mark.webp' : TEAMS[i][0];
+        img.alt = i < 0 ? '大佬群' : TEAMS[i][1];
+        $('#mkStage').classList.toggle('team', i >= 0);
+        $$('#mkTabs button').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.team === i)));
+      }
+      $('#mkHot').addEventListener('click', e => { const b = e.target.closest('[data-team]'); if (b) showTeam(+b.dataset.team); });
+      $('#mkTabs').addEventListener('click', e => { const b = e.target.closest('[data-team]'); if (b) showTeam(+b.dataset.team); });
+      $('#dlgMark').addEventListener('close', () => showTeam(-1));
+      TEAMS.forEach(t => { const p = new Image(); p.src = t[0]; });
       $$('[data-open]').forEach(el => bindOpen(el, () => {
         if (el.dataset.open === 'dlgSoon') $('#hSoon').textContent = T[el.dataset.key];
         document.getElementById(el.dataset.open).showModal();
