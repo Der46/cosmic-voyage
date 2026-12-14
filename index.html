@@ -249,7 +249,7 @@
       display: grid;
       place-items: center;
       background: radial-gradient(circle at 50% 45%, #18257f, #050826 70%);
-      animation: splashOut .5s ease-in 1.5s forwards
+      animation: splashOut .4s ease-in 1s forwards
     }
 
     .splash img {
@@ -263,7 +263,7 @@
 
     @media (prefers-reduced-motion:reduce) {
       .splash, .splash img { animation-duration: .01s }
-      .splash { animation-delay: 1.5s }
+      .splash { animation-delay: 1s }
     }
 
     footer b {
@@ -2525,7 +2525,7 @@
         const done = () => splash.remove();
         splash.addEventListener('animationend', e => { if (e.target === splash) done(); });
         splash.addEventListener('click', done);
-        setTimeout(done, 2600);
+        setTimeout(done, 1800);
       }
       // 大佬群 teams in the logo dialog
       const TEAMS = [['team-cm.webp', 'CM大佬群'], ['team-sof.webp', 'SOF大佬群'], ['team-gangster.webp', 'Gangster大佬群'], ['team-cmb.webp', 'CM.B大佬群']];
