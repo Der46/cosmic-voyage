@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>宇宙之旅</title>
-  <meta name="description" content="宇宙之旅活動攻略。大佬群CSL 製作。">
+  <meta name="description" content="宇宙之旅活動攻略。大佬群 製作。">
   <meta name="theme-color" content="#0b1a5e">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -820,11 +820,18 @@
     }
 
     /* run: shared table style for both rounds */
+    .tabbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px
+    }
+
     .tabs {
       display: flex;
       gap: 8px;
-      justify-content: center;
-      margin: 0 0 8px
+      justify-content: flex-start;
+      margin: 0
     }
 
     .tabs button {
@@ -863,6 +870,43 @@
       color: #ffe9a6;
       font-size: 15px;
       line-height: 1.3
+    }
+
+    .yt {
+      margin-left: auto;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px 5px 7px;
+      min-height: 34px;
+      border-radius: 999px;
+      background: #fff;
+      color: #c01818;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 #9a1010
+    }
+
+    .yt svg, .tip .yt svg {
+      width: 22px;
+      height: 16px
+    }
+
+    .dlg-mark { width: min(520px, calc(100vw - 12px)) }
+    .dlg-mark img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 90px); object-fit: contain }
+    @media (max-width:420px) { .tabs button { padding: 6px 14px } .tabbar .yt { padding: 5px 9px 5px 6px; font-size: 12.5px } }
+    @media (max-width:360px) { .tabbar .yt span { display: none } .tabbar .yt { padding: 5px 8px } }
+    .tabs button { white-space: nowrap }
+
+    .yt-wide {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 0;
+      font-size: 15px;
+      min-height: 42px
     }
 
     .tip svg {
@@ -1405,23 +1449,6 @@
       <circle cx="24" cy="38" r="6" fill="#ffd23a" stroke="#8a4a00" stroke-width="2" />
       <rect x="32" y="32" width="14" height="12" rx="3" fill="#5ff2ff" stroke="#1a3d8a" stroke-width="2" />
     </symbol>
-    <path id="pmArc" d="M19 60a41 41 0 1 1 82 0a41 41 0 1 1-82 0" />
-    <symbol id="postmark" viewBox="0 0 120 120">
-      <circle cx="60" cy="60" r="57" fill="#0a1450" opacity=".82" />
-      <g fill="none" stroke="#ff9a1f" stroke-width="3">
-        <circle cx="60" cy="60" r="55" stroke-dasharray="4 3" />
-        <circle cx="60" cy="60" r="50" />
-        <circle cx="60" cy="60" r="31" />
-      </g>
-      <text font-size="12" font-weight="900" fill="#ff9a1f" letter-spacing="2">
-        <textPath href="#pmArc">★ 大佬群CSL 製作 ★ 宇宙之旅 ★</textPath>
-      </text>
-      <text x="60" y="58" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="22"
-        fill="#ff9a1f">CSL</text>
-      <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#ff9a1f"
-        letter-spacing="1">大佬群</text>
-      <path d="M44 82q4-3 8 0t8 0 8 0 8 0" stroke="#ff9a1f" stroke-width="2.5" fill="none" />
-    </symbol>
     <symbol id="i-book" viewBox="0 0 24 24">
       <path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="#fff6d0"
         stroke="#4a2300" stroke-width="1.8" stroke-linejoin="round" />
@@ -1596,19 +1623,14 @@
           <use class="float d2" href="#coin" x="360" y="1400" width="90" height="90" />
           <use class="float" href="#coin" x="110" y="1060" width="70" height="70" />
 
-          <text id="sceneTitle" x="170" text-anchor="start" y="205" font-family="Lilita One,Noto Sans TC,sans-serif"
+          <text id="sceneTitle" x="315" text-anchor="middle" y="205" font-family="Lilita One,Noto Sans TC,sans-serif"
             font-weight="900" font-size="96" fill="url(#titleG)" stroke="#3a1a80" stroke-width="10" paint-order="stroke"
-            data-fit="680">宇宙之旅</text>
-          <g id="pmMark" style="filter:drop-shadow(0 0 3px #0a1240) drop-shadow(0 0 1px #0a1240)"
-            transform="translate(640 100)">
-            <g transform="rotate(-12 60 60)">
-              <use href="#postmark" width="120" height="120" />
-            </g>
-          </g>
-          <text x="450" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
-            stroke-width="8" paint-order="stroke" data-i18n="sub1" data-fit="640">探索所有星際活動</text>
-          <text x="450" y="332" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
-            stroke-width="8" paint-order="stroke" data-i18n="sub2" data-fit="640">贏取超級大獎！</text>
+            data-fit="560">宇宙之旅</text>
+          <g class="btn" data-open="dlgMark" tabindex="0" role="button" aria-label="大佬群"><g class="lift"><image id="pmMark" href="mark.webp" x="600" y="48" width="290" height="290" preserveAspectRatio="xMidYMid meet"/></g></g>
+          <text x="315" y="282" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
+            stroke-width="8" paint-order="stroke" data-i18n="sub1" data-fit="560">探索所有星際活動</text>
+          <text x="315" y="332" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" stroke="#1a1f5c"
+            stroke-width="8" paint-order="stroke" data-i18n="sub2" data-fit="560">贏取超級大獎！</text>
 
 
           <!-- Bits Payback -->
@@ -1768,7 +1790,7 @@
         </svg>
       </div>
     </div>
-    <footer>Copyright © <span id="year">2026</span> <b>大佬群CSL</b> 製作</footer>
+    <footer>Copyright © <span id="year">2026</span> <b>大佬群</b> 製作</footer>
   </div>
 
   <!-- ================= dialogs ================= -->
@@ -1815,11 +1837,14 @@
       <button class="close" data-i18n-aria="close">✕</button>
     </div>
     <div class="dlg-body">
+      <div class="tabbar">
       <div class="tabs" role="tablist">
         <button role="tab" id="tab-r1" aria-controls="r1" aria-selected="true" data-round="r1"
           data-i18n="round1"></button>
         <button role="tab" id="tab-r2" aria-controls="r2" aria-selected="false" data-round="r2" data-i18n="round2"
           tabindex="-1"></button>
+      </div>
+      <a class="yt" href="https://youtube.com/shorts/EmxYP0GNUlw" target="_blank" rel="noopener" data-i18n-aria="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff3b3b"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span data-i18n="demo"></span></a>
       </div>
       <section class="round" id="r1" role="tabpanel" aria-labelledby="tab-r1"></section>
       <section class="round" id="r2" role="tabpanel" aria-labelledby="tab-r2" hidden></section>
@@ -1852,6 +1877,11 @@
       <button class="close" data-i18n-aria="close">✕</button>
     </div>
     <div class="dlg-body" id="guideBody"></div>
+  </dialog>
+
+  <dialog id="dlgMark" class="dlg-mark" aria-label="大佬群">
+    <div class="dlg-head"><h2>大佬群</h2><button class="close" data-i18n-aria="close">✕</button></div>
+    <div class="dlg-body"><img src="mark.webp" alt="大佬群" width="480" height="480"></div>
   </dialog>
 
   <dialog id="dlgSoon" aria-labelledby="hSoon">
@@ -1931,7 +1961,7 @@
           dailySub: 'その日の目標を達成してコズミックビッツを集めよう', attack: '攻撃', raid: '襲撃', bitsName: 'コズミックビッツ', adv: '上級',
           today: '今日', days: ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日'],
           dailyNote: 'ピンクの数字は上級目標です。ビッツ数はその日のクエストをすべて達成したときの合計です。',
-          runSub: 'UFOでレベルを進めてランキング報酬を獲得', round1: '第1ラウンド', round2: '第2ラウンド',
+          runSub: 'UFOでレベルを進めてランキング報酬を獲得', round1: '第1回戦', round2: '第2回戦',
           lv: 'レベル{n}', clear: 'クリア報酬', rank: 'ランキング報酬', places: ['1位', '2位', '3位'],
           grand: 'グランプリ', totalCost: '合計コスト', bet1: '全レベル・ベット1倍', tipKey: '上位を狙うなら',
           r1Tip: 'UFOを290個貯めて10倍で一気に使う', r1Grand: 'レース終了までに最も多くUFOを使ったプレイヤーに贈られます。',
@@ -1998,7 +2028,7 @@
           r2Tip: 'Termina el último nivel en 1.er lugar para ganar el gran premio', r2Grand: 'Para el 1.er puesto con más OVNIs al acabar el tiempo.', allLv: 'Todos los niveles'
         },
         pt: {
-          locale: 'pt-BR', event: 'Viagem Cósmica', sub1: 'Explore os eventos galácticos', sub2: 'e ganhe MUITO!',
+          locale: 'pt-BR', event: 'Voo Cósmico', sub1: 'Explore os eventos galácticos', sub2: 'e ganhe MUITO!',
           bits: 'Troca de Bits', daily: 'Diárias', blitz: 'Blitz Galáctico', tasks: 'Tarefas', run: 'Corrida Galáctica',
           soon: 'As informações desta seção ainda estão sendo reunidas. Volte mais tarde.', close: 'Fechar', info: 'Sobre o evento',
           blitzSub: 'Resgate cada prêmio quando o total de sorteios chegar lá', colLv: 'Etapa', colReach: 'Sorteios', colReward: 'Prêmio',
@@ -2006,7 +2036,7 @@
           dailySub: 'Cumpra a meta do dia para juntar Bits Cósmicos', attack: 'Ataques', raid: 'Saques', bitsName: 'Bits Cósmicos', adv: 'Avançado',
           today: 'Hoje', days: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
           dailyNote: 'Números rosa são a meta avançada. Os Bits mostrados são o total ao concluir todas as missões do dia.',
-          runSub: 'Gaste OVNIs para subir de nível e ganhar prêmios de ranking', round1: 'Rodada 1', round2: 'Rodada 2',
+          runSub: 'Gaste OVNIs para subir de nível e ganhar prêmios de ranking', round1: 'Fase 1', round2: 'Fase 2',
           lv: 'Nível {n}', clear: 'Prêmio do nível', rank: 'Prêmios de ranking', places: ['1º', '2º', '3º'],
           grand: 'Grande prêmio', totalCost: 'Custo total', bet1: 'Todos os níveis com aposta 1x', tipKey: 'Para ficar no topo',
           r1Tip: 'Guarde 290 OVNIs e gaste tudo com aposta 10x', r1Grand: 'Vai para quem gastar mais OVNIs antes do fim da corrida.',
@@ -2100,15 +2130,15 @@
       for (const k in TASK_I18N) Object.assign(I18N[k], TASK_I18N[k]);
 
       const EXTRA = {
-        zh: { saveTip: '存到 290 幽浮代幣再開', blitzLegend: '右上角數字為所需累計抽數', colLevel: '關卡' },
-        en: { saveTip: 'Save up 290 UFO Tokens before you start', blitzLegend: 'Top-right number = total draws needed', colLevel: 'Lv' },
-        vi: { saveTip: 'Tích đủ 290 Xu UFO rồi mới bắt đầu', blitzLegend: 'Số góc trên bên phải = tổng lượt rút cần đạt', colLevel: 'Màn' },
-        ja: { saveTip: 'UFOトークンを290個貯めてから始めよう', blitzLegend: '右上の数字は必要な累計ドロー数です', colLevel: 'Lv' },
-        ko: { saveTip: 'UFO 토큰을 290개 모은 뒤 시작하세요', blitzLegend: '오른쪽 위 숫자는 필요한 누적 뽑기 수입니다', colLevel: '단계' },
-        th: { saveTip: 'สะสมโทเค็น UFO ให้ครบ 290 ก่อนค่อยเริ่ม', blitzLegend: 'ตัวเลขมุมขวาบนคือจำนวนการสุ่มสะสมที่ต้องการ', colLevel: 'ด่าน' },
-        id: { saveTip: 'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend: 'Angka kanan atas = total tarikan yang dibutuhkan', colLevel: 'Lv' },
-        es: { saveTip: 'Junta 290 Fichas OVNI antes de empezar', blitzLegend: 'El número de arriba a la derecha = tiradas totales necesarias', colLevel: 'Lv' },
-        pt: { saveTip: 'Junte 290 Fichas de OVNI antes de começar', blitzLegend: 'Número no canto superior direito = total de sorteios necessários', colLevel: 'Lv' }
+        zh: { demo: '示範影片', saveTip: '存到 290 幽浮代幣再開', blitzLegend: '右上角數字為所需累計抽數', colLevel: '關卡' },
+        en: { demo: 'Demo', saveTip: 'Save up 290 UFO Tokens before you start', blitzLegend: 'Top-right number = total draws needed', colLevel: 'Lv' },
+        vi: { demo: 'Video', saveTip: 'Tích đủ 290 Xu UFO rồi mới bắt đầu', blitzLegend: 'Số góc trên bên phải = tổng lượt rút cần đạt', colLevel: 'Màn' },
+        ja: { demo: '動画', saveTip: 'UFOトークンを290個貯めてから始めよう', blitzLegend: '右上の数字は必要な累計ドロー数です', colLevel: 'Lv' },
+        ko: { demo: '영상', saveTip: 'UFO 토큰을 290개 모은 뒤 시작하세요', blitzLegend: '오른쪽 위 숫자는 필요한 누적 뽑기 수입니다', colLevel: '단계' },
+        th: { demo: 'คลิป', saveTip: 'สะสมโทเค็น UFO ให้ครบ 290 ก่อนค่อยเริ่ม', blitzLegend: 'ตัวเลขมุมขวาบนคือจำนวนการสุ่มสะสมที่ต้องการ', colLevel: 'ด่าน' },
+        id: { demo: 'Video', saveTip: 'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend: 'Angka kanan atas = total tarikan yang dibutuhkan', colLevel: 'Lv' },
+        es: { demo: 'Demo', saveTip: 'Junta 290 Fichas OVNI antes de empezar', blitzLegend: 'El número de arriba a la derecha = tiradas totales necesarias', colLevel: 'Lv' },
+        pt: { demo: 'Demo', saveTip: 'Junte 290 Fichas de OVNI antes de começar', blitzLegend: 'Número no canto superior direito = total de sorteios necessários', colLevel: 'Lv' }
       };
       for (const k in EXTRA) Object.assign(I18N[k], EXTRA[k]);
 
@@ -2349,6 +2379,7 @@
       <div class="legend2"><span><span class="pr p1">1</span><span class="pr p2">2</span><span class="pr p3">3</span>${T.gPrio}</span><span><span class="pr px">✕</span>${T.gSkip}</span><span>${T.gTeam}</span></div></section>`;
         const s3 = `<section class="gsec"><h3>${I('i-trophy')}${T.gRun}</h3>
       <div class="tl"><b>${T.round1}</b><div class="track"></div><span>${T.gTime}</span><b>${T.round2}</b><div class="track"></div><span>${T.gEnd}</span></div>
+      <a class="yt yt-wide" href="https://youtube.com/shorts/EmxYP0GNUlw" target="_blank" rel="noopener" aria-label="${T.demo}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff3b3b"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span>${T.demo}</span></a>
       <ul class="facts"><li>${I('i-ufocoin')}<span>${T.gSave}</span></li></ul>
       <div class="cases">
         <div class="case"><span class="cmp">&lt; 290</span>${I('i-hold')}${T.gHold}</div>
@@ -2364,13 +2395,7 @@
       }
 
       // title + postmark centred together on the scene
-      function layoutTitle() {
-        const t = $('#sceneTitle'), pm = $('#pmMark'), size = 120, gap = 16;
-        let w = 0; try { w = t.getComputedTextLength(); } catch (e) { }
-        const x0 = 450 - (w + gap + size) / 2;
-        t.setAttribute('x', x0.toFixed(1));
-        pm.setAttribute('transform', `translate(${(x0 + w + gap).toFixed(1)} 98)`);
-      }
+      function layoutTitle() { /* title and logo use fixed positions */ }
 
       function applyLang(code) {
         if (!I18N[code]) code = 'zh';
