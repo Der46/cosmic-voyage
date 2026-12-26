@@ -99,7 +99,8 @@
       padding: 7px 36px 7px 38px;
       font-size: 15px;
       font-weight: 700;
-      min-height: 40px;
+      min-height: 44px;
+      field-sizing: content;
     }
 
     .lang svg {
@@ -396,16 +397,63 @@
 
     /* guide */
     .topbar {
-      justify-content: space-between;
       align-items: center;
       gap: 8px
+    }
+
+    .topbar .lang {
+      margin-left: auto
+    }
+
+    /* back to the schedule, the entry page of all the guides */
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px 0 11px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel2);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap
+    }
+
+    .home-link:hover {
+      background: var(--panel)
+    }
+
+    .home-link svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      color: var(--cyan)
+    }
+
+    @media (max-width:600px) {
+      .home-link {
+        padding: 0
+      }
+
+      .home-link span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0)
+      }
     }
 
     .guide-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 40px;
+      min-height: 44px;
       padding: 6px 14px 6px 8px;
       border-radius: 999px;
       cursor: pointer;
@@ -1581,6 +1629,10 @@
 
   <div class="wrap">
     <div class="topbar">
+      <a class="home-link" href="https://der46.github.io/coin-schedule/"><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg><span data-i18n="home">首頁</span></a>
       <button class="guide-btn" id="btnGuide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24">
           <use href="#i-book" />
         </svg><span data-i18n="guide">攻略</span></button>
@@ -1595,7 +1647,7 @@
           <option value="ja">日本語</option>
           <option value="ko">한국어</option>
           <option value="th">ไทย</option>
-          <option value="id">Bahasa Indonesia</option>
+          <option value="id">Indonesia</option>
           <option value="es">Español</option>
           <option value="pt">Português</option>
         </select>
@@ -2226,15 +2278,15 @@
       for (const k in TASK_I18N) Object.assign(I18N[k], TASK_I18N[k]);
 
       const EXTRA = {
-        zh: { demo: '示範影片', saveTip: '存到 290 幽浮代幣再開', blitzLegend: '右上角數字為所需累計抽數', colLevel: '關卡' },
-        en: { demo: 'Demo', saveTip: 'Save up 290 UFO Tokens before you start', blitzLegend: 'Top-right number = total draws needed', colLevel: 'Lv' },
-        vi: { demo: 'Video', saveTip: 'Tích đủ 290 Xu UFO rồi mới bắt đầu', blitzLegend: 'Số góc trên bên phải = tổng lượt rút cần đạt', colLevel: 'Màn' },
-        ja: { demo: '動画', saveTip: 'UFOトークンを290個貯めてから始めよう', blitzLegend: '右上の数字は必要な累計ドロー数です', colLevel: 'Lv' },
-        ko: { demo: '영상', saveTip: 'UFO 토큰을 290개 모은 뒤 시작하세요', blitzLegend: '오른쪽 위 숫자는 필요한 누적 뽑기 수입니다', colLevel: '단계' },
-        th: { demo: 'คลิป', saveTip: 'สะสมโทเค็น UFO ให้ครบ 290 ก่อนค่อยเริ่ม', blitzLegend: 'ตัวเลขมุมขวาบนคือจำนวนการสุ่มสะสมที่ต้องการ', colLevel: 'ด่าน' },
-        id: { demo: 'Video', saveTip: 'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend: 'Angka kanan atas = total tarikan yang dibutuhkan', colLevel: 'Lv' },
-        es: { demo: 'Demo', saveTip: 'Junta 290 Fichas OVNI antes de empezar', blitzLegend: 'El número de arriba a la derecha = tiradas totales necesarias', colLevel: 'Lv' },
-        pt: { demo: 'Demo', saveTip: 'Junte 290 Fichas de OVNI antes de começar', blitzLegend: 'Número no canto superior direito = total de sorteios necessários', colLevel: 'Lv' }
+        zh: { home: '首頁', demo: '示範影片', saveTip: '存到 290 幽浮代幣再開', blitzLegend: '右上角數字為所需累計抽數', colLevel: '關卡' },
+        en: { home: 'Home', demo: 'Demo', saveTip: 'Save up 290 UFO Tokens before you start', blitzLegend: 'Top-right number = total draws needed', colLevel: 'Lv' },
+        vi: { home: 'Trang chủ', demo: 'Video', saveTip: 'Tích đủ 290 Xu UFO rồi mới bắt đầu', blitzLegend: 'Số góc trên bên phải = tổng lượt rút cần đạt', colLevel: 'Màn' },
+        ja: { home: 'ホーム', demo: '動画', saveTip: 'UFOトークンを290個貯めてから始めよう', blitzLegend: '右上の数字は必要な累計ドロー数です', colLevel: 'Lv' },
+        ko: { home: '홈', demo: '영상', saveTip: 'UFO 토큰을 290개 모은 뒤 시작하세요', blitzLegend: '오른쪽 위 숫자는 필요한 누적 뽑기 수입니다', colLevel: '단계' },
+        th: { home: 'หน้าแรก', demo: 'คลิป', saveTip: 'สะสมโทเค็น UFO ให้ครบ 290 ก่อนค่อยเริ่ม', blitzLegend: 'ตัวเลขมุมขวาบนคือจำนวนการสุ่มสะสมที่ต้องการ', colLevel: 'ด่าน' },
+        id: { home: 'Beranda', demo: 'Video', saveTip: 'Kumpulkan 290 Token UFO dulu baru mulai', blitzLegend: 'Angka kanan atas = total tarikan yang dibutuhkan', colLevel: 'Lv' },
+        es: { home: 'Inicio', demo: 'Demo', saveTip: 'Junta 290 Fichas OVNI antes de empezar', blitzLegend: 'El número de arriba a la derecha = tiradas totales necesarias', colLevel: 'Lv' },
+        pt: { home: 'Início', demo: 'Demo', saveTip: 'Junte 290 Fichas de OVNI antes de começar', blitzLegend: 'Número no canto superior direito = total de sorteios necessários', colLevel: 'Lv' }
       };
       for (const k in EXTRA) Object.assign(I18N[k], EXTRA[k]);
 
@@ -2500,8 +2552,19 @@
       // title + postmark centred together on the scene
       function layoutTitle() { /* title and logo use fixed positions */ }
 
+      // the language choice is shared by all the guide sites; 'cv-lang' is the old key, only read
+      const LANG_KEY = 'coin999_lang';
+      let lang = 'zh';
+      function matchLang(v) {
+        const c = String(v || '').toLowerCase();
+        return c.startsWith('zh') ? 'zh' : c.startsWith('pt') ? 'pt' : I18N[c] ? c : null;
+      }
+      function readLang(key) {
+        try { return matchLang(localStorage.getItem(key)); } catch (e) { return null; }
+      }
+
       function applyLang(code) {
-        if (!I18N[code]) code = 'zh';
+        lang = code;
         T = I18N[code];
         document.documentElement.lang = HTML_LANG[code];
         $('#langSel').value = code;
@@ -2512,7 +2575,6 @@
         document.title = T.event;
         renderBlitz(); renderWeek(); renderRound('r1'); renderRound('r2'); renderTasks(); renderGuide();
         fitSvgText(); layoutTitle();
-        try { localStorage.setItem('cv-lang', code); } catch (e) { }
       }
 
       /* ================= events ================= */
@@ -2560,11 +2622,24 @@
           if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + 1) % tabs.length]; selectTab(n); n.focus(); }
         });
       });
-      $('#langSel').addEventListener('change', e => applyLang(e.target.value));
+      $('#langSel').addEventListener('change', e => {
+        const code = e.target.value;
+        try { localStorage.setItem(LANG_KEY, code === 'zh' ? 'zh-Hant' : code); } catch (e) { }
+        // a ?lang= left in the address would undo the choice on reload
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.delete('lang');
+          history.replaceState(history.state, '', url);
+        }
+        applyLang(code);
+      });
+      // back button: the page may return from memory after the language was changed on another site
+      window.addEventListener('pageshow', e => {
+        const saved = e.persisted && readLang(LANG_KEY);
+        if (saved && saved !== lang) applyLang(saved);
+      });
 
-      let saved = null;
-      try { saved = new URLSearchParams(location.search).get('lang') || localStorage.getItem('cv-lang'); } catch (e) { }
-      applyLang(saved || 'zh');
+      applyLang(matchLang(new URLSearchParams(location.search).get('lang')) || readLang(LANG_KEY) || readLang('cv-lang') || 'zh');
       if (document.fonts) document.fonts.ready.then(() => { fitSvgText(); layoutTitle(); });
     })();
   </script>
